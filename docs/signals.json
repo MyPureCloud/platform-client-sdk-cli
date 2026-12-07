@@ -8,11 +8,6 @@
       "description": "Get forecasted bounds and analysis for the specified queue"
     },
     {
-      "name": "list",
-      "path": "/api/v2/signals/anomalydetection/queues/available",
-      "description": "Get queues available for anomaly detection monitoring"
-    },
-    {
       "name": "get",
       "path": "/api/v2/signals/anomalydetection/queues/monitored",
       "description": "Get the list of queues currently enabled for anomaly detection monitoring"
@@ -21,6 +16,11 @@
       "name": "update",
       "path": "/api/v2/signals/anomalydetection/queues/monitored",
       "description": "Add or remove queues from anomaly detection monitoring"
+    },
+    {
+      "name": "list",
+      "path": "/api/v2/signals/anomalydetection/queues/available",
+      "description": "Get queues available for anomaly detection monitoring"
     },
     {
       "name": "get",

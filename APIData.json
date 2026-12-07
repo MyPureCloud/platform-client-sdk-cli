@@ -55,11 +55,6 @@
         "description": "Returns the maximum allowed number of divisions."
       },
       {
-        "name": "create",
-        "path": "/api/v2/authorization/divisions/{divisionId}/restore",
-        "description": "Recreate a previously deleted division."
-      },
-      {
         "name": "get",
         "path": "/api/v2/authorization/divisions/{divisionId}",
         "description": "Returns an authorization division."
@@ -73,6 +68,11 @@
         "name": "delete",
         "path": "/api/v2/authorization/divisions/{divisionId}",
         "description": "Delete a division."
+      },
+      {
+        "name": "create",
+        "path": "/api/v2/authorization/divisions/{divisionId}/restore",
+        "description": "Recreate a previously deleted division."
       },
       {
         "name": "list",
@@ -110,14 +110,19 @@
         "description": "Add an access control policy for a specified resource target and subject, overwriting any existing policy"
       },
       {
-        "name": "list",
-        "path": "/api/v2/authorization/policies/subject/{subjectId}",
-        "description": "Get a page of access policies for a given subject"
+        "name": "get",
+        "path": "/api/v2/authorization/policies/{policyId}",
+        "description": "Get an access control policy with the specified policy ID"
       },
       {
-        "name": "list",
-        "path": "/api/v2/authorization/policies",
-        "description": "Get a page of access policies for an organization"
+        "name": "update",
+        "path": "/api/v2/authorization/policies/{policyId}",
+        "description": "Update an access control policy with a given ID"
+      },
+      {
+        "name": "create",
+        "path": "/api/v2/authorization/policies/targets/{targetName}/validate",
+        "description": "Validate the conditions and attributes of an access control policy for a specified resource target"
       },
       {
         "name": "get",
@@ -130,14 +135,14 @@
         "description": "Delete an access control policy"
       },
       {
-        "name": "get",
-        "path": "/api/v2/authorization/policies/{policyId}",
-        "description": "Get an access control policy with the specified policy ID"
+        "name": "list",
+        "path": "/api/v2/authorization/policies",
+        "description": "Get a page of access policies for an organization"
       },
       {
-        "name": "update",
-        "path": "/api/v2/authorization/policies/{policyId}",
-        "description": "Update an access control policy with a given ID"
+        "name": "list",
+        "path": "/api/v2/authorization/policies/subject/{subjectId}",
+        "description": "Get a page of access policies for a given subject"
       },
       {
         "name": "get",
@@ -153,11 +158,6 @@
         "name": "get",
         "path": "/api/v2/authorization/policies/targets",
         "description": "Get a map of policy targets to valid attributes for those targets"
-      },
-      {
-        "name": "create",
-        "path": "/api/v2/authorization/policies/targets/{targetName}/validate",
-        "description": "Validate the conditions and attributes of an access control policy for a specified resource target"
       },
       {
         "name": "get",
@@ -196,8 +196,13 @@
       },
       {
         "name": "create",
-        "path": "/api/v2/authorization/subjects/{subjectId}/divisions/query",
-        "description": "Gets all divisions for a particular user in an org."
+        "path": "/api/v2/authorization/subjects/{subjectId}/bulkadd",
+        "description": "Bulk-grant roles and divisions to a subject."
+      },
+      {
+        "name": "create",
+        "path": "/api/v2/authorization/subjects/{subjectId}/bulkreplace",
+        "description": "Replace subject's roles and divisions with the exact list supplied in the request."
       },
       {
         "name": "create",
@@ -210,29 +215,19 @@
         "description": "Delete a grant of a role in a division"
       },
       {
-        "name": "get",
-        "path": "/api/v2/authorization/subjects/{subjectId}",
-        "description": "Returns a listing of roles and permissions for a user."
-      },
-      {
-        "name": "create",
-        "path": "/api/v2/authorization/subjects/{subjectId}/bulkadd",
-        "description": "Bulk-grant roles and divisions to a subject."
-      },
-      {
-        "name": "create",
-        "path": "/api/v2/authorization/subjects/{subjectId}/bulkreplace",
-        "description": "Replace subject's roles and divisions with the exact list supplied in the request."
-      },
-      {
         "name": "create",
         "path": "/api/v2/authorization/subjects/{subjectId}/bulkremove",
         "description": "Bulk-remove grants from a subject."
       },
       {
-        "name": "update",
-        "path": "/api/v2/authorization/roles/{roleId}/users/remove",
-        "description": "Removes the users from the role"
+        "name": "create",
+        "path": "/api/v2/authorization/subjects/{subjectId}/divisions/query",
+        "description": "Gets all divisions for a particular user in an org."
+      },
+      {
+        "name": "get",
+        "path": "/api/v2/authorization/subjects/{subjectId}",
+        "description": "Returns a listing of roles and permissions for a user."
       },
       {
         "name": "list",
@@ -243,6 +238,11 @@
         "name": "update",
         "path": "/api/v2/authorization/roles/{roleId}/users/add",
         "description": "Sets the users for the role"
+      },
+      {
+        "name": "update",
+        "path": "/api/v2/authorization/roles/{roleId}/users/remove",
+        "description": "Removes the users from the role"
       },
       {
         "name": "list",
@@ -746,11 +746,6 @@
         "description": "Get station information for user"
       },
       {
-        "name": "delete",
-        "path": "/api/v2/users/{userId}/station/defaultstation",
-        "description": "Clear default station"
-      },
-      {
         "name": "update",
         "path": "/api/v2/users/{userId}/station/associatedstation/{stationId}",
         "description": "Set associated station"
@@ -764,6 +759,11 @@
         "name": "update",
         "path": "/api/v2/users/{userId}/station/defaultstation/{stationId}",
         "description": "Set default station"
+      },
+      {
+        "name": "delete",
+        "path": "/api/v2/users/{userId}/station/defaultstation",
+        "description": "Clear default station"
       },
       {
         "name": "list",
@@ -816,6 +816,16 @@
         "description": "Get the list of core types enabled for a specific namespace."
       },
       {
+        "name": "get",
+        "path": "/api/v2/users/{userId}/customattributes/{schemaId}",
+        "description": "Get custom attributes by schema id"
+      },
+      {
+        "name": "delete",
+        "path": "/api/v2/users/{userId}/customattributes/{schemaId}",
+        "description": "Delete a custom attributes record."
+      },
+      {
         "name": "update",
         "path": "/api/v2/users/{userId}/customattributes",
         "description": "Create or update a single custom attributes record. Updating replaces all data with the provided fields."
@@ -834,16 +844,6 @@
         "name": "update",
         "path": "/api/v2/users/{userId}/customattributes/bulk",
         "description": "Update multiple custom attributes records by amending the data with only the provided fields."
-      },
-      {
-        "name": "get",
-        "path": "/api/v2/users/{userId}/customattributes/{schemaId}",
-        "description": "Get custom attributes by schema id"
-      },
-      {
-        "name": "delete",
-        "path": "/api/v2/users/{userId}/customattributes/{schemaId}",
-        "description": "Delete a custom attributes record."
       },
       {
         "name": "get",
@@ -906,14 +906,14 @@
         "description": "Retrieve aggregated development activity data"
       },
       {
-        "name": "list",
-        "path": "/api/v2/users/rules/{ruleId}/dependents",
-        "description": "Get dependents for a users rule"
-      },
-      {
         "name": "get",
         "path": "/api/v2/users/rules/{ruleId}/dependents/{ruleType}/{typeId}",
         "description": "Get dependent of a users rule"
+      },
+      {
+        "name": "list",
+        "path": "/api/v2/users/rules/{ruleId}/dependents",
+        "description": "Get dependents for a users rule"
       },
       {
         "name": "get",
@@ -1371,16 +1371,6 @@
     "description": "/api/v2/agentic",
     "resources": [
       {
-        "name": "delete",
-        "path": "/api/v2/agentic/virtualagents/{virtualAgentId}/jobs",
-        "description": "Start the deletion of a virtualAgent."
-      },
-      {
-        "name": "get",
-        "path": "/api/v2/agentic/virtualagents/{virtualAgentId}/jobs/{jobId}",
-        "description": "Get a virtualAgent job."
-      },
-      {
         "name": "get",
         "path": "/api/v2/agentic/virtualagents/{virtualAgentId}",
         "description": "Get virtual agent."
@@ -1389,6 +1379,16 @@
         "name": "update",
         "path": "/api/v2/agentic/virtualagents/{virtualAgentId}",
         "description": "Update a virtual agent."
+      },
+      {
+        "name": "delete",
+        "path": "/api/v2/agentic/virtualagents/{virtualAgentId}/jobs",
+        "description": "Start the deletion of a virtualAgent."
+      },
+      {
+        "name": "get",
+        "path": "/api/v2/agentic/virtualagents/{virtualAgentId}/jobs/{jobId}",
+        "description": "Get a virtualAgent job."
       },
       {
         "name": "create",
@@ -1457,16 +1457,6 @@
         "description": "Fetch a page of results for an async aggregates query"
       },
       {
-        "name": "create",
-        "path": "/api/v2/analytics/agentcopilots/aggregates/query",
-        "description": "Query for agent copilot aggregates"
-      },
-      {
-        "name": "create",
-        "path": "/api/v2/analytics/agentcopilots/aggregates/jobs",
-        "description": "Query for agent copilot aggregates asynchronously"
-      },
-      {
         "name": "get",
         "path": "/api/v2/analytics/agentcopilots/aggregates/jobs/{jobId}",
         "description": "Get status for async query for agent copilot aggregates"
@@ -1482,6 +1472,21 @@
         "description": "Fetch a page of results for an async aggregates query"
       },
       {
+        "name": "create",
+        "path": "/api/v2/analytics/agentcopilots/aggregates/query",
+        "description": "Query for agent copilot aggregates"
+      },
+      {
+        "name": "create",
+        "path": "/api/v2/analytics/agentcopilots/aggregates/jobs",
+        "description": "Query for agent copilot aggregates asynchronously"
+      },
+      {
+        "name": "create",
+        "path": "/api/v2/analytics/agents/status/query",
+        "description": "Retrieve the top 50 agents matching the query filters"
+      },
+      {
         "name": "get",
         "path": "/api/v2/analytics/agents/{userId}/status",
         "description": "Get an agent and their active sessions by user ID"
@@ -1490,16 +1495,6 @@
         "name": "create",
         "path": "/api/v2/analytics/agents/status/counts",
         "description": "Count agents by different groupings"
-      },
-      {
-        "name": "create",
-        "path": "/api/v2/analytics/agents/status/query",
-        "description": "Retrieve the top 50 agents matching the query filters"
-      },
-      {
-        "name": "create",
-        "path": "/api/v2/analytics/agenticvirtualagents/aggregates/query",
-        "description": "Query for agentic virtual agent aggregates"
       },
       {
         "name": "create",
@@ -1520,6 +1515,11 @@
         "name": "list",
         "path": "/api/v2/analytics/agenticvirtualagents/aggregates/jobs/{jobId}/results",
         "description": "Fetch a page of results for an async agentic virtual agent aggregates query"
+      },
+      {
+        "name": "create",
+        "path": "/api/v2/analytics/agenticvirtualagents/aggregates/query",
+        "description": "Query for agentic virtual agent aggregates"
       },
       {
         "name": "create",
@@ -1572,9 +1572,9 @@
         "description": "Fetch a page of results for an async case management query"
       },
       {
-        "name": "get",
-        "path": "/api/v2/analytics/conversations/{conversationId}/details",
-        "description": "Get a conversation by id"
+        "name": "create",
+        "path": "/api/v2/analytics/conversations/aggregates/query",
+        "description": "Query for conversation aggregates"
       },
       {
         "name": "create",
@@ -1592,19 +1592,14 @@
         "description": "Delete/cancel an async request for conversation aggregates"
       },
       {
-        "name": "create",
-        "path": "/api/v2/analytics/conversations/aggregates/query",
-        "description": "Query for conversation aggregates"
+        "name": "list",
+        "path": "/api/v2/analytics/conversations/aggregates/jobs/{jobId}/results",
+        "description": "Fetch a page of results for an async aggregates query"
       },
       {
         "name": "create",
         "path": "/api/v2/analytics/conversations/activity/query",
         "description": "Query for conversation activity observations"
-      },
-      {
-        "name": "list",
-        "path": "/api/v2/analytics/conversations/aggregates/jobs/{jobId}/results",
-        "description": "Fetch a page of results for an async aggregates query"
       },
       {
         "name": "create",
@@ -1647,6 +1642,11 @@
         "description": "Lookup the datalake availability date and time"
       },
       {
+        "name": "get",
+        "path": "/api/v2/analytics/conversations/{conversationId}/details",
+        "description": "Get a conversation by id"
+      },
+      {
         "name": "create",
         "path": "/api/v2/analytics/copilots/aggregates/query",
         "description": "Query for copilot aggregates"
@@ -1672,16 +1672,6 @@
         "description": "Fetch a page of results for an async aggregates query"
       },
       {
-        "name": "create",
-        "path": "/api/v2/analytics/evaluations/aggregates/jobs",
-        "description": "Query for evaluation aggregates asynchronously"
-      },
-      {
-        "name": "create",
-        "path": "/api/v2/analytics/evaluations/aggregates/query",
-        "description": "Query for evaluation aggregates"
-      },
-      {
         "name": "get",
         "path": "/api/v2/analytics/evaluations/aggregates/jobs/{jobId}",
         "description": "Get status for async query for evaluation aggregates"
@@ -1695,6 +1685,16 @@
         "name": "list",
         "path": "/api/v2/analytics/evaluations/aggregates/jobs/{jobId}/results",
         "description": "Fetch a page of results for an async aggregates query"
+      },
+      {
+        "name": "create",
+        "path": "/api/v2/analytics/evaluations/aggregates/query",
+        "description": "Query for evaluation aggregates"
+      },
+      {
+        "name": "create",
+        "path": "/api/v2/analytics/evaluations/aggregates/jobs",
+        "description": "Query for evaluation aggregates asynchronously"
       },
       {
         "name": "create",
@@ -1758,6 +1758,11 @@
       },
       {
         "name": "create",
+        "path": "/api/v2/analytics/journeys/aggregates/query",
+        "description": "Query for journey aggregates"
+      },
+      {
+        "name": "create",
         "path": "/api/v2/analytics/journeys/aggregates/jobs",
         "description": "Query for journey aggregates asynchronously"
       },
@@ -1778,13 +1783,13 @@
       },
       {
         "name": "create",
-        "path": "/api/v2/analytics/journeys/aggregates/query",
-        "description": "Query for journey aggregates"
-      },
-      {
-        "name": "create",
         "path": "/api/v2/analytics/kpiattributions/aggregates/query",
         "description": "Query for KPI attribution aggregates"
+      },
+      {
+        "name": "list",
+        "path": "/api/v2/analytics/kpiattributions/aggregates/jobs/{jobId}/results",
+        "description": "Fetch a page of results for an async KPI attribution aggregates query"
       },
       {
         "name": "create",
@@ -1800,11 +1805,6 @@
         "name": "delete",
         "path": "/api/v2/analytics/kpiattributions/aggregates/jobs/{jobId}",
         "description": "Delete/cancel an async request for KPI attribution aggregates"
-      },
-      {
-        "name": "list",
-        "path": "/api/v2/analytics/kpiattributions/aggregates/jobs/{jobId}/results",
-        "description": "Fetch a page of results for an async KPI attribution aggregates query"
       },
       {
         "name": "create",
@@ -1842,11 +1842,6 @@
         "description": "Query for limits rate limit aggregates. Data populated when limits reach 90% of the maximum. Not a source of truth for limits hit but a best effort estimate."
       },
       {
-        "name": "create",
-        "path": "/api/v2/analytics/resolutions/aggregates/jobs",
-        "description": "Query for resolution aggregates asynchronously"
-      },
-      {
         "name": "get",
         "path": "/api/v2/analytics/resolutions/aggregates/jobs/{jobId}",
         "description": "Get status for async query for resolution aggregates"
@@ -1865,6 +1860,11 @@
         "name": "create",
         "path": "/api/v2/analytics/resolutions/aggregates/query",
         "description": "Query for resolution aggregates"
+      },
+      {
+        "name": "create",
+        "path": "/api/v2/analytics/resolutions/aggregates/jobs",
+        "description": "Query for resolution aggregates asynchronously"
       },
       {
         "name": "create",
@@ -1957,6 +1957,16 @@
         "description": "Query for team activity observations"
       },
       {
+        "name": "create",
+        "path": "/api/v2/analytics/transcripts/aggregates/query",
+        "description": "Query for transcript aggregates"
+      },
+      {
+        "name": "create",
+        "path": "/api/v2/analytics/transcripts/aggregates/jobs",
+        "description": "Query for transcript aggregates asynchronously"
+      },
+      {
         "name": "get",
         "path": "/api/v2/analytics/transcripts/aggregates/jobs/{jobId}",
         "description": "Get status for async query for transcript aggregates"
@@ -1970,16 +1980,6 @@
         "name": "list",
         "path": "/api/v2/analytics/transcripts/aggregates/jobs/{jobId}/results",
         "description": "Fetch a page of results for an async aggregates query"
-      },
-      {
-        "name": "create",
-        "path": "/api/v2/analytics/transcripts/aggregates/query",
-        "description": "Query for transcript aggregates"
-      },
-      {
-        "name": "create",
-        "path": "/api/v2/analytics/transcripts/aggregates/jobs",
-        "description": "Query for transcript aggregates asynchronously"
       },
       {
         "name": "create",
@@ -2102,24 +2102,19 @@
         "description": "Get dashboards summary for a user"
       },
       {
-        "name": "list",
-        "path": "/api/v2/analytics/reporting/dashboards/users",
-        "description": "Get dashboards summary for users in a org"
-      },
-      {
         "name": "create",
         "path": "/api/v2/analytics/reporting/dashboards/users/bulk/remove",
         "description": "Bulk soft delete dashboards owned by other user(s)"
       },
       {
         "name": "list",
-        "path": "/api/v2/analytics/reporting/settings/users/{userId}/dashboards",
-        "description": "Get list of dashboards for an user"
+        "path": "/api/v2/analytics/reporting/dashboards/users",
+        "description": "Get dashboards summary for users in a org"
       },
       {
-        "name": "create",
-        "path": "/api/v2/analytics/dataextraction/downloads/bulk",
-        "description": "Get download URLs for analytics data warehouse files"
+        "name": "list",
+        "path": "/api/v2/analytics/reporting/settings/users/{userId}/dashboards",
+        "description": "Get list of dashboards for an user"
       },
       {
         "name": "list",
@@ -2130,6 +2125,11 @@
         "name": "get",
         "path": "/api/v2/analytics/dataextraction/downloads/{downloadId}",
         "description": "Get analytics data warehouse file download"
+      },
+      {
+        "name": "create",
+        "path": "/api/v2/analytics/dataextraction/downloads/bulk",
+        "description": "Get download URLs for analytics data warehouse files"
       },
       {
         "name": "list",
@@ -2147,16 +2147,6 @@
         "description": "Generate a view export request"
       },
       {
-        "name": "create",
-        "path": "/api/v2/analytics/agentutilizations/aggregates/query",
-        "description": "Query for agent utilization aggregates"
-      },
-      {
-        "name": "create",
-        "path": "/api/v2/analytics/agentutilizations/aggregates/jobs",
-        "description": "Query for agent utilization aggregates asynchronously"
-      },
-      {
         "name": "get",
         "path": "/api/v2/analytics/agentutilizations/aggregates/jobs/{jobId}",
         "description": "Get status for async query for agent utilization aggregates"
@@ -2170,6 +2160,16 @@
         "name": "list",
         "path": "/api/v2/analytics/agentutilizations/aggregates/jobs/{jobId}/results",
         "description": "Fetch a page of results for an async aggregates query"
+      },
+      {
+        "name": "create",
+        "path": "/api/v2/analytics/agentutilizations/aggregates/query",
+        "description": "Query for agent utilization aggregates"
+      },
+      {
+        "name": "create",
+        "path": "/api/v2/analytics/agentutilizations/aggregates/jobs",
+        "description": "Query for agent utilization aggregates asynchronously"
       }
     ]
   },
@@ -2183,11 +2183,6 @@
         "description": "Get forecasted bounds and analysis for the specified queue"
       },
       {
-        "name": "list",
-        "path": "/api/v2/signals/anomalydetection/queues/available",
-        "description": "Get queues available for anomaly detection monitoring"
-      },
-      {
         "name": "get",
         "path": "/api/v2/signals/anomalydetection/queues/monitored",
         "description": "Get the list of queues currently enabled for anomaly detection monitoring"
@@ -2196,6 +2191,11 @@
         "name": "update",
         "path": "/api/v2/signals/anomalydetection/queues/monitored",
         "description": "Add or remove queues from anomaly detection monitoring"
+      },
+      {
+        "name": "list",
+        "path": "/api/v2/signals/anomalydetection/queues/available",
+        "description": "Get queues available for anomaly detection monitoring"
       },
       {
         "name": "get",
@@ -2465,6 +2465,11 @@
         "name": "get",
         "path": "/api/v2/billing/trusteebillingoverview/{trustorOrgId}",
         "description": "Get the billing overview for an organization that is managed by a partner."
+      },
+      {
+        "name": "create",
+        "path": "/api/v2/billing/vendorusage/organizations/{organizationId}",
+        "description": "Submit metered app usage data."
       },
       {
         "name": "get",
@@ -2744,14 +2749,14 @@
         "description": "Get prefixes"
       },
       {
-        "name": "get",
-        "path": "/api/v2/telephony/prefixes/simulate/call",
-        "description": "Simulate call to test fraud prefix functionality"
-      },
-      {
         "name": "create",
         "path": "/api/v2/telephony/prefixes/bulk",
         "description": "Bulk save prefixes"
+      },
+      {
+        "name": "get",
+        "path": "/api/v2/telephony/prefixes/simulate/call",
+        "description": "Simulate call to test fraud prefix functionality"
       },
       {
         "name": "get",
@@ -3510,13 +3515,13 @@
       },
       {
         "name": "get",
-        "path": "/api/v2/telephony/providers/edges/mediastatistics/conversations/{conversationId}/communications/{communicationId}",
-        "description": "Get media endpoint statistics event."
+        "path": "/api/v2/telephony/providers/edges/mediastatistics/conversations/{conversationId}",
+        "description": "Get media endpoint statistics events."
       },
       {
         "name": "get",
-        "path": "/api/v2/telephony/providers/edges/mediastatistics/conversations/{conversationId}",
-        "description": "Get media endpoint statistics events."
+        "path": "/api/v2/telephony/providers/edges/mediastatistics/conversations/{conversationId}/communications/{communicationId}",
+        "description": "Get media endpoint statistics event."
       }
     ]
   },
@@ -3858,6 +3863,16 @@
         "description": "Update reactions to a message"
       },
       {
+        "name": "list",
+        "path": "/api/v2/chats/rooms/{roomJid}/messages",
+        "description": "Get a room's message history"
+      },
+      {
+        "name": "create",
+        "path": "/api/v2/chats/rooms/{roomJid}/messages",
+        "description": "Send a message to a room"
+      },
+      {
         "name": "delete",
         "path": "/api/v2/chats/rooms/{roomJid}/messages/{messageId}",
         "description": "Delete a message in a room"
@@ -3898,19 +3913,14 @@
         "description": "Add pinned messages for a 1on1, up to a maximum of 5 pinned messages"
       },
       {
-        "name": "list",
-        "path": "/api/v2/chats/rooms/{roomJid}/messages",
-        "description": "Get a room's message history"
-      },
-      {
-        "name": "create",
-        "path": "/api/v2/chats/rooms/{roomJid}/messages",
-        "description": "Send a message to a room"
-      },
-      {
         "name": "delete",
         "path": "/api/v2/chats/users/{userId}/messages/pins/{pinnedMessageId}",
         "description": "Remove a pinned message from a 1on1"
+      },
+      {
+        "name": "get",
+        "path": "/api/v2/chats/rooms/{roomJid}/participants/{participantJid}",
+        "description": "Get a room participant"
       },
       {
         "name": "create",
@@ -3921,11 +3931,6 @@
         "name": "delete",
         "path": "/api/v2/chats/rooms/{roomJid}/participants/{userId}",
         "description": "Remove a user from a room."
-      },
-      {
-        "name": "get",
-        "path": "/api/v2/chats/rooms/{roomJid}/participants/{participantJid}",
-        "description": "Get a room participant"
       },
       {
         "name": "getRoomParticipants",
@@ -4124,16 +4129,6 @@
         "description": "API invoked to finalize agent checklist evaluation."
       },
       {
-        "name": "get",
-        "path": "/api/v2/conversations/{conversationId}/communications/{communicationId}/agentchecklists/{agentChecklistId}",
-        "description": "Get checklist info for a single checklist."
-      },
-      {
-        "name": "activatechecklist",
-        "path": "/api/v2/conversations/{conversationId}/communications/{communicationId}/agentchecklists/{agentChecklistId}",
-        "description": "Agent Checklist activation API"
-      },
-      {
         "name": "createforchecklist",
         "path": "/api/v2/conversations/{conversationId}/communications/{communicationId}/agentchecklists/{agentChecklistId}/jobs",
         "description": "Create inference job"
@@ -4147,6 +4142,16 @@
         "name": "list",
         "path": "/api/v2/conversations/{conversationId}/communications/{communicationId}/agentchecklists",
         "description": "Get information of all checklists associated with a conversation."
+      },
+      {
+        "name": "get",
+        "path": "/api/v2/conversations/{conversationId}/communications/{communicationId}/agentchecklists/{agentChecklistId}",
+        "description": "Get checklist info for a single checklist."
+      },
+      {
+        "name": "activatechecklist",
+        "path": "/api/v2/conversations/{conversationId}/communications/{communicationId}/agentchecklists/{agentChecklistId}",
+        "description": "Agent Checklist activation API"
       },
       {
         "name": "create",
@@ -4169,16 +4174,6 @@
         "description": "Update a single custom attributes record by amending the data with only the provided fields."
       },
       {
-        "name": "update",
-        "path": "/api/v2/conversations/{conversationId}/customattributes/bulk",
-        "description": "Create or update a list of custom attributes records. Updating replaces all data with the provided fields."
-      },
-      {
-        "name": "patch",
-        "path": "/api/v2/conversations/{conversationId}/customattributes/bulk",
-        "description": "Update a list of custom attributes record by amending the data with only the provided fields."
-      },
-      {
         "name": "get",
         "path": "/api/v2/conversations/{conversationId}/customattributes/{attributesId}",
         "description": "Get custom attributes by id"
@@ -4187,6 +4182,16 @@
         "name": "delete",
         "path": "/api/v2/conversations/{conversationId}/customattributes/{attributesId}",
         "description": "Delete a custom attributes record."
+      },
+      {
+        "name": "update",
+        "path": "/api/v2/conversations/{conversationId}/customattributes/bulk",
+        "description": "Create or update a list of custom attributes records. Updating replaces all data with the provided fields."
+      },
+      {
+        "name": "patch",
+        "path": "/api/v2/conversations/{conversationId}/customattributes/bulk",
+        "description": "Update a list of custom attributes record by amending the data with only the provided fields."
       },
       {
         "name": "create",
@@ -4245,13 +4250,13 @@
       },
       {
         "name": "create",
-        "path": "/api/v2/conversations/callbacks/bulk/disconnect",
-        "description": "Disconnect multiple scheduled callbacks"
+        "path": "/api/v2/conversations/callbacks/bulk/update",
+        "description": "Update multiple scheduled callbacks"
       },
       {
         "name": "create",
-        "path": "/api/v2/conversations/callbacks/bulk/update",
-        "description": "Update multiple scheduled callbacks"
+        "path": "/api/v2/conversations/callbacks/bulk/disconnect",
+        "description": "Disconnect multiple scheduled callbacks"
       },
       {
         "name": "create",
@@ -4515,6 +4520,11 @@
       },
       {
         "name": "list",
+        "path": "/api/v2/conversations/cobrowsesessions",
+        "description": "Get active cobrowse conversations for the logged in user"
+      },
+      {
+        "name": "list",
         "path": "/api/v2/conversations/cobrowsesessions/{conversationId}/participants/{participantId}/wrapupcodes",
         "description": "Get list of wrapup codes for this conversation participant"
       },
@@ -4564,11 +4574,6 @@
         "description": "Apply wrap-up for this conversation communication"
       },
       {
-        "name": "list",
-        "path": "/api/v2/conversations/cobrowsesessions",
-        "description": "Get active cobrowse conversations for the logged in user"
-      },
-      {
         "name": "create",
         "path": "/api/v2/conversations/emails/{conversationId}/participants/{participantId}/replace",
         "description": "Replace this participant with the specified user and/or address"
@@ -4577,6 +4582,16 @@
         "name": "get",
         "path": "/api/v2/conversations/emails/{conversationId}/messages/{messageId}",
         "description": "Get conversation message"
+      },
+      {
+        "name": "list",
+        "path": "/api/v2/conversations/emails",
+        "description": "Get the logged-in user's active conversations and their Email participants state."
+      },
+      {
+        "name": "create",
+        "path": "/api/v2/conversations/emails",
+        "description": "Create an email conversation"
       },
       {
         "name": "list",
@@ -4599,19 +4614,24 @@
         "description": "Send an email reply"
       },
       {
-        "name": "create",
-        "path": "/api/v2/conversations/emails/{conversationId}/messages/draft/attachments/copy",
-        "description": "Copy attachments from an email message to the current draft."
+        "name": "delete",
+        "path": "/api/v2/conversations/emails/{conversationId}/messages/draft/attachments/{attachmentId}",
+        "description": "Delete attachment from draft"
       },
       {
-        "name": "list",
-        "path": "/api/v2/conversations/emails",
-        "description": "Get the logged-in user's active conversations and their Email participants state."
+        "name": "get",
+        "path": "/api/v2/conversations/emails/{conversationId}/messages/draft",
+        "description": "Get conversation draft reply"
       },
       {
-        "name": "create",
-        "path": "/api/v2/conversations/emails",
-        "description": "Create an email conversation"
+        "name": "update",
+        "path": "/api/v2/conversations/emails/{conversationId}/messages/draft",
+        "description": "Update conversation draft reply"
+      },
+      {
+        "name": "patch",
+        "path": "/api/v2/conversations/emails/{conversationId}/messages/draft",
+        "description": "Reset conversation draft to its initial state and/or auto-fill draft content"
       },
       {
         "name": "get",
@@ -4619,14 +4639,19 @@
         "description": "Get emails settings for a given conversation"
       },
       {
-        "name": "delete",
-        "path": "/api/v2/conversations/emails/{conversationId}/messages/draft/attachments/{attachmentId}",
-        "description": "Delete attachment from draft"
-      },
-      {
         "name": "create",
         "path": "/api/v2/conversations/emails/{conversationId}/reconnect",
         "description": "Reconnect the user to the most recently disconnected customer on a fully disconnected email conversation"
+      },
+      {
+        "name": "create",
+        "path": "/api/v2/conversations/emails/{conversationId}/messages/draft/attachments/copy",
+        "description": "Copy attachments from an email message to the current draft."
+      },
+      {
+        "name": "create",
+        "path": "/api/v2/conversations/emails/{conversationId}/messages/draft/attachments/uploads",
+        "description": "Create a URL to upload a message attachment file"
       },
       {
         "name": "update",
@@ -4647,26 +4672,6 @@
         "name": "get",
         "path": "/api/v2/conversations/emails/{conversationId}/participants/{participantId}/wrapup",
         "description": "Get the wrap-up for this conversation participant. "
-      },
-      {
-        "name": "create",
-        "path": "/api/v2/conversations/emails/{conversationId}/messages/draft/attachments/uploads",
-        "description": "Create a URL to upload a message attachment file"
-      },
-      {
-        "name": "get",
-        "path": "/api/v2/conversations/emails/{conversationId}/messages/draft",
-        "description": "Get conversation draft reply"
-      },
-      {
-        "name": "update",
-        "path": "/api/v2/conversations/emails/{conversationId}/messages/draft",
-        "description": "Update conversation draft reply"
-      },
-      {
-        "name": "patch",
-        "path": "/api/v2/conversations/emails/{conversationId}/messages/draft",
-        "description": "Reset conversation draft to its initial state and/or auto-fill draft content"
       },
       {
         "name": "create",
@@ -4700,6 +4705,11 @@
       },
       {
         "name": "create",
+        "path": "/api/v2/conversations/emails/{conversationId}/summaries",
+        "description": "Request an on-demand summary for an email conversation."
+      },
+      {
+        "name": "create",
         "path": "/api/v2/conversations/emails/{conversationId}/inboundmessages",
         "description": "Send an email to an external conversation. An external conversation is one where the provider is not PureCloud based. This endpoint allows the sender of the external email to reply or send a new message to the existing conversation. The new message will be treated as part of the existing conversation and chained to it."
       },
@@ -4719,14 +4729,14 @@
         "description": "Create an email conversation, per API"
       },
       {
-        "name": "get",
-        "path": "/api/v2/conversations/internalmessages/{conversationId}",
-        "description": "Get internal message conversation"
-      },
-      {
         "name": "list",
         "path": "/api/v2/conversations/internalmessages",
         "description": "Get the logged-in user's active conversations and their InternalMessage participants state."
+      },
+      {
+        "name": "get",
+        "path": "/api/v2/conversations/internalmessages/{conversationId}",
+        "description": "Get internal message conversation"
       },
       {
         "name": "get",
@@ -4752,6 +4762,16 @@
         "name": "get",
         "path": "/api/v2/conversations/messages/{messageId}/details",
         "description": "Get message"
+      },
+      {
+        "name": "list",
+        "path": "/api/v2/conversations/messages",
+        "description": "Get the logged-in user's active conversations and their Message participants state."
+      },
+      {
+        "name": "create",
+        "path": "/api/v2/conversations/messages",
+        "description": "Create an outbound messaging conversation."
       },
       {
         "name": "list",
@@ -4824,16 +4844,6 @@
         "description": "Get conversation message"
       },
       {
-        "name": "list",
-        "path": "/api/v2/conversations/messages",
-        "description": "Get the logged-in user's active conversations and their Message participants state."
-      },
-      {
-        "name": "create",
-        "path": "/api/v2/conversations/messages",
-        "description": "Create an outbound messaging conversation."
-      },
-      {
         "name": "create",
         "path": "/api/v2/conversations/messages/{conversationId}/communications/{communicationId}/socialmedia/messages",
         "description": "Send a social media message"
@@ -4864,6 +4874,11 @@
         "description": "Send an inbound Open Message"
       },
       {
+        "name": "create",
+        "path": "/api/v2/conversations/messages/{integrationId}/inbound/open/event",
+        "description": "Send an inbound Open Event Message"
+      },
+      {
         "name": "update",
         "path": "/api/v2/conversations/messages/{conversationId}/participants/{participantId}",
         "description": "Update conversation participant"
@@ -4872,11 +4887,6 @@
         "name": "update",
         "path": "/api/v2/conversations/messages/{conversationId}/participants/{participantId}/parkingstate",
         "description": "Update conversation by setting its parking state"
-      },
-      {
-        "name": "create",
-        "path": "/api/v2/conversations/messages/{integrationId}/inbound/open/event",
-        "description": "Send an inbound Open Event Message"
       },
       {
         "name": "create",
@@ -4904,14 +4914,14 @@
         "description": "The User performing this action will takeover the conversation from the participant specified."
       },
       {
-        "name": "get",
-        "path": "/api/v2/conversations/screenmonitors/{conversationId}",
-        "description": "Get screen monitoring conversation"
-      },
-      {
         "name": "list",
         "path": "/api/v2/conversations/screenmonitors",
         "description": "Get active screen monitoring conversations for the logged in user"
+      },
+      {
+        "name": "get",
+        "path": "/api/v2/conversations/screenmonitors/{conversationId}",
+        "description": "Get screen monitoring conversation"
       },
       {
         "name": "update",
@@ -5354,14 +5364,9 @@
         "description": "Update the attributes on a conversation participant."
       },
       {
-        "name": "update",
-        "path": "/api/v2/conversations/{conversationId}/participants/{participantId}/flaggedreason",
-        "description": "Set flagged reason on conversation participant to indicate bad conversation quality."
-      },
-      {
-        "name": "delete",
-        "path": "/api/v2/conversations/{conversationId}/participants/{participantId}/flaggedreason",
-        "description": "Remove flagged reason from conversation participant."
+        "name": "get",
+        "path": "/api/v2/conversations/{conversationId}/participants/{participantId}/wrapup",
+        "description": "Get the wrap-up for this conversation participant. "
       },
       {
         "name": "create",
@@ -5389,9 +5394,14 @@
         "description": "Setup internal message communication with user"
       },
       {
-        "name": "get",
-        "path": "/api/v2/conversations/{conversationId}/participants/{participantId}/wrapup",
-        "description": "Get the wrap-up for this conversation participant. "
+        "name": "update",
+        "path": "/api/v2/conversations/{conversationId}/participants/{participantId}/flaggedreason",
+        "description": "Set flagged reason on conversation participant to indicate bad conversation quality."
+      },
+      {
+        "name": "delete",
+        "path": "/api/v2/conversations/{conversationId}/participants/{participantId}/flaggedreason",
+        "description": "Remove flagged reason from conversation participant."
       },
       {
         "name": "get",
@@ -5407,11 +5417,6 @@
         "name": "create",
         "path": "/api/v2/conversations/{conversationId}/participants/{participantId}/secureivrsessions",
         "description": "Create secure IVR session. Only a participant in the conversation can invoke a secure IVR."
-      },
-      {
-        "name": "create",
-        "path": "/api/v2/conversations/{conversationId}/suggestions/feedback",
-        "description": "Suggestion feedback."
       },
       {
         "name": "list",
@@ -5430,6 +5435,11 @@
       },
       {
         "name": "create",
+        "path": "/api/v2/conversations/{conversationId}/suggestions/feedback",
+        "description": "Suggestion feedback."
+      },
+      {
+        "name": "create",
         "path": "/api/v2/conversations/{conversationId}/suggestions/{suggestionId}/engagement",
         "description": "Save an engagement on the suggestion."
       },
@@ -5437,6 +5447,11 @@
         "name": "get",
         "path": "/api/v2/conversations/{conversationId}/summaries",
         "description": "Get the summaries of the conversation."
+      },
+      {
+        "name": "getforsummary",
+        "path": "/api/v2/conversations/{conversationId}/summaries/{summaryId}",
+        "description": "Get a single conversation summary by ID."
       },
       {
         "name": "update",
@@ -5459,6 +5474,21 @@
         "description": "Trigger summary preview event generation."
       },
       {
+        "name": "create",
+        "path": "/api/v2/conversations/emails/summaries/preview",
+        "description": "Trigger summary preview event generation."
+      },
+      {
+        "name": "list",
+        "path": "/api/v2/conversations/summaries/settings",
+        "description": "Get all summary settings."
+      },
+      {
+        "name": "create",
+        "path": "/api/v2/conversations/summaries/settings",
+        "description": "Create a summary setting."
+      },
+      {
         "name": "get",
         "path": "/api/v2/conversations/summaries/settings/{summarySettingId}",
         "description": "Receive a summary setting."
@@ -5475,13 +5505,33 @@
       },
       {
         "name": "list",
-        "path": "/api/v2/conversations/summaries/settings",
-        "description": "Get all summary settings."
+        "path": "/api/v2/conversations/all/summaries/settings",
+        "description": "Get all email and live summary settings."
+      },
+      {
+        "name": "list",
+        "path": "/api/v2/conversations/emails/summaries/settings",
+        "description": "Get all email summary settings."
       },
       {
         "name": "create",
-        "path": "/api/v2/conversations/summaries/settings",
-        "description": "Create a summary setting."
+        "path": "/api/v2/conversations/emails/summaries/settings",
+        "description": "Create an email summary setting."
+      },
+      {
+        "name": "get",
+        "path": "/api/v2/conversations/emails/summaries/settings/{summarySettingId}",
+        "description": "Retrieve an email summary setting."
+      },
+      {
+        "name": "update",
+        "path": "/api/v2/conversations/emails/summaries/settings/{summarySettingId}",
+        "description": "Update an email summary setting."
+      },
+      {
+        "name": "delete",
+        "path": "/api/v2/conversations/emails/summaries/settings/{summarySettingId}",
+        "description": "Delete an email summary setting."
       },
       {
         "name": "get",
@@ -5893,13 +5943,13 @@
     "resources": [
       {
         "name": "create",
-        "path": "/api/v2/externalcontacts/bulk/contacts/add",
-        "description": "Bulk add contacts"
+        "path": "/api/v2/externalcontacts/bulk/contacts/remove",
+        "description": "Bulk remove contacts"
       },
       {
         "name": "create",
-        "path": "/api/v2/externalcontacts/bulk/contacts/divisionviews",
-        "description": "Bulk fetch contacts across divisions"
+        "path": "/api/v2/externalcontacts/bulk/contacts/add",
+        "description": "Bulk add contacts"
       },
       {
         "name": "create",
@@ -5918,13 +5968,13 @@
       },
       {
         "name": "create",
-        "path": "/api/v2/externalcontacts/bulk/contacts/enrich",
-        "description": "Bulk Enrich Contacts - Run up to 10 Enrich operations per request"
+        "path": "/api/v2/externalcontacts/bulk/contacts/divisionviews",
+        "description": "Bulk fetch contacts across divisions"
       },
       {
         "name": "create",
-        "path": "/api/v2/externalcontacts/bulk/contacts/remove",
-        "description": "Bulk remove contacts"
+        "path": "/api/v2/externalcontacts/bulk/contacts/enrich",
+        "description": "Bulk Enrich Contacts - Run up to 10 Enrich operations per request"
       },
       {
         "name": "create",
@@ -5948,11 +5998,6 @@
       },
       {
         "name": "create",
-        "path": "/api/v2/externalcontacts/bulk/organizations/enrich",
-        "description": "Bulk enrich external organizations - Run up to 10 Enrich operations per request"
-      },
-      {
-        "name": "create",
         "path": "/api/v2/externalcontacts/bulk/organizations/remove",
         "description": "Bulk remove organizations"
       },
@@ -5968,13 +6013,23 @@
       },
       {
         "name": "create",
+        "path": "/api/v2/externalcontacts/bulk/organizations/divisionviews",
+        "description": "Bulk fetch organizations across divisions"
+      },
+      {
+        "name": "create",
+        "path": "/api/v2/externalcontacts/bulk/organizations/enrich",
+        "description": "Bulk enrich external organizations - Run up to 10 Enrich operations per request"
+      },
+      {
+        "name": "create",
         "path": "/api/v2/externalcontacts/bulk/organizations/add",
         "description": "Bulk add organizations"
       },
       {
         "name": "create",
-        "path": "/api/v2/externalcontacts/bulk/organizations/divisionviews",
-        "description": "Bulk fetch organizations across divisions"
+        "path": "/api/v2/externalcontacts/bulk/relationships/add",
+        "description": "Bulk add relationships"
       },
       {
         "name": "create",
@@ -5990,11 +6045,6 @@
         "name": "create",
         "path": "/api/v2/externalcontacts/bulk/relationships/update",
         "description": "Bulk update relationships"
-      },
-      {
-        "name": "create",
-        "path": "/api/v2/externalcontacts/bulk/relationships/add",
-        "description": "Bulk add relationships"
       },
       {
         "name": "get",
@@ -6303,11 +6353,6 @@
       },
       {
         "name": "create",
-        "path": "/api/v2/externalcontacts/identifierlookup",
-        "description": "Fetch a contact using an identifier type and value."
-      },
-      {
-        "name": "create",
         "path": "/api/v2/externalcontacts/identifierlookup/contacts",
         "description": "Fetch a contact using an identifier type and value."
       },
@@ -6315,6 +6360,11 @@
         "name": "create",
         "path": "/api/v2/externalcontacts/identifierlookup/organizations",
         "description": "Fetch an external organization using an identifier type and value."
+      },
+      {
+        "name": "create",
+        "path": "/api/v2/externalcontacts/identifierlookup",
+        "description": "Fetch a contact using an identifier type and value."
       },
       {
         "name": "list",
@@ -7015,21 +7065,6 @@
         "description": "Execute Action and return response from 3rd party.  Responses will follow the schemas defined on the Action for success and error."
       },
       {
-        "name": "create",
-        "path": "/api/v2/integrations/actions/{actionId}/test",
-        "description": "Test the execution of an action. Responses will show execution steps broken out with intermediate results to help in debugging."
-      },
-      {
-        "name": "get",
-        "path": "/api/v2/integrations/actions/{actionId}/schemas/{fileName}",
-        "description": "Retrieve schema for an action based on filename."
-      },
-      {
-        "name": "get",
-        "path": "/api/v2/integrations/actions/{actionId}/templates/{fileName}",
-        "description": "Retrieve text of templates for an action based on filename."
-      },
-      {
         "name": "get",
         "path": "/api/v2/integrations/actions/{actionId}",
         "description": "Retrieves a single Action matching id."
@@ -7043,6 +7078,21 @@
         "name": "update",
         "path": "/api/v2/integrations/actions/{actionId}",
         "description": "Patch an Action"
+      },
+      {
+        "name": "get",
+        "path": "/api/v2/integrations/actions/{actionId}/schemas/{fileName}",
+        "description": "Retrieve schema for an action based on filename."
+      },
+      {
+        "name": "get",
+        "path": "/api/v2/integrations/actions/{actionId}/templates/{fileName}",
+        "description": "Retrieve text of templates for an action based on filename."
+      },
+      {
+        "name": "create",
+        "path": "/api/v2/integrations/actions/{actionId}/test",
+        "description": "Test the execution of an action. Responses will show execution steps broken out with intermediate results to help in debugging."
       },
       {
         "name": "get",
@@ -7210,14 +7260,14 @@
         "description": "Get a list of Nuance bots in the specified Integration asynchronously"
       },
       {
-        "name": "update",
-        "path": "/api/v2/integrations/speech/nuance/{nuanceIntegrationId}/bots/launch/settings",
-        "description": "Update the Nuance bot list for the specific bots made available to Genesys Cloud in the specified Integration"
-      },
-      {
         "name": "create",
         "path": "/api/v2/integrations/speech/nuance/{nuanceIntegrationId}/bots/launch/validate",
         "description": "Try out a single credential for a Nuance bot to know if the secret is correct"
+      },
+      {
+        "name": "update",
+        "path": "/api/v2/integrations/speech/nuance/{nuanceIntegrationId}/bots/launch/settings",
+        "description": "Update the Nuance bot list for the specific bots made available to Genesys Cloud in the specified Integration"
       },
       {
         "name": "list",
@@ -7332,11 +7382,6 @@
       },
       {
         "name": "get",
-        "path": "/api/v2/gamification/leaderboard/all/bestpoints",
-        "description": "Best Points by division or performance profile"
-      },
-      {
-        "name": "get",
         "path": "/api/v2/gamification/leaderboard",
         "description": "Leaderboard of the requesting user's division or performance profile"
       },
@@ -7349,6 +7394,11 @@
         "name": "get",
         "path": "/api/v2/gamification/leaderboard/all",
         "description": "Leaderboard by filter type"
+      },
+      {
+        "name": "get",
+        "path": "/api/v2/gamification/leaderboard/all/bestpoints",
+        "description": "Best Points by division or performance profile"
       },
       {
         "name": "get",
@@ -7372,13 +7422,13 @@
       },
       {
         "name": "create",
-        "path": "/api/v2/gamification/profiles/users/me/query",
-        "description": "Query performance profiles in date range for the current user"
+        "path": "/api/v2/gamification/profiles/users/{userId}/query",
+        "description": "Query performance profiles in date range for a user"
       },
       {
         "name": "create",
-        "path": "/api/v2/gamification/profiles/users/{userId}/query",
-        "description": "Query performance profiles in date range for a user"
+        "path": "/api/v2/gamification/profiles/users/me/query",
+        "description": "Query performance profiles in date range for the current user"
       },
       {
         "name": "get",
@@ -7541,24 +7591,24 @@
         "description": "Get insights overall trend for the current user"
       },
       {
+        "name": "list",
+        "path": "/api/v2/gamification/insights",
+        "description": "Get insights summary"
+      },
+      {
         "name": "get",
         "path": "/api/v2/gamification/insights/rankings",
         "description": "Get insights rankings"
       },
       {
         "name": "list",
-        "path": "/api/v2/gamification/insights",
-        "description": "Get insights summary"
+        "path": "/api/v2/gamification/insights/trends",
+        "description": "Get insights user trend for the current user"
       },
       {
         "name": "list",
         "path": "/api/v2/gamification/insights/users/{userId}/trends",
         "description": "Get insights user trend for the user"
-      },
-      {
-        "name": "list",
-        "path": "/api/v2/gamification/insights/trends",
-        "description": "Get insights user trend for the current user"
       },
       {
         "name": "list",
@@ -7577,11 +7627,6 @@
       },
       {
         "name": "get",
-        "path": "/api/v2/gamification/scorecards/profiles/{profileId}/metrics/{metricId}/values/trends",
-        "description": "Average performance values trends by metric of the requesting user"
-      },
-      {
-        "name": "get",
         "path": "/api/v2/gamification/scorecards/profiles/{profileId}/metrics/{metricId}/users/values/trends",
         "description": "Average performance values trends by metric of a division or a performance profile"
       },
@@ -7589,6 +7634,11 @@
         "name": "getusertrends",
         "path": "/api/v2/gamification/scorecards/profiles/{profileId}/metrics/{metricId}/users/{userId}/values/trends",
         "description": "Average performance values trends by metric of a user"
+      },
+      {
+        "name": "get",
+        "path": "/api/v2/gamification/scorecards/profiles/{profileId}/metrics/{metricId}/values/trends",
+        "description": "Average performance values trends by metric of the requesting user"
       },
       {
         "name": "list",
@@ -7632,11 +7682,6 @@
       },
       {
         "name": "get",
-        "path": "/api/v2/gamification/scorecards/users/{userId}/bestpoints",
-        "description": "Best points of a user"
-      },
-      {
-        "name": "get",
         "path": "/api/v2/gamification/scorecards/users/{userId}",
         "description": "Workday performance metrics for a user"
       },
@@ -7647,13 +7692,13 @@
       },
       {
         "name": "get",
-        "path": "/api/v2/gamification/scorecards/users/points/average",
-        "description": "Workday average points by target group"
+        "path": "/api/v2/gamification/scorecards/users/{userId}/bestpoints",
+        "description": "Best points of a user"
       },
       {
         "name": "get",
-        "path": "/api/v2/gamification/scorecards/users/values/average",
-        "description": "Workday average values by target group"
+        "path": "/api/v2/gamification/scorecards/users/values/trends",
+        "description": "Values trend by target group"
       },
       {
         "name": "get",
@@ -7672,8 +7717,13 @@
       },
       {
         "name": "get",
-        "path": "/api/v2/gamification/scorecards/users/values/trends",
-        "description": "Values trend by target group"
+        "path": "/api/v2/gamification/scorecards/users/points/average",
+        "description": "Workday average points by target group"
+      },
+      {
+        "name": "get",
+        "path": "/api/v2/gamification/scorecards/users/values/average",
+        "description": "Workday average values by target group"
       }
     ]
   },
@@ -7925,14 +7975,14 @@
         "description": "Deletes a log level for a flow by flow id."
       },
       {
-        "name": "list",
-        "path": "/api/v2/flows/instances/settings/loglevels",
-        "description": "Retrieve a list of LogLevels for the organization."
-      },
-      {
         "name": "get",
         "path": "/api/v2/flows/instances/settings/loglevels/characteristics",
         "description": "Gets the available flow log level characteristics for this organization."
+      },
+      {
+        "name": "list",
+        "path": "/api/v2/flows/instances/settings/loglevels",
+        "description": "Retrieve a list of LogLevels for the organization."
       },
       {
         "name": "create",
@@ -8148,6 +8198,16 @@
         "name": "batchdelete",
         "path": "/api/v2/flows",
         "description": "Batch-delete a list of flows"
+      },
+      {
+        "name": "get",
+        "path": "/api/v2/flows/businessprocess/executions/{flowExecutionId}",
+        "description": "Get the details of a business process flow execution."
+      },
+      {
+        "name": "create",
+        "path": "/api/v2/flows/businessprocess/executions",
+        "description": "Launch an instance of a business process flow."
       }
     ]
   },
@@ -8172,14 +8232,14 @@
         "description": "Get entities that the given entity requires"
       },
       {
-        "name": "get",
-        "path": "/api/v2/dependencies/type/{entityType}/id/{entityId}/connections/requiredbycounts",
-        "description": "An estimated count of entities that depend on this entity, including indirect dependencies."
-      },
-      {
         "name": "list",
         "path": "/api/v2/dependencies/type/{entityType}/id/{entityId}/connections/requiredby",
         "description": "Get entities that require the given entity"
+      },
+      {
+        "name": "get",
+        "path": "/api/v2/dependencies/type/{entityType}/id/{entityId}/connections/requiredbycounts",
+        "description": "An estimated count of entities that depend on this entity, including indirect dependencies."
       }
     ]
   },
@@ -8614,13 +8674,18 @@
       },
       {
         "name": "create",
+        "path": "/api/v2/outbound/contactlists/{contactListId}/contacts/bulk/remove",
+        "description": "Start an async job to delete contacts using a filter."
+      },
+      {
+        "name": "create",
         "path": "/api/v2/outbound/contactlists/{contactListId}/contacts/bulk/update",
         "description": "Start an async job to bulk edit contacts."
       },
       {
         "name": "create",
-        "path": "/api/v2/outbound/contactlists/{contactListId}/contacts/bulk/remove",
-        "description": "Start an async job to delete contacts using a filter."
+        "path": "/api/v2/outbound/contactlists/{contactListId}/contacts/search/counts",
+        "description": "Count contacts from a contact list matching filter criteria."
       },
       {
         "name": "create",
@@ -8923,9 +8988,19 @@
         "description": "Update the Dialer wrap up code mapping."
       },
       {
+        "name": "create",
+        "path": "/api/v2/outbound/diagnostics/campaigns/currentstate/bulk",
+        "description": "Get current state for multiple campaigns"
+      },
+      {
         "name": "get",
         "path": "/api/v2/outbound/diagnostics/campaigns/{campaignId}/summary",
         "description": "Get diagnostic summary for a single campaign"
+      },
+      {
+        "name": "get",
+        "path": "/api/v2/outbound/diagnostics/campaigns/{campaignId}/currentstate",
+        "description": "Get current state for a campaign"
       },
       {
         "name": "get",
@@ -9233,13 +9308,13 @@
       },
       {
         "name": "get",
-        "path": "/api/v2/languages/translations/users/{userId}",
-        "description": "Get effective language translation for a user"
+        "path": "/api/v2/languages/translations/builtin",
+        "description": "Get the builtin translation for a language"
       },
       {
         "name": "get",
-        "path": "/api/v2/languages/translations/builtin",
-        "description": "Get the builtin translation for a language"
+        "path": "/api/v2/languages/translations/users/{userId}",
+        "description": "Get effective language translation for a user"
       },
       {
         "name": "get",
@@ -9450,11 +9525,6 @@
       },
       {
         "name": "get",
-        "path": "/api/v2/greetings/{greetingId}/users/downloads",
-        "description": "Download a user greeting recording"
-      },
-      {
-        "name": "get",
         "path": "/api/v2/greetings/{greetingId}/groups/downloads",
         "description": "Download a group greeting recording"
       },
@@ -9462,6 +9532,11 @@
         "name": "get",
         "path": "/api/v2/greetings/{greetingId}/downloads",
         "description": "Download a organization greeting recording"
+      },
+      {
+        "name": "get",
+        "path": "/api/v2/greetings/{greetingId}/users/downloads",
+        "description": "Download a user greeting recording"
       },
       {
         "name": "get",
@@ -9530,6 +9605,11 @@
         "description": "Add a turn to a guide session."
       },
       {
+        "name": "create",
+        "path": "/api/v2/guides/{guideId}/versions/{versionId}/jobs",
+        "description": "Start the publishing of a guide version."
+      },
+      {
         "name": "get",
         "path": "/api/v2/guides/{guideId}/versions/{versionId}/jobs/{jobId}",
         "description": "Get the status of the publishing job for this guide version."
@@ -9543,11 +9623,6 @@
         "name": "update",
         "path": "/api/v2/guides/{guideId}/versions/{versionId}",
         "description": "Update a guide version."
-      },
-      {
-        "name": "create",
-        "path": "/api/v2/guides/{guideId}/versions/{versionId}/jobs",
-        "description": "Start the publishing of a guide version."
       },
       {
         "name": "create",
@@ -9580,14 +9655,14 @@
         "description": "Generate presigned URL for uploading a file content to generate guide"
       },
       {
-        "name": "get",
-        "path": "/api/v2/guides/transcripts/discovery/{snapshotId}",
-        "description": "Get the status of a discovery snapshot."
-      },
-      {
         "name": "create",
         "path": "/api/v2/guides/transcripts/discovery",
         "description": "Create a discovery job."
+      },
+      {
+        "name": "get",
+        "path": "/api/v2/guides/transcripts/discovery/{snapshotId}",
+        "description": "Get the status of a discovery snapshot."
       },
       {
         "name": "get",
@@ -9873,31 +9948,6 @@
       },
       {
         "name": "get",
-        "path": "/api/v2/journey/outcomes/{outcomeId}",
-        "description": "Deprecated. Retrieve a single outcome."
-      },
-      {
-        "name": "delete",
-        "path": "/api/v2/journey/outcomes/{outcomeId}",
-        "description": "Deprecated. Delete an outcome."
-      },
-      {
-        "name": "update",
-        "path": "/api/v2/journey/outcomes/{outcomeId}",
-        "description": "Deprecated. Update an outcome."
-      },
-      {
-        "name": "list",
-        "path": "/api/v2/journey/outcomes",
-        "description": "Deprecated. Retrieve all outcomes."
-      },
-      {
-        "name": "create",
-        "path": "/api/v2/journey/outcomes",
-        "description": "Deprecated. Create an outcome."
-      },
-      {
-        "name": "get",
         "path": "/api/v2/journey/sessions/{sessionId}/outcomescores",
         "description": "Deprecated. Retrieve latest outcome score associated with a session for all outcomes."
       },
@@ -10000,6 +10050,11 @@
         "name": "get",
         "path": "/api/v2/journey/views/data/details",
         "description": "Get details about the data available for journey queries including oldest and newest event dates"
+      },
+      {
+        "name": "get",
+        "path": "/api/v2/journey/views/effort/scores",
+        "description": "Get effort score data"
       },
       {
         "name": "create",
@@ -10754,6 +10809,11 @@
       },
       {
         "name": "create",
+        "path": "/api/v2/knowledge/guest/sessions/{sessionId}/documents/{documentId}/views",
+        "description": "Create view event for a document."
+      },
+      {
+        "name": "create",
         "path": "/api/v2/knowledge/guest/sessions/{sessionId}/documents/{documentId}/copies",
         "description": "Indicate that the document was copied by the user."
       },
@@ -10761,11 +10821,6 @@
         "name": "create",
         "path": "/api/v2/knowledge/guest/sessions/{sessionId}/documents/presentations",
         "description": "Indicate that documents were presented to the user."
-      },
-      {
-        "name": "create",
-        "path": "/api/v2/knowledge/guest/sessions/{sessionId}/documents/{documentId}/views",
-        "description": "Create view event for a document."
       },
       {
         "name": "list",
@@ -11577,13 +11632,13 @@
       },
       {
         "name": "list",
-        "path": "/api/v2/quality/forms/surveys/bulk/contexts",
-        "description": "Retrieve a list of the latest form versions by context ids"
+        "path": "/api/v2/quality/forms/surveys/bulk",
+        "description": "Retrieve a list of survey forms by their ids"
       },
       {
         "name": "list",
-        "path": "/api/v2/quality/forms/surveys/bulk",
-        "description": "Retrieve a list of survey forms by their ids"
+        "path": "/api/v2/quality/forms/surveys/bulk/contexts",
+        "description": "Retrieve a list of the latest form versions by context ids"
       },
       {
         "name": "list",
@@ -11703,16 +11758,6 @@
         "description": "Deprecated: Instead use /api/v2/workforcemanagement/businessunits/{businessUnitId}/activitycodes. Get the list of activity codes"
       },
       {
-        "name": "list",
-        "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activitycodes",
-        "description": "Get activity codes"
-      },
-      {
-        "name": "create",
-        "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activitycodes",
-        "description": "Create a new activity code"
-      },
-      {
         "name": "get",
         "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activitycodes/{activityCodeId}",
         "description": "Get an activity code"
@@ -11728,6 +11773,16 @@
         "description": "Update an activity code"
       },
       {
+        "name": "list",
+        "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activitycodes",
+        "description": "Get activity codes"
+      },
+      {
+        "name": "create",
+        "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activitycodes",
+        "description": "Create a new activity code"
+      },
+      {
         "name": "update",
         "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activitycodes/bulk",
         "description": "Update multiple activity codes"
@@ -11741,16 +11796,6 @@
         "name": "create",
         "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/intraday",
         "description": "Get intraday data for the given date for the requested planningGroupIds"
-      },
-      {
-        "name": "get",
-        "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekDateId}/shorttermforecasts/{forecastId}",
-        "description": "Get a short term forecast"
-      },
-      {
-        "name": "delete",
-        "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekDateId}/shorttermforecasts/{forecastId}",
-        "description": "Delete a short term forecast"
       },
       {
         "name": "list",
@@ -11774,18 +11819,28 @@
       },
       {
         "name": "get",
-        "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekDateId}/shorttermforecasts/{forecastId}/generationresults",
-        "description": "Gets the forecast generation results"
+        "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekDateId}/shorttermforecasts/{forecastId}",
+        "description": "Get a short term forecast"
+      },
+      {
+        "name": "delete",
+        "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekDateId}/shorttermforecasts/{forecastId}",
+        "description": "Delete a short term forecast"
       },
       {
         "name": "get",
-        "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekDateId}/shorttermforecasts/{forecastId}/data",
-        "description": "Get the result of a short term forecast calculation"
+        "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekDateId}/shorttermforecasts/{forecastId}/generationresults",
+        "description": "Gets the forecast generation results"
       },
       {
         "name": "list",
         "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekDateId}/shorttermforecasts/{forecastId}/planninggroups",
         "description": "Gets the forecast planning group snapshot"
+      },
+      {
+        "name": "get",
+        "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekDateId}/shorttermforecasts/{forecastId}/data",
+        "description": "Get the result of a short term forecast calculation"
       },
       {
         "name": "get",
@@ -11968,16 +12023,6 @@
         "description": "Gets a summary of all shift trades in the matched state"
       },
       {
-        "name": "list",
-        "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/staffinggroups",
-        "description": "Gets a list of staffing groups"
-      },
-      {
-        "name": "create",
-        "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/staffinggroups",
-        "description": "Creates a new staffing group"
-      },
-      {
         "name": "get",
         "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/staffinggroups/{staffingGroupId}",
         "description": "Gets a staffing group"
@@ -11991,6 +12036,16 @@
         "name": "update",
         "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/staffinggroups/{staffingGroupId}",
         "description": "Updates a staffing group"
+      },
+      {
+        "name": "list",
+        "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/staffinggroups",
+        "description": "Gets a list of staffing groups"
+      },
+      {
+        "name": "create",
+        "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/staffinggroups",
+        "description": "Creates a new staffing group"
       },
       {
         "name": "create",
@@ -12193,6 +12248,11 @@
         "description": "Gets an activity plan deletion job"
       },
       {
+        "name": "get",
+        "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences/{occurrenceId}/sessions/deletions/jobs/{jobId}",
+        "description": "Gets an activity plan sessions deletion job"
+      },
+      {
         "name": "create",
         "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences/{occurrenceId}/sessions/{sessionId}/users/deletions/jobs",
         "description": "Triggers a job to delete users from a session in the activity plan occurrence"
@@ -12206,11 +12266,6 @@
         "name": "create",
         "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences/{occurrenceId}/sessions/deletions/jobs",
         "description": "Triggers a job to delete sessions for the activity plan occurrence"
-      },
-      {
-        "name": "get",
-        "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences/{occurrenceId}/sessions/deletions/jobs/{jobId}",
-        "description": "Gets an activity plan sessions deletion job"
       },
       {
         "name": "list",
@@ -12343,6 +12398,11 @@
         "description": "Query the status of an adherence explanation operation. Only the user who started the operation can query the status"
       },
       {
+        "name": "create",
+        "path": "/api/v2/workforcemanagement/agents/{agentId}/adherence/explanations",
+        "description": "Add an adherence explanation for the requested user"
+      },
+      {
         "name": "get",
         "path": "/api/v2/workforcemanagement/agents/{agentId}/adherence/explanations/{explanationId}",
         "description": "Get an adherence explanation"
@@ -12351,11 +12411,6 @@
         "name": "update",
         "path": "/api/v2/workforcemanagement/agents/{agentId}/adherence/explanations/{explanationId}",
         "description": "Update an adherence explanation"
-      },
-      {
-        "name": "create",
-        "path": "/api/v2/workforcemanagement/agents/{agentId}/adherence/explanations",
-        "description": "Add an adherence explanation for the requested user"
       },
       {
         "name": "create",
@@ -12368,14 +12423,14 @@
         "description": "Query adherence explanations across an entire business unit for the requested period"
       },
       {
-        "name": "get",
-        "path": "/api/v2/workforcemanagement/adherence/explanations/{explanationId}",
-        "description": "Get an adherence explanation for the current user"
-      },
-      {
         "name": "create",
         "path": "/api/v2/workforcemanagement/adherence/explanations",
         "description": "Submit an adherence explanation for the current user"
+      },
+      {
+        "name": "get",
+        "path": "/api/v2/workforcemanagement/adherence/explanations/{explanationId}",
+        "description": "Get an adherence explanation for the current user"
       },
       {
         "name": "create",
@@ -12444,13 +12499,13 @@
       },
       {
         "name": "create",
-        "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/unavailabletimes/schedules/query",
-        "description": "Get agent schedule generation unavailable times"
+        "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/unavailabletimes/settings/query",
+        "description": "Query availability management units settings"
       },
       {
         "name": "create",
-        "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/unavailabletimes/settings/query",
-        "description": "Query availability management units settings"
+        "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/unavailabletimes/schedules/query",
+        "description": "Get agent schedule generation unavailable times"
       },
       {
         "name": "update",
@@ -12478,11 +12533,6 @@
         "description": "Update alternative shifts settings for a business unit"
       },
       {
-        "name": "create",
-        "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/alternativeshifts/trades/search",
-        "description": "List alternative shifts trades for a given management unit or agent"
-      },
-      {
         "name": "get",
         "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/alternativeshifts/trades/search/jobs/{jobId}",
         "description": "Query the status of an alternative shift search trade operation. Only the user who started the operation can query the status"
@@ -12491,6 +12541,11 @@
         "name": "get",
         "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/alternativeshifts/trades/{tradeId}",
         "description": "Get an alternative shifts trade in a business unit for a given trade ID"
+      },
+      {
+        "name": "create",
+        "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/alternativeshifts/trades/search",
+        "description": "List alternative shifts trades for a given management unit or agent"
       },
       {
         "name": "create",
@@ -12703,16 +12758,6 @@
         "description": "Get the daily waitlist positions of a time off request for the current user"
       },
       {
-        "name": "list",
-        "path": "/api/v2/workforcemanagement/timeoffrequests",
-        "description": "Get a list of time off requests for the current user"
-      },
-      {
-        "name": "create",
-        "path": "/api/v2/workforcemanagement/timeoffrequests",
-        "description": "Create a time off request for the current user"
-      },
-      {
         "name": "get",
         "path": "/api/v2/workforcemanagement/timeoffrequests/{timeOffRequestId}",
         "description": "Get a time off request for the current user"
@@ -12723,14 +12768,14 @@
         "description": "Update a time off request for the current user"
       },
       {
-        "name": "update",
-        "path": "/api/v2/workforcemanagement/unavailabletimes",
-        "description": "Update agent unavailable times"
+        "name": "list",
+        "path": "/api/v2/workforcemanagement/timeoffrequests",
+        "description": "Get a list of time off requests for the current user"
       },
       {
         "name": "create",
-        "path": "/api/v2/workforcemanagement/unavailabletimes/validation/jobs",
-        "description": "Validates proposed changes to an agent's unavailable time spans against scheduling rules and constraints for a specific week"
+        "path": "/api/v2/workforcemanagement/timeoffrequests",
+        "description": "Create a time off request for the current user"
       },
       {
         "name": "create",
@@ -12748,9 +12793,14 @@
         "description": "Query agent unavailable times validation job"
       },
       {
-        "name": "get",
-        "path": "/api/v2/workforcemanagement/workplanbids",
-        "description": "Gets the list of work plan bids that belong to an agent"
+        "name": "update",
+        "path": "/api/v2/workforcemanagement/unavailabletimes",
+        "description": "Update agent unavailable times"
+      },
+      {
+        "name": "create",
+        "path": "/api/v2/workforcemanagement/unavailabletimes/validation/jobs",
+        "description": "Validates proposed changes to an agent's unavailable time spans against scheduling rules and constraints for a specific week"
       },
       {
         "name": "get",
@@ -12769,18 +12819,23 @@
       },
       {
         "name": "get",
+        "path": "/api/v2/workforcemanagement/workplanbids",
+        "description": "Gets the list of work plan bids that belong to an agent"
+      },
+      {
+        "name": "get",
         "path": "/api/v2/workforcemanagement/alternativeshifts/settings",
         "description": "Get alternative shifts settings from the current logged in agent’s business unit"
       },
       {
         "name": "create",
-        "path": "/api/v2/workforcemanagement/agentschedules/mine",
-        "description": "Get published schedule for the current user"
+        "path": "/api/v2/workforcemanagement/agentschedules/managementunits/mine",
+        "description": "Fetch agent schedules for the logged in user's management unit"
       },
       {
         "name": "create",
-        "path": "/api/v2/workforcemanagement/agentschedules/managementunits/mine",
-        "description": "Fetch agent schedules for the logged in user's management unit"
+        "path": "/api/v2/workforcemanagement/agentschedules/mine",
+        "description": "Get published schedule for the current user"
       },
       {
         "name": "create",
@@ -12858,14 +12913,14 @@
         "description": "Trigger validation process for historical import"
       },
       {
-        "name": "create",
-        "path": "/api/v2/workforcemanagement/agents/integrations/hris/query",
-        "description": "Query integrations for agents"
-      },
-      {
         "name": "update",
         "path": "/api/v2/workforcemanagement/agents/{agentId}/integrations/hris",
         "description": "Update integrations for agent"
+      },
+      {
+        "name": "create",
+        "path": "/api/v2/workforcemanagement/agents/integrations/hris/query",
+        "description": "Query integrations for agents"
       },
       {
         "name": "get",
@@ -12894,13 +12949,13 @@
       },
       {
         "name": "create",
-        "path": "/api/v2/workforcemanagement/agents/opportunities/enrollments/bulk/statuses/update",
-        "description": "Bulk update enrollment status for the authenticated agent"
+        "path": "/api/v2/workforcemanagement/agents/opportunities/enrollments/bulk/add",
+        "description": "Bulk add enrollments to opportunities for the authenticated agent"
       },
       {
         "name": "create",
-        "path": "/api/v2/workforcemanagement/agents/opportunities/enrollments/bulk/add",
-        "description": "Bulk add enrollments to opportunities for the authenticated agent"
+        "path": "/api/v2/workforcemanagement/agents/opportunities/enrollments/bulk/statuses/update",
+        "description": "Bulk update enrollment status for the authenticated agent"
       },
       {
         "name": "create",
@@ -12979,16 +13034,6 @@
       },
       {
         "name": "get",
-        "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}/groups/summary",
-        "description": "Get summary of bid groups that belong to a schedule bid"
-      },
-      {
-        "name": "create",
-        "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}/groups",
-        "description": "Add a bid group in a given schedule bid"
-      },
-      {
-        "name": "get",
         "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}/groups/{bidGroupId}",
         "description": "Get a schedule bid group"
       },
@@ -13004,6 +13049,16 @@
       },
       {
         "name": "get",
+        "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}/groups/summary",
+        "description": "Get summary of bid groups that belong to a schedule bid"
+      },
+      {
+        "name": "create",
+        "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}/groups",
+        "description": "Add a bid group in a given schedule bid"
+      },
+      {
+        "name": "get",
         "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}/groups/{bidGroupId}/preferences",
         "description": "Get agents schedule bid preferences for a bid group"
       },
@@ -13011,21 +13066,6 @@
         "name": "update",
         "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}/groups/{bidGroupId}/preferences",
         "description": "Overrides the assigned schedule bid for the specified agents"
-      },
-      {
-        "name": "get",
-        "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}",
-        "description": "Get a schedule bid"
-      },
-      {
-        "name": "delete",
-        "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}",
-        "description": "Delete a schedule bid"
-      },
-      {
-        "name": "update",
-        "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}",
-        "description": "Update a schedule bid"
       },
       {
         "name": "list",
@@ -13041,6 +13081,21 @@
         "name": "create",
         "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/effectiveschedulesets",
         "description": "Fetch all the agents with effective schedule set for the given BU"
+      },
+      {
+        "name": "get",
+        "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}",
+        "description": "Get a schedule bid"
+      },
+      {
+        "name": "delete",
+        "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}",
+        "description": "Delete a schedule bid"
+      },
+      {
+        "name": "update",
+        "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}",
+        "description": "Update a schedule bid"
       },
       {
         "name": "create",
@@ -13348,11 +13403,6 @@
         "description": "Request a historical shrinkage report"
       },
       {
-        "name": "list",
-        "path": "/api/v2/workforcemanagement/managementunits/{managementUnitId}/users/{userId}/timeoffrequests",
-        "description": "Get a list of time off requests for a given user"
-      },
-      {
         "name": "get",
         "path": "/api/v2/workforcemanagement/managementunits/{managementUnitId}/users/{userId}/timeoffrequests/{timeOffRequestId}",
         "description": "Get a time off request"
@@ -13361,6 +13411,11 @@
         "name": "update",
         "path": "/api/v2/workforcemanagement/managementunits/{managementUnitId}/users/{userId}/timeoffrequests/{timeOffRequestId}",
         "description": "Update a time off request"
+      },
+      {
+        "name": "list",
+        "path": "/api/v2/workforcemanagement/managementunits/{managementUnitId}/users/{userId}/timeoffrequests",
+        "description": "Get a list of time off requests for a given user"
       },
       {
         "name": "create",
@@ -13403,14 +13458,14 @@
         "description": "Estimates available time off for an agent"
       },
       {
-        "name": "update",
-        "path": "/api/v2/workforcemanagement/timeoffrequests/evaluate/jobs/{jobId}/status",
-        "description": "Update status of time-off request evaluation job operation"
-      },
-      {
         "name": "get",
         "path": "/api/v2/workforcemanagement/timeoffrequests/evaluate/jobs/{jobId}",
         "description": "Query the status of time-off request evaluation job operation. Only the user who started the operation can query the status"
+      },
+      {
+        "name": "update",
+        "path": "/api/v2/workforcemanagement/timeoffrequests/evaluate/jobs/{jobId}/status",
+        "description": "Update status of time-off request evaluation job operation"
       },
       {
         "name": "create",
@@ -13438,11 +13493,6 @@
         "description": "Deletes a time-off limit object"
       },
       {
-        "name": "update",
-        "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/values",
-        "description": "Sets daily values for a date range of time-off limit object"
-      },
-      {
         "name": "list",
         "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits",
         "description": "Gets a list of time-off limit objects"
@@ -13451,6 +13501,11 @@
         "name": "create",
         "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits",
         "description": "Creates a new time-off limit object"
+      },
+      {
+        "name": "update",
+        "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/values",
+        "description": "Sets daily values for a date range of time-off limit object"
       },
       {
         "name": "createforlimits",
@@ -13503,11 +13558,6 @@
         "description": "Updates a time off limit object."
       },
       {
-        "name": "update",
-        "path": "/api/v2/workforcemanagement/managementunits/{managementUnitId}/timeofflimits/{timeOffLimitId}/values",
-        "description": "Sets daily values for a date range of time off limit object"
-      },
-      {
         "name": "list",
         "path": "/api/v2/workforcemanagement/managementunits/{managementUnitId}/timeofflimits",
         "description": "Gets a list of time off limit objects under management unit."
@@ -13518,6 +13568,11 @@
         "description": "Creates a new time off limit object under management unit."
       },
       {
+        "name": "update",
+        "path": "/api/v2/workforcemanagement/managementunits/{managementUnitId}/timeofflimits/{timeOffLimitId}/values",
+        "description": "Sets daily values for a date range of time off limit object"
+      },
+      {
         "name": "create",
         "path": "/api/v2/workforcemanagement/managementunits/{managementUnitId}/timeofflimits/values/query",
         "description": "Retrieves time off limit related values based on a given set of filters. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/values/query instead"
@@ -13526,6 +13581,16 @@
         "name": "get",
         "path": "/api/v2/workforcemanagement/managementunits/{managementUnitId}/users/{userId}/timeoffrequests/{timeOffRequestId}/timeofflimits",
         "description": "Retrieves time off limit, allocated and waitlisted values according to specific time off request"
+      },
+      {
+        "name": "list",
+        "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans",
+        "description": "Gets a list of time-off plans"
+      },
+      {
+        "name": "create",
+        "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans",
+        "description": "Creates a new time-off plan"
       },
       {
         "name": "get",
@@ -13544,13 +13609,13 @@
       },
       {
         "name": "list",
-        "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans",
-        "description": "Gets a list of time-off plans"
+        "path": "/api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffplans",
+        "description": "Gets a list of time off plans. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans instead"
       },
       {
         "name": "create",
-        "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans",
-        "description": "Creates a new time-off plan"
+        "path": "/api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffplans",
+        "description": "Creates a new time off plan. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans instead"
       },
       {
         "name": "get",
@@ -13566,16 +13631,6 @@
         "name": "update",
         "path": "/api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffplans/{timeOffPlanId}",
         "description": "Updates a time off plan. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans/{timeOffPlanId} instead"
-      },
-      {
-        "name": "list",
-        "path": "/api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffplans",
-        "description": "Gets a list of time off plans. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans instead"
-      },
-      {
-        "name": "create",
-        "path": "/api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffplans",
-        "description": "Creates a new time off plan. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans instead"
       },
       {
         "name": "create",
@@ -15077,14 +15132,14 @@
         "description": "Provide meta-data a screen recording."
       },
       {
-        "name": "get",
-        "path": "/api/v2/recordings/screensessions/details",
-        "description": "Retrieves an object containing the total number of concurrent active screen recordings"
-      },
-      {
         "name": "create",
         "path": "/api/v2/recordings/screensessions/acknowledge",
         "description": "Acknowledge a screen recording."
+      },
+      {
+        "name": "get",
+        "path": "/api/v2/recordings/screensessions/details",
+        "description": "Retrieves an object containing the total number of concurrent active screen recordings"
       }
     ]
   },
@@ -15376,6 +15431,16 @@
         "description": "Get a service provider's configuration"
       },
       {
+        "name": "list",
+        "path": "/api/v2/scim/users",
+        "description": "Get a list of users"
+      },
+      {
+        "name": "create",
+        "path": "/api/v2/scim/users",
+        "description": "Create a user"
+      },
+      {
         "name": "get",
         "path": "/api/v2/scim/users/{userId}",
         "description": "Get a user"
@@ -15394,16 +15459,6 @@
         "name": "update",
         "path": "/api/v2/scim/users/{userId}",
         "description": "Modify a user"
-      },
-      {
-        "name": "list",
-        "path": "/api/v2/scim/users",
-        "description": "Get a list of users"
-      },
-      {
-        "name": "create",
-        "path": "/api/v2/scim/users",
-        "description": "Create a user"
       },
       {
         "name": "get",
@@ -15451,6 +15506,16 @@
         "description": "Get a service provider's configuration"
       },
       {
+        "name": "list",
+        "path": "/api/v2/scim/v2/users",
+        "description": "Get a list of users"
+      },
+      {
+        "name": "create",
+        "path": "/api/v2/scim/v2/users",
+        "description": "Create a user"
+      },
+      {
         "name": "get",
         "path": "/api/v2/scim/v2/users/{userId}",
         "description": "Get a user"
@@ -15469,16 +15534,6 @@
         "name": "modify",
         "path": "/api/v2/scim/v2/users/{userId}",
         "description": "Modify a user"
-      },
-      {
-        "name": "list",
-        "path": "/api/v2/scim/v2/users",
-        "description": "Get a list of users"
-      },
-      {
-        "name": "create",
-        "path": "/api/v2/scim/v2/users",
-        "description": "Create a user"
       }
     ]
   },
@@ -15575,6 +15630,11 @@
     "description": "/api/v2/socialmedia",
     "resources": [
       {
+        "name": "create",
+        "path": "/api/v2/socialmedia/analytics/aggregates/jobs",
+        "description": "Query for social media aggregates asynchronously"
+      },
+      {
         "name": "get",
         "path": "/api/v2/socialmedia/analytics/aggregates/jobs/{jobId}",
         "description": "Get status for async query for social media aggregates"
@@ -15583,11 +15643,6 @@
         "name": "list",
         "path": "/api/v2/socialmedia/analytics/aggregates/jobs/{jobId}/results",
         "description": "Fetch a page of results for an async social media query"
-      },
-      {
-        "name": "create",
-        "path": "/api/v2/socialmedia/analytics/aggregates/jobs",
-        "description": "Query for social media aggregates asynchronously"
       },
       {
         "name": "create",
@@ -16006,6 +16061,31 @@
         "description": "Get supported dialects for each transcription engine"
       },
       {
+        "name": "get",
+        "path": "/api/v2/speechandtextanalytics/reprocessing/jobs/{jobId}/interactions",
+        "description": "Get a Speech & Text Analytics Reprocessing interactions statuses by job id"
+      },
+      {
+        "name": "get",
+        "path": "/api/v2/speechandtextanalytics/reprocessing/jobs/{jobId}",
+        "description": "Get a Speech & Text Analytics reprocess job by id"
+      },
+      {
+        "name": "delete",
+        "path": "/api/v2/speechandtextanalytics/reprocessing/jobs/{jobId}",
+        "description": "Delete a Speech & Text Analytics Reprocessing job by Id"
+      },
+      {
+        "name": "list",
+        "path": "/api/v2/speechandtextanalytics/reprocessing/jobs",
+        "description": "Get the list of Speech & Text Analytics reprocess jobs"
+      },
+      {
+        "name": "create",
+        "path": "/api/v2/speechandtextanalytics/reprocessing/jobs",
+        "description": "Create a Speech & Text Analytics reprocess job."
+      },
+      {
         "name": "list",
         "path": "/api/v2/speechandtextanalytics/sentiment/dialects",
         "description": "Get the list of Speech & Text Analytics sentiment supported dialects"
@@ -16189,31 +16269,6 @@
         "name": "get",
         "path": "/api/v2/speechandtextanalytics/translations/languages/{languageId}/conversations/{conversationId}",
         "description": "Translate a single interaction recording (or an email conversation)"
-      },
-      {
-        "name": "get",
-        "path": "/api/v2/speechandtextanalytics/reprocessing/jobs/{jobId}/interactions",
-        "description": "Get a Speech & Text Analytics Reprocessing interactions statuses by job id"
-      },
-      {
-        "name": "get",
-        "path": "/api/v2/speechandtextanalytics/reprocessing/jobs/{jobId}",
-        "description": "Get a Speech & Text Analytics reprocess job by id"
-      },
-      {
-        "name": "delete",
-        "path": "/api/v2/speechandtextanalytics/reprocessing/jobs/{jobId}",
-        "description": "Delete a Speech & Text Analytics Reprocessing job by Id"
-      },
-      {
-        "name": "list",
-        "path": "/api/v2/speechandtextanalytics/reprocessing/jobs",
-        "description": "Get the list of Speech & Text Analytics reprocess jobs"
-      },
-      {
-        "name": "create",
-        "path": "/api/v2/speechandtextanalytics/reprocessing/jobs",
-        "description": "Create a Speech & Text Analytics reprocess job."
       }
     ]
   },
@@ -16273,14 +16328,14 @@
     "description": "/api/v2/stations",
     "resources": [
       {
-        "name": "delete",
-        "path": "/api/v2/stations/{stationId}/associateduser",
-        "description": "Unassigns the user assigned to this station"
-      },
-      {
         "name": "get",
         "path": "/api/v2/stations/{stationId}",
         "description": "Get station."
+      },
+      {
+        "name": "delete",
+        "path": "/api/v2/stations/{stationId}/associateduser",
+        "description": "Unassigns the user assigned to this station"
       },
       {
         "name": "list",
@@ -16619,16 +16674,6 @@
         "description": "Creates a new emergency group"
       },
       {
-        "name": "create",
-        "path": "/api/v2/architect/grammars/{grammarId}/languages/{languageCode}/files/dtmf",
-        "description": "Creates a presigned URL for uploading a grammar DTMF mode file"
-      },
-      {
-        "name": "delete",
-        "path": "/api/v2/architect/grammars/{grammarId}/languages/{languageCode}/files/dtmf",
-        "description": "Clear the DTMF mode file for the grammar language if there is one"
-      },
-      {
         "name": "get",
         "path": "/api/v2/architect/grammars/{grammarId}/languages/{languageCode}",
         "description": "Get a grammar language."
@@ -16642,6 +16687,16 @@
         "name": "update",
         "path": "/api/v2/architect/grammars/{grammarId}/languages/{languageCode}",
         "description": "Updates a grammar language"
+      },
+      {
+        "name": "create",
+        "path": "/api/v2/architect/grammars/{grammarId}/languages/{languageCode}/files/dtmf",
+        "description": "Creates a presigned URL for uploading a grammar DTMF mode file"
+      },
+      {
+        "name": "delete",
+        "path": "/api/v2/architect/grammars/{grammarId}/languages/{languageCode}/files/dtmf",
+        "description": "Clear the DTMF mode file for the grammar language if there is one"
       },
       {
         "name": "create",
@@ -16724,6 +16779,11 @@
         "description": "Get a pageable list of basic ivr configuration information objects filterable by query parameters."
       },
       {
+        "name": "delete",
+        "path": "/api/v2/architect/prompts/{promptId}/resources/{languageCode}/audio",
+        "description": "Delete specified user prompt resource audio"
+      },
+      {
         "name": "get",
         "path": "/api/v2/architect/prompts/{promptId}/resources/{languageCode}",
         "description": "Get specified user prompt resource"
@@ -16737,11 +16797,6 @@
         "name": "delete",
         "path": "/api/v2/architect/prompts/{promptId}/resources/{languageCode}",
         "description": "Delete specified user prompt resource"
-      },
-      {
-        "name": "delete",
-        "path": "/api/v2/architect/prompts/{promptId}/resources/{languageCode}/audio",
-        "description": "Delete specified user prompt resource audio"
       },
       {
         "name": "list",
@@ -17041,13 +17096,13 @@
       },
       {
         "name": "create",
-        "path": "/api/v2/taskmanagement/workitems/{workitemId}/disconnect",
-        "description": "Disconnect the assignee of the workitem"
+        "path": "/api/v2/taskmanagement/workitems/{workitemId}/terminate",
+        "description": "Terminate a workitem"
       },
       {
         "name": "create",
-        "path": "/api/v2/taskmanagement/workitems/{workitemId}/terminate",
-        "description": "Terminate a workitem"
+        "path": "/api/v2/taskmanagement/workitems/{workitemId}/disconnect",
+        "description": "Disconnect the assignee of the workitem"
       },
       {
         "name": "get",
@@ -17206,11 +17261,6 @@
       },
       {
         "name": "list",
-        "path": "/api/v2/taskmanagement/worktypes/{worktypeId}/history",
-        "description": "Get a listing of a worktype's attribute change history"
-      },
-      {
-        "name": "list",
         "path": "/api/v2/taskmanagement/worktypes/{worktypeId}/versions",
         "description": "Get all versions of a worktype"
       },
@@ -17218,6 +17268,11 @@
         "name": "get",
         "path": "/api/v2/taskmanagement/worktypes/{worktypeId}/versions/{entityVersion}",
         "description": "Get a version of a worktype"
+      },
+      {
+        "name": "list",
+        "path": "/api/v2/taskmanagement/worktypes/{worktypeId}/history",
+        "description": "Get a listing of a worktype's attribute change history"
       },
       {
         "name": "create",
@@ -17396,9 +17451,9 @@
         "description": "Retrieve the list of your notifications."
       },
       {
-        "name": "create",
-        "path": "/api/v2/coaching/scheduleslots/query",
-        "description": "Get list of possible slots where a coaching appointment can be scheduled."
+        "name": "get",
+        "path": "/api/v2/coaching/scheduleslots/jobs/{jobId}",
+        "description": "Retrieve the status of the job for the slots where a coaching appointment can be scheduled."
       },
       {
         "name": "create",
@@ -17406,9 +17461,9 @@
         "description": "Start job to retrieve the slots where a coaching appointment can be scheduled."
       },
       {
-        "name": "get",
-        "path": "/api/v2/coaching/scheduleslots/jobs/{jobId}",
-        "description": "Retrieve the status of the job for the slots where a coaching appointment can be scheduled."
+        "name": "create",
+        "path": "/api/v2/coaching/scheduleslots/query",
+        "description": "Get list of possible slots where a coaching appointment can be scheduled."
       },
       {
         "name": "list",
@@ -17483,16 +17538,6 @@
         "description": "Update Learning Assignment"
       },
       {
-        "name": "list",
-        "path": "/api/v2/learning/assignments",
-        "description": "List of Learning module Assignments"
-      },
-      {
-        "name": "create",
-        "path": "/api/v2/learning/assignments",
-        "description": "Create Learning Assignment"
-      },
-      {
         "name": "update",
         "path": "/api/v2/learning/assignments/{assignmentId}/reschedule",
         "description": "Reschedule Learning Assignment"
@@ -17501,6 +17546,16 @@
         "name": "list",
         "path": "/api/v2/learning/assignments/me",
         "description": "List of Learning Assignments assigned to current user"
+      },
+      {
+        "name": "list",
+        "path": "/api/v2/learning/assignments",
+        "description": "List of Learning module Assignments"
+      },
+      {
+        "name": "create",
+        "path": "/api/v2/learning/assignments",
+        "description": "Create Learning Assignment"
       },
       {
         "name": "create",
@@ -17553,26 +17608,6 @@
         "description": "Delete a learning module"
       },
       {
-        "name": "create",
-        "path": "/api/v2/learning/modules/{moduleId}/publish",
-        "description": "Publish a Learning module"
-      },
-      {
-        "name": "create",
-        "path": "/api/v2/learning/modules/{moduleId}/jobs",
-        "description": "Starts a specified operation on learning module"
-      },
-      {
-        "name": "list",
-        "path": "/api/v2/learning/modules/assignments",
-        "description": "Get all learning modules of an organization including assignments for a specific user"
-      },
-      {
-        "name": "update",
-        "path": "/api/v2/learning/modules/{moduleId}/users/{userId}/assignments",
-        "description": "Update an external assignment for a specific user"
-      },
-      {
         "name": "get",
         "path": "/api/v2/learning/modules/{moduleId}/preview",
         "description": "Get a learning module preview"
@@ -17608,6 +17643,26 @@
         "description": "Create a new learning module"
       },
       {
+        "name": "create",
+        "path": "/api/v2/learning/modules/{moduleId}/publish",
+        "description": "Publish a Learning module"
+      },
+      {
+        "name": "create",
+        "path": "/api/v2/learning/modules/{moduleId}/jobs",
+        "description": "Starts a specified operation on learning module"
+      },
+      {
+        "name": "list",
+        "path": "/api/v2/learning/modules/assignments",
+        "description": "Get all learning modules of an organization including assignments for a specific user"
+      },
+      {
+        "name": "update",
+        "path": "/api/v2/learning/modules/{moduleId}/users/{userId}/assignments",
+        "description": "Update an external assignment for a specific user"
+      },
+      {
         "name": "get",
         "path": "/api/v2/learning/modules/{moduleId}/rule",
         "description": "Get a learning module rule"
@@ -17618,9 +17673,9 @@
         "description": "Update a learning module rule"
       },
       {
-        "name": "create",
-        "path": "/api/v2/learning/scheduleslots/query",
-        "description": "Get list of possible slots where a learning activity can be scheduled."
+        "name": "get",
+        "path": "/api/v2/learning/scheduleslots/jobs/{jobId}",
+        "description": "Retrieve the status of the job for the slots where a learning activity can be scheduled."
       },
       {
         "name": "create",
@@ -17628,9 +17683,9 @@
         "description": "Start job to retrieve slots where a learning activity can be scheduled."
       },
       {
-        "name": "get",
-        "path": "/api/v2/learning/scheduleslots/jobs/{jobId}",
-        "description": "Retrieve the status of the job for the slots where a learning activity can be scheduled."
+        "name": "create",
+        "path": "/api/v2/learning/scheduleslots/query",
+        "description": "Get list of possible slots where a learning activity can be scheduled."
       },
       {
         "name": "get",

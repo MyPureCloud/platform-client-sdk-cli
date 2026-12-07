@@ -206,6 +206,7 @@ gc/cmd/billing_contracts_invoices_document/billing_contracts_invoices_document.g
 gc/cmd/billing_contracts_invoices_lines/billing_contracts_invoices_lines.go
 gc/cmd/billing_reports_billableusage/billing_reports_billableusage.go
 gc/cmd/billing_trusteebillingoverview/billing_trusteebillingoverview.go
+gc/cmd/billing_vendorusage_organizations/billing_vendorusage_organizations.go
 gc/cmd/businessrules_decisiontables/businessrules_decisiontables.go
 gc/cmd/businessrules_decisiontables_execute/businessrules_decisiontables_execute.go
 gc/cmd/businessrules_decisiontables_exports/businessrules_decisiontables_exports.go
@@ -298,6 +299,7 @@ gc/cmd/contentmanagement_workspaces_tagvalues_query/contentmanagement_workspaces
 gc/cmd/conversations/conversations.go
 gc/cmd/conversations_accessattributes/conversations_accessattributes.go
 gc/cmd/conversations_aftercallwork_participants_communications/conversations_aftercallwork_participants_communications.go
+gc/cmd/conversations_all_summaries_settings/conversations_all_summaries_settings.go
 gc/cmd/conversations_assign/conversations_assign.go
 gc/cmd/conversations_assistant_copilotcontext/conversations_assistant_copilotcontext.go
 gc/cmd/conversations_barge/conversations_barge.go
@@ -382,6 +384,9 @@ gc/cmd/conversations_emails_participants_wrapupcodes/conversations_emails_partic
 gc/cmd/conversations_emails_reconnect/conversations_emails_reconnect.go
 gc/cmd/conversations_emails_recordingstate/conversations_emails_recordingstate.go
 gc/cmd/conversations_emails_settings/conversations_emails_settings.go
+gc/cmd/conversations_emails_summaries/conversations_emails_summaries.go
+gc/cmd/conversations_emails_summaries_preview/conversations_emails_summaries_preview.go
+gc/cmd/conversations_emails_summaries_settings/conversations_emails_summaries_settings.go
 gc/cmd/conversations_faxes/conversations_faxes.go
 gc/cmd/conversations_internalmessages/conversations_internalmessages.go
 gc/cmd/conversations_keyconfigurations/conversations_keyconfigurations.go
@@ -604,6 +609,7 @@ gc/cmd/flows_actions_deactivate/flows_actions_deactivate.go
 gc/cmd/flows_actions_publish/flows_actions_publish.go
 gc/cmd/flows_actions_revert/flows_actions_revert.go
 gc/cmd/flows_actions_unlock/flows_actions_unlock.go
+gc/cmd/flows_businessprocess_executions/flows_businessprocess_executions.go
 gc/cmd/flows_datatables/flows_datatables.go
 gc/cmd/flows_datatables_divisionviews/flows_datatables_divisionviews.go
 gc/cmd/flows_datatables_export_jobs/flows_datatables_export_jobs.go
@@ -814,7 +820,6 @@ gc/cmd/journey_externalevents_schemas_coretypes/journey_externalevents_schemas_c
 gc/cmd/journey_externalevents_schemas_limits/journey_externalevents_schemas_limits.go
 gc/cmd/journey_externalevents_schemas_versions/journey_externalevents_schemas_versions.go
 gc/cmd/journey_flows_paths_query/journey_flows_paths_query.go
-gc/cmd/journey_outcomes/journey_outcomes.go
 gc/cmd/journey_outcomes_attributions_jobs/journey_outcomes_attributions_jobs.go
 gc/cmd/journey_outcomes_attributions_jobs_results/journey_outcomes_attributions_jobs_results.go
 gc/cmd/journey_outcomes_predictors/journey_outcomes_predictors.go
@@ -824,6 +829,7 @@ gc/cmd/journey_sessions_events/journey_sessions_events.go
 gc/cmd/journey_sessions_outcomescores/journey_sessions_outcomescores.go
 gc/cmd/journey_views/journey_views.go
 gc/cmd/journey_views_data_details/journey_views_data_details.go
+gc/cmd/journey_views_effort_scores/journey_views_effort_scores.go
 gc/cmd/journey_views_encodings_validate/journey_views_encodings_validate.go
 gc/cmd/journey_views_eventdefinitions/journey_views_eventdefinitions.go
 gc/cmd/journey_views_eventdefinitions_activate/journey_views_eventdefinitions_activate.go
@@ -1030,6 +1036,7 @@ gc/cmd/outbound_contactlists_contacts_bulk_jobs/outbound_contactlists_contacts_b
 gc/cmd/outbound_contactlists_contacts_bulk_remove/outbound_contactlists_contacts_bulk_remove.go
 gc/cmd/outbound_contactlists_contacts_bulk_update/outbound_contactlists_contacts_bulk_update.go
 gc/cmd/outbound_contactlists_contacts_search/outbound_contactlists_contacts_search.go
+gc/cmd/outbound_contactlists_contacts_search_counts/outbound_contactlists_contacts_search_counts.go
 gc/cmd/outbound_contactlists_divisionviews/outbound_contactlists_divisionviews.go
 gc/cmd/outbound_contactlists_export/outbound_contactlists_export.go
 gc/cmd/outbound_contactlists_importstatus/outbound_contactlists_importstatus.go
@@ -1039,6 +1046,8 @@ gc/cmd/outbound_contactlisttemplates/outbound_contactlisttemplates.go
 gc/cmd/outbound_contactlisttemplates_bulk_add/outbound_contactlisttemplates_bulk_add.go
 gc/cmd/outbound_contactlisttemplates_bulk_retrieve/outbound_contactlisttemplates_bulk_retrieve.go
 gc/cmd/outbound_conversations_dnc/outbound_conversations_dnc.go
+gc/cmd/outbound_diagnostics_campaigns_currentstate/outbound_diagnostics_campaigns_currentstate.go
+gc/cmd/outbound_diagnostics_campaigns_currentstate_bulk/outbound_diagnostics_campaigns_currentstate_bulk.go
 gc/cmd/outbound_diagnostics_campaigns_summary/outbound_diagnostics_campaigns_summary.go
 gc/cmd/outbound_digitalrulesets/outbound_digitalrulesets.go
 gc/cmd/outbound_dnclists/outbound_dnclists.go
@@ -2059,7 +2068,10 @@ gc/models/agentschedulingpreference.go
 gc/models/agentschedulingpreferencelisting.go
 gc/models/agentschedulingpreferencestiebreaker.go
 gc/models/agentscoringrule.go
+gc/models/agentscoringruleactions.go
+gc/models/agentscoringrulecreateevaluationaction.go
 gc/models/agentscoringruleentitylisting.go
+gc/models/agentscoringrulepublisheventaction.go
 gc/models/agentseffectiveschedulesetresponse.go
 gc/models/agentsintegrationslisting.go
 gc/models/agentstateactivitycategorycount.go
@@ -2196,6 +2208,7 @@ gc/models/anomalydetectionqueueanalysisresponse.go
 gc/models/anomalydetectionsettingsrequest.go
 gc/models/anomalydetectionsettingsresponse.go
 gc/models/anomalydetectiontimeintervaldata.go
+gc/models/anomalyeventsummary.go
 gc/models/anomalyfilterrequest.go
 gc/models/anomalyqueryclause.go
 gc/models/anomalyqueryfilters.go
@@ -2274,7 +2287,6 @@ gc/models/assistantqueueusersjobsrequest.go
 gc/models/assistantqueueusersjobsresponse.go
 gc/models/assistantqueueusersqueryrequest.go
 gc/models/assistantqueueusersqueryresponse.go
-gc/models/associatedvaluefield.go
 gc/models/asyncconversationquery.go
 gc/models/asyncforecastoperationresult.go
 gc/models/asyncintradayresponse.go
@@ -2622,6 +2634,9 @@ gc/models/bushorttermforecastlisting.go
 gc/models/bushorttermforecastlistitem.go
 gc/models/bushorttermforecastreference.go
 gc/models/bushorttermforecastweekreference.go
+gc/models/businessprocessflowexecution.go
+gc/models/businessprocessflowlaunchrequest.go
+gc/models/businessprocessflowlaunchresponse.go
 gc/models/businessrulesdataschema.go
 gc/models/businessrulesdataschemalisting.go
 gc/models/businessrulesparentschemaref.go
@@ -2698,8 +2713,14 @@ gc/models/campaigndiagnosticcampaignaction.go
 gc/models/campaigndiagnosticcampaignhealthstate.go
 gc/models/campaigndiagnosticcampaignstate.go
 gc/models/campaigndiagnosticconfigchange.go
+gc/models/campaigndiagnosticcurrentstate.go
+gc/models/campaigndiagnosticcurrentstatebulkretrievebody.go
+gc/models/campaigndiagnosticcurrentstateentitylisting.go
 gc/models/campaigndiagnostics.go
 gc/models/campaigndiagnosticsummary.go
+gc/models/campaigndiagnosticuserparam.go
+gc/models/campaigndiagnosticvalidationreport.go
+gc/models/campaigndiagnosticvalidationreportitem.go
 gc/models/campaigndiagnosticwindow.go
 gc/models/campaigndivisionview.go
 gc/models/campaigndivisionviewlisting.go
@@ -3093,6 +3114,8 @@ gc/models/contactlistuploadurlrequest.go
 gc/models/contactphonenumbercolumn.go
 gc/models/contactsbulkoperationjob.go
 gc/models/contactsbulkoperationjoblisting.go
+gc/models/contactsearchcountrequest.go
+gc/models/contactsearchcountresponse.go
 gc/models/contactsearchoperation.go
 gc/models/contactsearchrequest.go
 gc/models/contactsexport.go
@@ -3227,6 +3250,7 @@ gc/models/conversationcontentrichlink.go
 gc/models/conversationcontentrichlinkheader.go
 gc/models/conversationcontentroadsideassistance.go
 gc/models/conversationcontentstory.go
+gc/models/conversationcontentsurvey.go
 gc/models/conversationcontenttext.go
 gc/models/conversationcontentthumbnail.go
 gc/models/conversationcontentwheelpicker.go
@@ -3834,6 +3858,14 @@ gc/models/edgeversioninformation.go
 gc/models/edgeversionreport.go
 gc/models/education.go
 gc/models/effectiveconfiguration.go
+gc/models/effortscorebands.go
+gc/models/effortscorechange.go
+gc/models/effortscorecontributors.go
+gc/models/effortscoreflow.go
+gc/models/effortscoreresponse.go
+gc/models/effortscoretopflows.go
+gc/models/effortscoretopflowsmeta.go
+gc/models/effortscoretrends.go
 gc/models/email.go
 gc/models/emailaddress.go
 gc/models/emailattachment.go
@@ -3873,8 +3905,13 @@ gc/models/emailsettingreference.go
 gc/models/emailsettings.go
 gc/models/emailsetup.go
 gc/models/emailssettings.go
+gc/models/emailsummarycustomlabel.go
 gc/models/emailsummarygenerationconfig.go
+gc/models/emailsummarysetting.go
+gc/models/emailsummarysettingentitylisting.go
+gc/models/emailsummarysettingparticipantlabels.go
 gc/models/emailsummarysettingsentity.go
+gc/models/emailsummarysettingwithtranscript.go
 gc/models/emailthreadingsettings.go
 gc/models/emailuserestablishedevent.go
 gc/models/emailusertransferevent.go
@@ -5042,6 +5079,7 @@ gc/models/metadataproperty.go
 gc/models/metadataresultentity.go
 gc/models/metadataresults.go
 gc/models/metadataschema.go
+gc/models/meteredappusagecreate.go
 gc/models/meteredassignmentbyagent.go
 gc/models/meteredevaluationassignment.go
 gc/models/metric.go
@@ -5162,6 +5200,7 @@ gc/models/observationvalue.go
 gc/models/occurrencedetails.go
 gc/models/okta.go
 gc/models/ondemandconversationsummaryrequest.go
+gc/models/ondemandemailsummaryacceptedresponse.go
 gc/models/ondemandsummaryacceptedresponse.go
 gc/models/ondemandsummaryconfig.go
 gc/models/onelogin.go
@@ -5274,7 +5313,6 @@ gc/models/outboundroutebase.go
 gc/models/outboundroutebaseentitylisting.go
 gc/models/outboundrouteentitylisting.go
 gc/models/outboundsettings.go
-gc/models/outcome.go
 gc/models/outcomeachievedevent.go
 gc/models/outcomeachievedeventoutcome.go
 gc/models/outcomeachievement.go
@@ -5285,16 +5323,11 @@ gc/models/outcomeattributionrequest.go
 gc/models/outcomeattributionresponselisting.go
 gc/models/outcomeattributionresultsresponse.go
 gc/models/outcomeconfig.go
-gc/models/outcomelisting.go
-gc/models/outcomepercentilecondition.go
 gc/models/outcomepredictor.go
 gc/models/outcomepredictorlisting.go
 gc/models/outcomepredictorrequest.go
-gc/models/outcomeprobabilitycondition.go
-gc/models/outcomequantilecondition.go
 gc/models/outcomeref.go
 gc/models/outcomerefrequest.go
-gc/models/outcomerequest.go
 gc/models/outcomescore.go
 gc/models/outcomescoresresult.go
 gc/models/outgoingmessagerequest.go
@@ -5315,6 +5348,7 @@ gc/models/pagednamespacelisting.go
 gc/models/pagedskillcombinationlisting.go
 gc/models/pagelessdomainentitylistingevaluationversion.go
 gc/models/pagingspec.go
+gc/models/parkedsettings.go
 gc/models/parkingstaterequest.go
 gc/models/parsedcertificate.go
 gc/models/participant.go
@@ -5327,7 +5361,6 @@ gc/models/patchaction.go
 gc/models/patchactionmap.go
 gc/models/patchactionmapschedulegroups.go
 gc/models/patchactiontemplate.go
-gc/models/patchassociatedvaluefield.go
 gc/models/patchbureschedulingoptionsmanagementunitrequest.go
 gc/models/patchbureschedulingoptionsrequest.go
 gc/models/patchbuschedulerunrequest.go
@@ -5351,7 +5384,6 @@ gc/models/patchintegrationactionfields.go
 gc/models/patchjourney.go
 gc/models/patchjourneypattern.go
 gc/models/patchopportunityrequest.go
-gc/models/patchoutcome.go
 gc/models/patchpredictorrequest.go
 gc/models/patchsegment.go
 gc/models/patchshifttraderequest.go
@@ -5689,6 +5721,7 @@ gc/models/reportingexportmetadatajoblisting.go
 gc/models/reportingexportmetadatajobresponse.go
 gc/models/reportinginterval.go
 gc/models/reportingturn.go
+gc/models/reportingturna2ametadata.go
 gc/models/reportingturnaction.go
 gc/models/reportingturnactionagentdetails.go
 gc/models/reportingturnbotflowinvocationevent.go
@@ -5704,6 +5737,7 @@ gc/models/reportingturnknowledgefeedbackevent.go
 gc/models/reportingturnknowledgemetadata.go
 gc/models/reportingturnknowledgesearch.go
 gc/models/reportingturnknowledgesearchevent.go
+gc/models/reportingturnrepetitioncheckevent.go
 gc/models/reportingturnsresponse.go
 gc/models/reportingturntoolcall.go
 gc/models/reprocessinteractionsbyjobidresponse.go
@@ -5982,6 +6016,9 @@ gc/models/sentimentfeedback.go
 gc/models/sentimentfeedbackentitylisting.go
 gc/models/sentimentinsightentry.go
 gc/models/sentimentinsights.go
+gc/models/sentimentitem.go
+gc/models/sentimentitemduration.go
+gc/models/sentimentitemoffset.go
 gc/models/sequenceschedule.go
 gc/models/serverdate.go
 gc/models/servicegoaltemplate.go
@@ -6249,6 +6286,8 @@ gc/models/summarysettingentity.go
 gc/models/summarysettingentitylisting.go
 gc/models/summarysettingparticipantlabels.go
 gc/models/summarysettingpii.go
+gc/models/summarysettingslist.go
+gc/models/summarysettingslistitem.go
 gc/models/summarysettingwithtranscript.go
 gc/models/summarytransferconfig.go
 gc/models/supportcentercategory.go
@@ -7066,6 +7105,7 @@ gc/models/workitemoncreaterulecreate.go
 gc/models/workitemoncreaterulelisting.go
 gc/models/workitemoncreateruleupdate.go
 gc/models/workitempagedentitylisting.go
+gc/models/workitemparkdetail.go
 gc/models/workitempostqueryentitylisting.go
 gc/models/workitemqueryjobcreate.go
 gc/models/workitemqueryjoberror.go
@@ -7089,6 +7129,7 @@ gc/models/workitemsattributechangeinteger.go
 gc/models/workitemsattributechangelist.go
 gc/models/workitemsattributechangelistworkitemscoredagentdelta.go
 gc/models/workitemsattributechangemap.go
+gc/models/workitemsattributechangeparkedsettings.go
 gc/models/workitemsattributechangestring.go
 gc/models/workitemsattributechangeworkitemrulesettings.go
 gc/models/workitemsattributechangeworkitemstatuscategory.go

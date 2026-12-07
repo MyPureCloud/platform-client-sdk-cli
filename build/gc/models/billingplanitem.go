@@ -53,6 +53,9 @@ type BillingplanitemDud struct {
 
     
 
+
+    
+
 }
 
 // Billingplanitem
@@ -89,12 +92,16 @@ type Billingplanitem struct {
     DiscountAmount float32 `json:"discountAmount"`
 
 
-    // DateEffectiveStart - The date when the Address became effective. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd
+    // DateEffectiveStart - The date when the item becomes effective. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd.
     DateEffectiveStart time.Time `json:"dateEffectiveStart"`
 
 
-    // DateEffectiveEnd - The date when the Address became effective. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd
+    // DateEffectiveEnd - The date when the item stops being effective. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd.
     DateEffectiveEnd time.Time `json:"dateEffectiveEnd"`
+
+
+    // DateFreeUntil - The last day of the item's free trial. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd
+    DateFreeUntil time.Time `json:"dateFreeUntil"`
 
 
     // OveragePrice - The price for units over the allowed amount.
@@ -116,6 +123,7 @@ type Billingplanitem struct {
 
 // String returns a JSON representation of the model
 func (o *Billingplanitem) String() string {
+    
     
     
     
@@ -167,6 +175,8 @@ func (u *Billingplanitem) MarshalJSON() ([]byte, error) {
         
         DateEffectiveEnd time.Time `json:"dateEffectiveEnd"`
         
+        DateFreeUntil time.Time `json:"dateFreeUntil"`
+        
         OveragePrice float32 `json:"overagePrice"`
         
         Price float32 `json:"price"`
@@ -176,6 +186,9 @@ func (u *Billingplanitem) MarshalJSON() ([]byte, error) {
         UnitOfMeasure string `json:"unitOfMeasure"`
         *Alias
     }{
+
+        
+
 
         
 

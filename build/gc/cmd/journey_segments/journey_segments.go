@@ -79,7 +79,7 @@ func Cmdjourney_segments() *cobra.Command {
 }`)
 	journey_segmentsCmd.AddCommand(getCmd)
 
-	utils.AddFlag(listCmd.Flags(), "string", "sortBy", "", "Field(s) to sort by. The response can be sorted by any first level property on the Outcome response. Prefix with `-` for descending (e.g. sortBy=displayName,-createdDate).")
+	utils.AddFlag(listCmd.Flags(), "string", "sortBy", "", "Field(s) to sort by. The response can be sorted by any first level property on the Segment response. Prefix with `-` for descending (e.g. sortBy=displayName,-createdDate).")
 	utils.AddFlag(listCmd.Flags(), "int", "pageSize", "25", "Page size")
 	utils.AddFlag(listCmd.Flags(), "int", "pageNumber", "1", "Page number")
 	utils.AddFlag(listCmd.Flags(), "bool", "isActive", "", "Determines whether or not to show only active segments.")

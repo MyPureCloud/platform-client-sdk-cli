@@ -13,16 +13,6 @@
       "description": "Deprecated: Instead use /api/v2/workforcemanagement/businessunits/{businessUnitId}/activitycodes. Get the list of activity codes"
     },
     {
-      "name": "list",
-      "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activitycodes",
-      "description": "Get activity codes"
-    },
-    {
-      "name": "create",
-      "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activitycodes",
-      "description": "Create a new activity code"
-    },
-    {
       "name": "get",
       "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activitycodes/{activityCodeId}",
       "description": "Get an activity code"
@@ -38,6 +28,16 @@
       "description": "Update an activity code"
     },
     {
+      "name": "list",
+      "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activitycodes",
+      "description": "Get activity codes"
+    },
+    {
+      "name": "create",
+      "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activitycodes",
+      "description": "Create a new activity code"
+    },
+    {
       "name": "update",
       "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activitycodes/bulk",
       "description": "Update multiple activity codes"
@@ -51,16 +51,6 @@
       "name": "create",
       "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/intraday",
       "description": "Get intraday data for the given date for the requested planningGroupIds"
-    },
-    {
-      "name": "get",
-      "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekDateId}/shorttermforecasts/{forecastId}",
-      "description": "Get a short term forecast"
-    },
-    {
-      "name": "delete",
-      "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekDateId}/shorttermforecasts/{forecastId}",
-      "description": "Delete a short term forecast"
     },
     {
       "name": "list",
@@ -84,18 +74,28 @@
     },
     {
       "name": "get",
-      "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekDateId}/shorttermforecasts/{forecastId}/generationresults",
-      "description": "Gets the forecast generation results"
+      "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekDateId}/shorttermforecasts/{forecastId}",
+      "description": "Get a short term forecast"
+    },
+    {
+      "name": "delete",
+      "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekDateId}/shorttermforecasts/{forecastId}",
+      "description": "Delete a short term forecast"
     },
     {
       "name": "get",
-      "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekDateId}/shorttermforecasts/{forecastId}/data",
-      "description": "Get the result of a short term forecast calculation"
+      "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekDateId}/shorttermforecasts/{forecastId}/generationresults",
+      "description": "Gets the forecast generation results"
     },
     {
       "name": "list",
       "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekDateId}/shorttermforecasts/{forecastId}/planninggroups",
       "description": "Gets the forecast planning group snapshot"
+    },
+    {
+      "name": "get",
+      "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekDateId}/shorttermforecasts/{forecastId}/data",
+      "description": "Get the result of a short term forecast calculation"
     },
     {
       "name": "get",
@@ -278,16 +278,6 @@
       "description": "Gets a summary of all shift trades in the matched state"
     },
     {
-      "name": "list",
-      "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/staffinggroups",
-      "description": "Gets a list of staffing groups"
-    },
-    {
-      "name": "create",
-      "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/staffinggroups",
-      "description": "Creates a new staffing group"
-    },
-    {
       "name": "get",
       "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/staffinggroups/{staffingGroupId}",
       "description": "Gets a staffing group"
@@ -301,6 +291,16 @@
       "name": "update",
       "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/staffinggroups/{staffingGroupId}",
       "description": "Updates a staffing group"
+    },
+    {
+      "name": "list",
+      "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/staffinggroups",
+      "description": "Gets a list of staffing groups"
+    },
+    {
+      "name": "create",
+      "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/staffinggroups",
+      "description": "Creates a new staffing group"
     },
     {
       "name": "create",
@@ -503,6 +503,11 @@
       "description": "Gets an activity plan deletion job"
     },
     {
+      "name": "get",
+      "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences/{occurrenceId}/sessions/deletions/jobs/{jobId}",
+      "description": "Gets an activity plan sessions deletion job"
+    },
+    {
       "name": "create",
       "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences/{occurrenceId}/sessions/{sessionId}/users/deletions/jobs",
       "description": "Triggers a job to delete users from a session in the activity plan occurrence"
@@ -516,11 +521,6 @@
       "name": "create",
       "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences/{occurrenceId}/sessions/deletions/jobs",
       "description": "Triggers a job to delete sessions for the activity plan occurrence"
-    },
-    {
-      "name": "get",
-      "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences/{occurrenceId}/sessions/deletions/jobs/{jobId}",
-      "description": "Gets an activity plan sessions deletion job"
     },
     {
       "name": "list",
@@ -653,6 +653,11 @@
       "description": "Query the status of an adherence explanation operation. Only the user who started the operation can query the status"
     },
     {
+      "name": "create",
+      "path": "/api/v2/workforcemanagement/agents/{agentId}/adherence/explanations",
+      "description": "Add an adherence explanation for the requested user"
+    },
+    {
       "name": "get",
       "path": "/api/v2/workforcemanagement/agents/{agentId}/adherence/explanations/{explanationId}",
       "description": "Get an adherence explanation"
@@ -661,11 +666,6 @@
       "name": "update",
       "path": "/api/v2/workforcemanagement/agents/{agentId}/adherence/explanations/{explanationId}",
       "description": "Update an adherence explanation"
-    },
-    {
-      "name": "create",
-      "path": "/api/v2/workforcemanagement/agents/{agentId}/adherence/explanations",
-      "description": "Add an adherence explanation for the requested user"
     },
     {
       "name": "create",
@@ -678,14 +678,14 @@
       "description": "Query adherence explanations across an entire business unit for the requested period"
     },
     {
-      "name": "get",
-      "path": "/api/v2/workforcemanagement/adherence/explanations/{explanationId}",
-      "description": "Get an adherence explanation for the current user"
-    },
-    {
       "name": "create",
       "path": "/api/v2/workforcemanagement/adherence/explanations",
       "description": "Submit an adherence explanation for the current user"
+    },
+    {
+      "name": "get",
+      "path": "/api/v2/workforcemanagement/adherence/explanations/{explanationId}",
+      "description": "Get an adherence explanation for the current user"
     },
     {
       "name": "create",
@@ -754,13 +754,13 @@
     },
     {
       "name": "create",
-      "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/unavailabletimes/schedules/query",
-      "description": "Get agent schedule generation unavailable times"
+      "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/unavailabletimes/settings/query",
+      "description": "Query availability management units settings"
     },
     {
       "name": "create",
-      "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/unavailabletimes/settings/query",
-      "description": "Query availability management units settings"
+      "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/unavailabletimes/schedules/query",
+      "description": "Get agent schedule generation unavailable times"
     },
     {
       "name": "update",
@@ -788,11 +788,6 @@
       "description": "Update alternative shifts settings for a business unit"
     },
     {
-      "name": "create",
-      "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/alternativeshifts/trades/search",
-      "description": "List alternative shifts trades for a given management unit or agent"
-    },
-    {
       "name": "get",
       "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/alternativeshifts/trades/search/jobs/{jobId}",
       "description": "Query the status of an alternative shift search trade operation. Only the user who started the operation can query the status"
@@ -801,6 +796,11 @@
       "name": "get",
       "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/alternativeshifts/trades/{tradeId}",
       "description": "Get an alternative shifts trade in a business unit for a given trade ID"
+    },
+    {
+      "name": "create",
+      "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/alternativeshifts/trades/search",
+      "description": "List alternative shifts trades for a given management unit or agent"
     },
     {
       "name": "create",
@@ -1013,16 +1013,6 @@
       "description": "Get the daily waitlist positions of a time off request for the current user"
     },
     {
-      "name": "list",
-      "path": "/api/v2/workforcemanagement/timeoffrequests",
-      "description": "Get a list of time off requests for the current user"
-    },
-    {
-      "name": "create",
-      "path": "/api/v2/workforcemanagement/timeoffrequests",
-      "description": "Create a time off request for the current user"
-    },
-    {
       "name": "get",
       "path": "/api/v2/workforcemanagement/timeoffrequests/{timeOffRequestId}",
       "description": "Get a time off request for the current user"
@@ -1033,14 +1023,14 @@
       "description": "Update a time off request for the current user"
     },
     {
-      "name": "update",
-      "path": "/api/v2/workforcemanagement/unavailabletimes",
-      "description": "Update agent unavailable times"
+      "name": "list",
+      "path": "/api/v2/workforcemanagement/timeoffrequests",
+      "description": "Get a list of time off requests for the current user"
     },
     {
       "name": "create",
-      "path": "/api/v2/workforcemanagement/unavailabletimes/validation/jobs",
-      "description": "Validates proposed changes to an agent's unavailable time spans against scheduling rules and constraints for a specific week"
+      "path": "/api/v2/workforcemanagement/timeoffrequests",
+      "description": "Create a time off request for the current user"
     },
     {
       "name": "create",
@@ -1058,9 +1048,14 @@
       "description": "Query agent unavailable times validation job"
     },
     {
-      "name": "get",
-      "path": "/api/v2/workforcemanagement/workplanbids",
-      "description": "Gets the list of work plan bids that belong to an agent"
+      "name": "update",
+      "path": "/api/v2/workforcemanagement/unavailabletimes",
+      "description": "Update agent unavailable times"
+    },
+    {
+      "name": "create",
+      "path": "/api/v2/workforcemanagement/unavailabletimes/validation/jobs",
+      "description": "Validates proposed changes to an agent's unavailable time spans against scheduling rules and constraints for a specific week"
     },
     {
       "name": "get",
@@ -1079,18 +1074,23 @@
     },
     {
       "name": "get",
+      "path": "/api/v2/workforcemanagement/workplanbids",
+      "description": "Gets the list of work plan bids that belong to an agent"
+    },
+    {
+      "name": "get",
       "path": "/api/v2/workforcemanagement/alternativeshifts/settings",
       "description": "Get alternative shifts settings from the current logged in agent’s business unit"
     },
     {
       "name": "create",
-      "path": "/api/v2/workforcemanagement/agentschedules/mine",
-      "description": "Get published schedule for the current user"
+      "path": "/api/v2/workforcemanagement/agentschedules/managementunits/mine",
+      "description": "Fetch agent schedules for the logged in user's management unit"
     },
     {
       "name": "create",
-      "path": "/api/v2/workforcemanagement/agentschedules/managementunits/mine",
-      "description": "Fetch agent schedules for the logged in user's management unit"
+      "path": "/api/v2/workforcemanagement/agentschedules/mine",
+      "description": "Get published schedule for the current user"
     },
     {
       "name": "create",
@@ -1168,14 +1168,14 @@
       "description": "Trigger validation process for historical import"
     },
     {
-      "name": "create",
-      "path": "/api/v2/workforcemanagement/agents/integrations/hris/query",
-      "description": "Query integrations for agents"
-    },
-    {
       "name": "update",
       "path": "/api/v2/workforcemanagement/agents/{agentId}/integrations/hris",
       "description": "Update integrations for agent"
+    },
+    {
+      "name": "create",
+      "path": "/api/v2/workforcemanagement/agents/integrations/hris/query",
+      "description": "Query integrations for agents"
     },
     {
       "name": "get",
@@ -1204,13 +1204,13 @@
     },
     {
       "name": "create",
-      "path": "/api/v2/workforcemanagement/agents/opportunities/enrollments/bulk/statuses/update",
-      "description": "Bulk update enrollment status for the authenticated agent"
+      "path": "/api/v2/workforcemanagement/agents/opportunities/enrollments/bulk/add",
+      "description": "Bulk add enrollments to opportunities for the authenticated agent"
     },
     {
       "name": "create",
-      "path": "/api/v2/workforcemanagement/agents/opportunities/enrollments/bulk/add",
-      "description": "Bulk add enrollments to opportunities for the authenticated agent"
+      "path": "/api/v2/workforcemanagement/agents/opportunities/enrollments/bulk/statuses/update",
+      "description": "Bulk update enrollment status for the authenticated agent"
     },
     {
       "name": "create",
@@ -1289,16 +1289,6 @@
     },
     {
       "name": "get",
-      "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}/groups/summary",
-      "description": "Get summary of bid groups that belong to a schedule bid"
-    },
-    {
-      "name": "create",
-      "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}/groups",
-      "description": "Add a bid group in a given schedule bid"
-    },
-    {
-      "name": "get",
       "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}/groups/{bidGroupId}",
       "description": "Get a schedule bid group"
     },
@@ -1314,6 +1304,16 @@
     },
     {
       "name": "get",
+      "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}/groups/summary",
+      "description": "Get summary of bid groups that belong to a schedule bid"
+    },
+    {
+      "name": "create",
+      "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}/groups",
+      "description": "Add a bid group in a given schedule bid"
+    },
+    {
+      "name": "get",
       "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}/groups/{bidGroupId}/preferences",
       "description": "Get agents schedule bid preferences for a bid group"
     },
@@ -1321,21 +1321,6 @@
       "name": "update",
       "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}/groups/{bidGroupId}/preferences",
       "description": "Overrides the assigned schedule bid for the specified agents"
-    },
-    {
-      "name": "get",
-      "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}",
-      "description": "Get a schedule bid"
-    },
-    {
-      "name": "delete",
-      "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}",
-      "description": "Delete a schedule bid"
-    },
-    {
-      "name": "update",
-      "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}",
-      "description": "Update a schedule bid"
     },
     {
       "name": "list",
@@ -1351,6 +1336,21 @@
       "name": "create",
       "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/effectiveschedulesets",
       "description": "Fetch all the agents with effective schedule set for the given BU"
+    },
+    {
+      "name": "get",
+      "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}",
+      "description": "Get a schedule bid"
+    },
+    {
+      "name": "delete",
+      "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}",
+      "description": "Delete a schedule bid"
+    },
+    {
+      "name": "update",
+      "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}",
+      "description": "Update a schedule bid"
     },
     {
       "name": "create",
@@ -1658,11 +1658,6 @@
       "description": "Request a historical shrinkage report"
     },
     {
-      "name": "list",
-      "path": "/api/v2/workforcemanagement/managementunits/{managementUnitId}/users/{userId}/timeoffrequests",
-      "description": "Get a list of time off requests for a given user"
-    },
-    {
       "name": "get",
       "path": "/api/v2/workforcemanagement/managementunits/{managementUnitId}/users/{userId}/timeoffrequests/{timeOffRequestId}",
       "description": "Get a time off request"
@@ -1671,6 +1666,11 @@
       "name": "update",
       "path": "/api/v2/workforcemanagement/managementunits/{managementUnitId}/users/{userId}/timeoffrequests/{timeOffRequestId}",
       "description": "Update a time off request"
+    },
+    {
+      "name": "list",
+      "path": "/api/v2/workforcemanagement/managementunits/{managementUnitId}/users/{userId}/timeoffrequests",
+      "description": "Get a list of time off requests for a given user"
     },
     {
       "name": "create",
@@ -1713,14 +1713,14 @@
       "description": "Estimates available time off for an agent"
     },
     {
-      "name": "update",
-      "path": "/api/v2/workforcemanagement/timeoffrequests/evaluate/jobs/{jobId}/status",
-      "description": "Update status of time-off request evaluation job operation"
-    },
-    {
       "name": "get",
       "path": "/api/v2/workforcemanagement/timeoffrequests/evaluate/jobs/{jobId}",
       "description": "Query the status of time-off request evaluation job operation. Only the user who started the operation can query the status"
+    },
+    {
+      "name": "update",
+      "path": "/api/v2/workforcemanagement/timeoffrequests/evaluate/jobs/{jobId}/status",
+      "description": "Update status of time-off request evaluation job operation"
     },
     {
       "name": "create",
@@ -1748,11 +1748,6 @@
       "description": "Deletes a time-off limit object"
     },
     {
-      "name": "update",
-      "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/values",
-      "description": "Sets daily values for a date range of time-off limit object"
-    },
-    {
       "name": "list",
       "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits",
       "description": "Gets a list of time-off limit objects"
@@ -1761,6 +1756,11 @@
       "name": "create",
       "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits",
       "description": "Creates a new time-off limit object"
+    },
+    {
+      "name": "update",
+      "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/values",
+      "description": "Sets daily values for a date range of time-off limit object"
     },
     {
       "name": "createforlimits",
@@ -1813,11 +1813,6 @@
       "description": "Updates a time off limit object."
     },
     {
-      "name": "update",
-      "path": "/api/v2/workforcemanagement/managementunits/{managementUnitId}/timeofflimits/{timeOffLimitId}/values",
-      "description": "Sets daily values for a date range of time off limit object"
-    },
-    {
       "name": "list",
       "path": "/api/v2/workforcemanagement/managementunits/{managementUnitId}/timeofflimits",
       "description": "Gets a list of time off limit objects under management unit."
@@ -1828,6 +1823,11 @@
       "description": "Creates a new time off limit object under management unit."
     },
     {
+      "name": "update",
+      "path": "/api/v2/workforcemanagement/managementunits/{managementUnitId}/timeofflimits/{timeOffLimitId}/values",
+      "description": "Sets daily values for a date range of time off limit object"
+    },
+    {
       "name": "create",
       "path": "/api/v2/workforcemanagement/managementunits/{managementUnitId}/timeofflimits/values/query",
       "description": "Retrieves time off limit related values based on a given set of filters. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/values/query instead"
@@ -1836,6 +1836,16 @@
       "name": "get",
       "path": "/api/v2/workforcemanagement/managementunits/{managementUnitId}/users/{userId}/timeoffrequests/{timeOffRequestId}/timeofflimits",
       "description": "Retrieves time off limit, allocated and waitlisted values according to specific time off request"
+    },
+    {
+      "name": "list",
+      "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans",
+      "description": "Gets a list of time-off plans"
+    },
+    {
+      "name": "create",
+      "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans",
+      "description": "Creates a new time-off plan"
     },
     {
       "name": "get",
@@ -1854,13 +1864,13 @@
     },
     {
       "name": "list",
-      "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans",
-      "description": "Gets a list of time-off plans"
+      "path": "/api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffplans",
+      "description": "Gets a list of time off plans. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans instead"
     },
     {
       "name": "create",
-      "path": "/api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans",
-      "description": "Creates a new time-off plan"
+      "path": "/api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffplans",
+      "description": "Creates a new time off plan. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans instead"
     },
     {
       "name": "get",
@@ -1876,16 +1886,6 @@
       "name": "update",
       "path": "/api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffplans/{timeOffPlanId}",
       "description": "Updates a time off plan. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans/{timeOffPlanId} instead"
-    },
-    {
-      "name": "list",
-      "path": "/api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffplans",
-      "description": "Gets a list of time off plans. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans instead"
-    },
-    {
-      "name": "create",
-      "path": "/api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffplans",
-      "description": "Creates a new time off plan. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans instead"
     },
     {
       "name": "create",

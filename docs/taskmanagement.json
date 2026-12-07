@@ -124,13 +124,13 @@
     },
     {
       "name": "create",
-      "path": "/api/v2/taskmanagement/workitems/{workitemId}/disconnect",
-      "description": "Disconnect the assignee of the workitem"
+      "path": "/api/v2/taskmanagement/workitems/{workitemId}/terminate",
+      "description": "Terminate a workitem"
     },
     {
       "name": "create",
-      "path": "/api/v2/taskmanagement/workitems/{workitemId}/terminate",
-      "description": "Terminate a workitem"
+      "path": "/api/v2/taskmanagement/workitems/{workitemId}/disconnect",
+      "description": "Disconnect the assignee of the workitem"
     },
     {
       "name": "get",
@@ -289,11 +289,6 @@
     },
     {
       "name": "list",
-      "path": "/api/v2/taskmanagement/worktypes/{worktypeId}/history",
-      "description": "Get a listing of a worktype's attribute change history"
-    },
-    {
-      "name": "list",
       "path": "/api/v2/taskmanagement/worktypes/{worktypeId}/versions",
       "description": "Get all versions of a worktype"
     },
@@ -301,6 +296,11 @@
       "name": "get",
       "path": "/api/v2/taskmanagement/worktypes/{worktypeId}/versions/{entityVersion}",
       "description": "Get a version of a worktype"
+    },
+    {
+      "name": "list",
+      "path": "/api/v2/taskmanagement/worktypes/{worktypeId}/history",
+      "description": "Get a listing of a worktype's attribute change history"
     },
     {
       "name": "create",

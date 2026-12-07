@@ -16,6 +16,9 @@ type AgentstatecountsrequestDud struct {
 
     
 
+
+    
+
 }
 
 // Agentstatecountsrequest
@@ -27,10 +30,15 @@ type Agentstatecountsrequest struct {
     // SessionFilter - Filters that target session-level data
     SessionFilter Agentstatesessionfilter `json:"sessionFilter"`
 
+
+    // WorkitemFilter - Filters that target workitem-level data
+    WorkitemFilter Agentstateworkitemfilter `json:"workitemFilter"`
+
 }
 
 // String returns a JSON representation of the model
 func (o *Agentstatecountsrequest) String() string {
+    
     
     
 
@@ -53,8 +61,13 @@ func (u *Agentstatecountsrequest) MarshalJSON() ([]byte, error) {
         UserFilter Agentstateuserfilter `json:"userFilter"`
         
         SessionFilter Agentstatesessionfilter `json:"sessionFilter"`
+        
+        WorkitemFilter Agentstateworkitemfilter `json:"workitemFilter"`
         *Alias
     }{
+
+        
+
 
         
 

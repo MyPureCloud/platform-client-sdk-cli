@@ -16,6 +16,9 @@ type NotificationssettingsDud struct {
 
     
 
+
+    
+
 }
 
 // Notificationssettings - Notification settings that handles messenger notifications
@@ -27,10 +30,15 @@ type Notificationssettings struct {
     // NotificationContentType - The notification content type settings for messenger
     NotificationContentType string `json:"notificationContentType"`
 
+
+    // Icon - The icon for the browser notification
+    Icon Icon `json:"icon"`
+
 }
 
 // String returns a JSON representation of the model
 func (o *Notificationssettings) String() string {
+    
     
     
 
@@ -53,8 +61,13 @@ func (u *Notificationssettings) MarshalJSON() ([]byte, error) {
         Enabled bool `json:"enabled"`
         
         NotificationContentType string `json:"notificationContentType"`
+        
+        Icon Icon `json:"icon"`
         *Alias
     }{
+
+        
+
 
         
 

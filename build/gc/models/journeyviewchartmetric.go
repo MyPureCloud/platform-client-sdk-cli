@@ -25,6 +25,9 @@ type JourneyviewchartmetricDud struct {
 
     
 
+
+    
+
 }
 
 // Journeyviewchartmetric - A metric to measure within the chart
@@ -48,10 +51,15 @@ type Journeyviewchartmetric struct {
     // Attribute - Attribute name
     Attribute string `json:"attribute"`
 
+
+    // IsSecondaryAxis - If true, this metric is plotted on the secondary (right) Y-axis
+    IsSecondaryAxis bool `json:"isSecondaryAxis"`
+
 }
 
 // String returns a JSON representation of the model
 func (o *Journeyviewchartmetric) String() string {
+    
     
     
     
@@ -83,8 +91,13 @@ func (u *Journeyviewchartmetric) MarshalJSON() ([]byte, error) {
         DisplayLabel string `json:"displayLabel"`
         
         Attribute string `json:"attribute"`
+        
+        IsSecondaryAxis bool `json:"isSecondaryAxis"`
         *Alias
     }{
+
+        
+
 
         
 

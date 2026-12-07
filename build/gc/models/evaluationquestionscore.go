@@ -40,6 +40,9 @@ type EvaluationquestionscoreDud struct {
 
     
 
+
+    AutomatedAnswer Automatedanswer `json:"automatedAnswer"`
+
 }
 
 // Evaluationquestionscore
@@ -81,6 +84,9 @@ type Evaluationquestionscore struct {
 
     // MultipleSelectQuestionOptionScores - Only applicable to Multiple Select questions. Scores corresponding to the options of Multiple Select questions.
     MultipleSelectQuestionOptionScores []Evaluationquestionscore `json:"multipleSelectQuestionOptionScores"`
+
+
+    
 
 }
 
@@ -161,6 +167,9 @@ func (u *Evaluationquestionscore) MarshalJSON() ([]byte, error) {
 
         
         MultipleSelectQuestionOptionScores: []Evaluationquestionscore{{}},
+        
+
+
         
 
         Alias: (*Alias)(u),

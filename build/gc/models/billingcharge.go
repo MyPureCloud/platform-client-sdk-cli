@@ -49,12 +49,6 @@ type BillingchargeDud struct {
 
     
 
-
-    
-
-
-    
-
 }
 
 // Billingcharge
@@ -77,19 +71,19 @@ type Billingcharge struct {
     PrepaidQuantity float32 `json:"prepaidQuantity"`
 
 
-    // FairuseAllocation - Quantity of usage allowed under fair-use policies.
-    FairuseAllocation float32 `json:"fairuseAllocation"`
+    // FreeAllocationQuantity - The quantity of usage included at no charge for the billing period, allocated per organization regardless of license count, in the product's unit of measure.
+    FreeAllocationQuantity float32 `json:"freeAllocationQuantity"`
 
 
-    // FairuseAmount - Monetary value of the fair-use allocation, in the same currency as overageCurrency.
-    FairuseAmount float32 `json:"fairuseAmount"`
+    // FairUseAllocationQuantity - The quantity of usage included for the billing period under the fair use policy, calculated from the licenses and add-ons consumed, in the product's unit of measure. The allocation is based on the greater of the prepaid (committed) license quantity or the actual license consumption for the period.
+    FairUseAllocationQuantity float32 `json:"fairUseAllocationQuantity"`
 
 
-    // ActualQuantity - The actual quantity of usage.
+    // ActualQuantity - The actual quantity of usage, in the product's unit of measure.
     ActualQuantity float32 `json:"actualQuantity"`
 
 
-    // OverageQuantity - The quantity of usage that exceeds prepaid or fair use limits.
+    // OverageQuantity - The quantity of usage that exceeds the combined prepaid, free allocation, and fair use quantities, in the product's unit of measure.
     OverageQuantity float32 `json:"overageQuantity"`
 
 
@@ -105,14 +99,6 @@ type Billingcharge struct {
     OverageCurrency string `json:"overageCurrency"`
 
 
-    // ConvertedTokenCount - AI Token Count after the conversion for AI Products.
-    ConvertedTokenCount float32 `json:"convertedTokenCount"`
-
-
-    // TokenConversionRate - AI Token Conversion Rate — Units per token conversion ratio.
-    TokenConversionRate float32 `json:"tokenConversionRate"`
-
-
     // AiSubItems - Usage that makes up this AI parent bundle, including the bundle's own token usage and each child product's usage converted to tokens; the converted total is the parent's actual quantity.
     AiSubItems []Billingaisubitem `json:"aiSubItems"`
 
@@ -122,8 +108,6 @@ type Billingcharge struct {
 func (o *Billingcharge) String() string {
     
      o.Organizations = []Namedentity{{}} 
-    
-    
     
     
     
@@ -156,9 +140,9 @@ func (u *Billingcharge) MarshalJSON() ([]byte, error) {
         
         PrepaidQuantity float32 `json:"prepaidQuantity"`
         
-        FairuseAllocation float32 `json:"fairuseAllocation"`
+        FreeAllocationQuantity float32 `json:"freeAllocationQuantity"`
         
-        FairuseAmount float32 `json:"fairuseAmount"`
+        FairUseAllocationQuantity float32 `json:"fairUseAllocationQuantity"`
         
         ActualQuantity float32 `json:"actualQuantity"`
         
@@ -169,10 +153,6 @@ func (u *Billingcharge) MarshalJSON() ([]byte, error) {
         OverageCharge float32 `json:"overageCharge"`
         
         OverageCurrency string `json:"overageCurrency"`
-        
-        ConvertedTokenCount float32 `json:"convertedTokenCount"`
-        
-        TokenConversionRate float32 `json:"tokenConversionRate"`
         
         AiSubItems []Billingaisubitem `json:"aiSubItems"`
         *Alias
@@ -189,12 +169,6 @@ func (u *Billingcharge) MarshalJSON() ([]byte, error) {
 
         
         Organizations: []Namedentity{{}},
-        
-
-
-        
-
-
         
 
 

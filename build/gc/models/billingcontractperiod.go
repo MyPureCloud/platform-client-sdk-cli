@@ -34,11 +34,11 @@ type Billingcontractperiod struct {
     DateStart time.Time `json:"dateStart"`
 
 
-    // DateEnd - The date when the Billing Period starts. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd
+    // DateEnd - The date when the billing period ends. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd.
     DateEnd time.Time `json:"dateEnd"`
 
 
-    // Status - The type of address.
+    // Status - The status of the billing period. Valid values: Open, Closed.
     Status string `json:"status"`
 
 }

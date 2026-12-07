@@ -6,11 +6,11 @@ import (
 )
 
 var (
-    OutcomelistingMarshalled = false
+    EmailsummarysettingentitylistingMarshalled = false
 )
 
 // This struct is here to use the useless readonly properties so that their required imports don't throw an unused error (time, etc.)
-type OutcomelistingDud struct { 
+type EmailsummarysettingentitylistingDud struct { 
     
 
 
@@ -42,10 +42,10 @@ type OutcomelistingDud struct {
 
 }
 
-// Outcomelisting
-type Outcomelisting struct { 
+// Emailsummarysettingentitylisting
+type Emailsummarysettingentitylisting struct { 
     // Entities
-    Entities []Outcome `json:"entities"`
+    Entities []Emailsummarysetting `json:"entities"`
 
 
     // PageSize
@@ -86,8 +86,8 @@ type Outcomelisting struct {
 }
 
 // String returns a JSON representation of the model
-func (o *Outcomelisting) String() string {
-     o.Entities = []Outcome{{}} 
+func (o *Emailsummarysettingentitylisting) String() string {
+     o.Entities = []Emailsummarysetting{{}} 
     
     
     
@@ -104,17 +104,17 @@ func (o *Outcomelisting) String() string {
     return str
 }
 
-func (u *Outcomelisting) MarshalJSON() ([]byte, error) {
-    type Alias Outcomelisting
+func (u *Emailsummarysettingentitylisting) MarshalJSON() ([]byte, error) {
+    type Alias Emailsummarysettingentitylisting
 
-    if OutcomelistingMarshalled {
+    if EmailsummarysettingentitylistingMarshalled {
         return []byte("{}"), nil
     }
-    OutcomelistingMarshalled = true
+    EmailsummarysettingentitylistingMarshalled = true
 
     return json.Marshal(&struct {
         
-        Entities []Outcome `json:"entities"`
+        Entities []Emailsummarysetting `json:"entities"`
         
         PageSize int `json:"pageSize"`
         
@@ -137,7 +137,7 @@ func (u *Outcomelisting) MarshalJSON() ([]byte, error) {
     }{
 
         
-        Entities: []Outcome{{}},
+        Entities: []Emailsummarysetting{{}},
         
 
 

@@ -24,13 +24,13 @@
     },
     {
       "name": "get",
-      "path": "/api/v2/languages/translations/users/{userId}",
-      "description": "Get effective language translation for a user"
+      "path": "/api/v2/languages/translations/builtin",
+      "description": "Get the builtin translation for a language"
     },
     {
       "name": "get",
-      "path": "/api/v2/languages/translations/builtin",
-      "description": "Get the builtin translation for a language"
+      "path": "/api/v2/languages/translations/users/{userId}",
+      "description": "Get effective language translation for a user"
     },
     {
       "name": "get",

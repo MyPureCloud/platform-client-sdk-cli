@@ -51,6 +51,9 @@ type EvaluationformDud struct {
     
 
 
+    
+
+
     SelfUri string `json:"selfUri"`
 
 }
@@ -99,6 +102,10 @@ type Evaluationform struct {
     
 
 
+    // EvaluationFormType - The type of the evaluation form. Automated forms cannot have disputesEnabled or revisionsEnabled set to true in evaluationSettings.
+    EvaluationFormType string `json:"evaluationFormType"`
+
+
     // Redacted - Is this form redacted
     Redacted bool `json:"redacted"`
 
@@ -119,6 +126,7 @@ func (o *Evaluationform) String() string {
     
     
      o.QuestionGroups = []Evaluationquestiongroup{{}} 
+    
     
     
     
@@ -159,6 +167,8 @@ func (u *Evaluationform) MarshalJSON() ([]byte, error) {
         
         LatestVersionFormName string `json:"latestVersionFormName"`
         
+        EvaluationFormType string `json:"evaluationFormType"`
+        
         Redacted bool `json:"redacted"`
         
         Dialect string `json:"dialect"`
@@ -185,6 +195,9 @@ func (u *Evaluationform) MarshalJSON() ([]byte, error) {
 
         
         QuestionGroups: []Evaluationquestiongroup{{}},
+        
+
+
         
 
 

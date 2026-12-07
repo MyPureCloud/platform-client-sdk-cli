@@ -28,6 +28,11 @@
       "description": "Add a turn to a guide session."
     },
     {
+      "name": "create",
+      "path": "/api/v2/guides/{guideId}/versions/{versionId}/jobs",
+      "description": "Start the publishing of a guide version."
+    },
+    {
       "name": "get",
       "path": "/api/v2/guides/{guideId}/versions/{versionId}/jobs/{jobId}",
       "description": "Get the status of the publishing job for this guide version."
@@ -41,11 +46,6 @@
       "name": "update",
       "path": "/api/v2/guides/{guideId}/versions/{versionId}",
       "description": "Update a guide version."
-    },
-    {
-      "name": "create",
-      "path": "/api/v2/guides/{guideId}/versions/{versionId}/jobs",
-      "description": "Start the publishing of a guide version."
     },
     {
       "name": "create",
@@ -78,14 +78,14 @@
       "description": "Generate presigned URL for uploading a file content to generate guide"
     },
     {
-      "name": "get",
-      "path": "/api/v2/guides/transcripts/discovery/{snapshotId}",
-      "description": "Get the status of a discovery snapshot."
-    },
-    {
       "name": "create",
       "path": "/api/v2/guides/transcripts/discovery",
       "description": "Create a discovery job."
+    },
+    {
+      "name": "get",
+      "path": "/api/v2/guides/transcripts/discovery/{snapshotId}",
+      "description": "Get the status of a discovery snapshot."
     },
     {
       "name": "get",

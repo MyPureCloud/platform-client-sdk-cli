@@ -13,6 +13,11 @@
       "description": "Get the billing overview for an organization that is managed by a partner."
     },
     {
+      "name": "create",
+      "path": "/api/v2/billing/vendorusage/organizations/{organizationId}",
+      "description": "Submit metered app usage data."
+    },
+    {
       "name": "get",
       "path": "/api/v2/billing/contracts/{contractId}/billingperiods/{billingPeriodId}",
       "description": "Get contract billing period"

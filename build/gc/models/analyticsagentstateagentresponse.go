@@ -71,6 +71,12 @@ type AnalyticsagentstateagentresponseDud struct {
 
     
 
+
+    
+
+
+    
+
 }
 
 // Analyticsagentstateagentresponse
@@ -154,6 +160,14 @@ type Analyticsagentstateagentresponse struct {
     // ActualActivityCategory - The user's actual activity category
     ActualActivityCategory string `json:"actualActivityCategory"`
 
+
+    // WorkitemCount - The count of workitems assigned to the user
+    WorkitemCount int `json:"workitemCount"`
+
+
+    // Workitems - List of workitems assigned to the user
+    Workitems []Analyticsagentstateagentworkitemresult `json:"workitems"`
+
 }
 
 // String returns a JSON representation of the model
@@ -178,6 +192,8 @@ func (o *Analyticsagentstateagentresponse) String() string {
     
     
     
+    
+     o.Workitems = []Analyticsagentstateagentworkitemresult{{}} 
 
     j, _ := json.Marshal(o)
     str, _ := strconv.Unquote(strings.Replace(strconv.Quote(string(j)), `\\u`, `\u`, -1))
@@ -234,6 +250,10 @@ func (u *Analyticsagentstateagentresponse) MarshalJSON() ([]byte, error) {
         ScheduledActivityCategory string `json:"scheduledActivityCategory"`
         
         ActualActivityCategory string `json:"actualActivityCategory"`
+        
+        WorkitemCount int `json:"workitemCount"`
+        
+        Workitems []Analyticsagentstateagentworkitemresult `json:"workitems"`
         *Alias
     }{
 
@@ -296,6 +316,14 @@ func (u *Analyticsagentstateagentresponse) MarshalJSON() ([]byte, error) {
         
 
 
+        
+
+
+        
+
+
+        
+        Workitems: []Analyticsagentstateagentworkitemresult{{}},
         
 
         Alias: (*Alias)(u),

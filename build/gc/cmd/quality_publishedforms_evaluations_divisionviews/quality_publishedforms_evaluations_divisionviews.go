@@ -47,6 +47,7 @@ func Cmdquality_publishedforms_evaluations_divisionviews() *cobra.Command {
 	utils.AddFlag(listCmd.Flags(), "int", "pageSize", "25", "Page size")
 	utils.AddFlag(listCmd.Flags(), "int", "pageNumber", "1", "Page number")
 	utils.AddFlag(listCmd.Flags(), "string", "name", "", "Name")
+	utils.AddFlag(listCmd.Flags(), "string", "evaluationFormType", "", "Return only forms of this type. Valid values: Traditional, Automated")
 	utils.AddFlag(listCmd.Flags(), "string", "divisionId", "", "divisionId")
 	utils.AddFlag(listCmd.Flags(), "[]string", "id", "", "A comma-delimited list of valid, published evaluation form ids - REQUIRED")
 	listCmd.SetUsageTemplate(fmt.Sprintf("%s\nOperation:\n  %s %s\n%s\n%s", listCmd.UsageTemplate(), "GET", "/api/v2/quality/publishedforms/evaluations/divisionviews", utils.FormatPermissions([]string{ "quality:evaluationForm:search",  }), utils.GenerateDevCentreLink("GET", "Quality", "/api/v2/quality/publishedforms/evaluations/divisionviews")))
@@ -186,6 +187,10 @@ var listCmd = &cobra.Command{
 		name := utils.GetFlag(cmd.Flags(), "string", "name")
 		if name != "" {
 			queryParams["name"] = name
+		}
+		evaluationFormType := utils.GetFlag(cmd.Flags(), "string", "evaluationFormType")
+		if evaluationFormType != "" {
+			queryParams["evaluationFormType"] = evaluationFormType
 		}
 		divisionId := utils.GetFlag(cmd.Flags(), "string", "divisionId")
 		if divisionId != "" {

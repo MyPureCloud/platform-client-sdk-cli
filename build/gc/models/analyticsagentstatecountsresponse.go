@@ -31,6 +31,12 @@ type AnalyticsagentstatecountsresponseDud struct {
 
     
 
+
+    
+
+
+    
+
 }
 
 // Analyticsagentstatecountsresponse
@@ -62,6 +68,14 @@ type Analyticsagentstatecountsresponse struct {
     // ActualActivityCategoryCounts - List of count by actual activity category
     ActualActivityCategoryCounts []Agentstateactivitycategorycount `json:"actualActivityCategoryCounts"`
 
+
+    // WorkitemStatusCategoryCounts - List of workitem count by status category
+    WorkitemStatusCategoryCounts []Agentstateworkitemstatuscategorycount `json:"workitemStatusCategoryCounts"`
+
+
+    // WorkitemAssignmentStateCounts - List of workitem count by assignment state
+    WorkitemAssignmentStateCounts []Agentstateworkitemassignmentstatecount `json:"workitemAssignmentStateCounts"`
+
 }
 
 // String returns a JSON representation of the model
@@ -73,6 +87,8 @@ func (o *Analyticsagentstatecountsresponse) String() string {
      o.AdherenceStateCounts = []Agentstateadherencestatecount{{}} 
      o.ScheduledActivityCategoryCounts = []Agentstateactivitycategorycount{{}} 
      o.ActualActivityCategoryCounts = []Agentstateactivitycategorycount{{}} 
+     o.WorkitemStatusCategoryCounts = []Agentstateworkitemstatuscategorycount{{}} 
+     o.WorkitemAssignmentStateCounts = []Agentstateworkitemassignmentstatecount{{}} 
 
     j, _ := json.Marshal(o)
     str, _ := strconv.Unquote(strings.Replace(strconv.Quote(string(j)), `\\u`, `\u`, -1))
@@ -103,6 +119,10 @@ func (u *Analyticsagentstatecountsresponse) MarshalJSON() ([]byte, error) {
         ScheduledActivityCategoryCounts []Agentstateactivitycategorycount `json:"scheduledActivityCategoryCounts"`
         
         ActualActivityCategoryCounts []Agentstateactivitycategorycount `json:"actualActivityCategoryCounts"`
+        
+        WorkitemStatusCategoryCounts []Agentstateworkitemstatuscategorycount `json:"workitemStatusCategoryCounts"`
+        
+        WorkitemAssignmentStateCounts []Agentstateworkitemassignmentstatecount `json:"workitemAssignmentStateCounts"`
         *Alias
     }{
 
@@ -138,6 +158,16 @@ func (u *Analyticsagentstatecountsresponse) MarshalJSON() ([]byte, error) {
 
         
         ActualActivityCategoryCounts: []Agentstateactivitycategorycount{{}},
+        
+
+
+        
+        WorkitemStatusCategoryCounts: []Agentstateworkitemstatuscategorycount{{}},
+        
+
+
+        
+        WorkitemAssignmentStateCounts: []Agentstateworkitemassignmentstatecount{{}},
         
 
         Alias: (*Alias)(u),

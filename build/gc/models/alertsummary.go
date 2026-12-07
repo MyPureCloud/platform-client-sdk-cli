@@ -22,6 +22,9 @@ type AlertsummaryDud struct {
 
     
 
+
+    
+
 }
 
 // Alertsummary
@@ -41,11 +44,16 @@ type Alertsummary struct {
     // EntitiesAreTeamMembers - Flag that indicated whether or not the alert is for a rule with a condition for all members of a team.
     EntitiesAreTeamMembers bool `json:"entitiesAreTeamMembers"`
 
+
+    // AnomalyEvent - A summary of the Anomaly event that triggered the alert.
+    AnomalyEvent Anomalyeventsummary `json:"anomalyEvent"`
+
 }
 
 // String returns a JSON representation of the model
 func (o *Alertsummary) String() string {
      o.Entities = []Alertsummaryentity{{}} 
+    
     
     
     
@@ -73,11 +81,16 @@ func (u *Alertsummary) MarshalJSON() ([]byte, error) {
         MetricType string `json:"metricType"`
         
         EntitiesAreTeamMembers bool `json:"entitiesAreTeamMembers"`
+        
+        AnomalyEvent Anomalyeventsummary `json:"anomalyEvent"`
         *Alias
     }{
 
         
         Entities: []Alertsummaryentity{{}},
+        
+
+
         
 
 

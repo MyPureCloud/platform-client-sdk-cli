@@ -88,6 +88,7 @@ func Cmdquality_forms_evaluations() *cobra.Command {
 	utils.AddFlag(listCmd.Flags(), "string", "expand", "", "If `expand=publishHistory`, then each unpublished evaluation form includes a listing of its published versions Valid values: publishHistory")
 	utils.AddFlag(listCmd.Flags(), "string", "name", "", "Name")
 	utils.AddFlag(listCmd.Flags(), "string", "sortOrder", "", "Order to sort results, either asc or desc")
+	utils.AddFlag(listCmd.Flags(), "string", "evaluationFormType", "", "Return only forms of this type. Valid values: Traditional, Automated")
 	listCmd.SetUsageTemplate(fmt.Sprintf("%s\nOperation:\n  %s %s\n%s\n%s", listCmd.UsageTemplate(), "GET", "/api/v2/quality/forms/evaluations", utils.FormatPermissions([]string{ "quality:evaluationForm:view",  }), utils.GenerateDevCentreLink("GET", "Quality", "/api/v2/quality/forms/evaluations")))
 	utils.AddFileFlagIfUpsert(listCmd.Flags(), "GET", ``)
 	
@@ -437,6 +438,10 @@ var listCmd = &cobra.Command{
 		sortOrder := utils.GetFlag(cmd.Flags(), "string", "sortOrder")
 		if sortOrder != "" {
 			queryParams["sortOrder"] = sortOrder
+		}
+		evaluationFormType := utils.GetFlag(cmd.Flags(), "string", "evaluationFormType")
+		if evaluationFormType != "" {
+			queryParams["evaluationFormType"] = evaluationFormType
 		}
 		urlString := path
 		if len(queryParams) > 0 {

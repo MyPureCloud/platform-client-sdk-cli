@@ -14,7 +14,7 @@ type AchievedoutcomeDud struct {
     
 
 
-    SelfUri string `json:"selfUri"`
+    
 
 }
 
@@ -24,12 +24,14 @@ type Achievedoutcome struct {
     Id string `json:"id"`
 
 
-    
+    // SelfUri
+    SelfUri string `json:"selfUri"`
 
 }
 
 // String returns a JSON representation of the model
 func (o *Achievedoutcome) String() string {
+    
     
 
     j, _ := json.Marshal(o)
@@ -49,6 +51,8 @@ func (u *Achievedoutcome) MarshalJSON() ([]byte, error) {
     return json.Marshal(&struct {
         
         Id string `json:"id"`
+        
+        SelfUri string `json:"selfUri"`
         *Alias
     }{
 

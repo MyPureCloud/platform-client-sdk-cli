@@ -48,6 +48,9 @@ type EvaluationformsearchresponseDud struct {
     
 
 
+    
+
+
     SelfUri string `json:"selfUri"`
 
 }
@@ -96,6 +99,10 @@ type Evaluationformsearchresponse struct {
     
 
 
+    // EvaluationFormType - The type of the evaluation form.
+    EvaluationFormType string `json:"evaluationFormType"`
+
+
     // Dialect - The language dialect for this evaluation form. Supported dialects: ar, cs, da, de, en-US, es, fi, fr, fr-CA, he, hi, it, ja, ko, nl, no, pl, pt-BR, pt-PT, ru, sv, th, tr, uk, zh-CN, zh-TW
     Dialect string `json:"dialect"`
 
@@ -111,6 +118,7 @@ func (o *Evaluationformsearchresponse) String() string {
     
     
      o.QuestionGroups = []Evaluationquestiongroup{{}} 
+    
     
     
     
@@ -151,6 +159,8 @@ func (u *Evaluationformsearchresponse) MarshalJSON() ([]byte, error) {
         
         LatestVersionFormName string `json:"latestVersionFormName"`
         
+        EvaluationFormType string `json:"evaluationFormType"`
+        
         Dialect string `json:"dialect"`
         *Alias
     }{
@@ -172,6 +182,9 @@ func (u *Evaluationformsearchresponse) MarshalJSON() ([]byte, error) {
 
         
         QuestionGroups: []Evaluationquestiongroup{{}},
+        
+
+
         
 
 

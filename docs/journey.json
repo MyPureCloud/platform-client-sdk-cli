@@ -169,31 +169,6 @@
     },
     {
       "name": "get",
-      "path": "/api/v2/journey/outcomes/{outcomeId}",
-      "description": "Deprecated. Retrieve a single outcome."
-    },
-    {
-      "name": "delete",
-      "path": "/api/v2/journey/outcomes/{outcomeId}",
-      "description": "Deprecated. Delete an outcome."
-    },
-    {
-      "name": "update",
-      "path": "/api/v2/journey/outcomes/{outcomeId}",
-      "description": "Deprecated. Update an outcome."
-    },
-    {
-      "name": "list",
-      "path": "/api/v2/journey/outcomes",
-      "description": "Deprecated. Retrieve all outcomes."
-    },
-    {
-      "name": "create",
-      "path": "/api/v2/journey/outcomes",
-      "description": "Deprecated. Create an outcome."
-    },
-    {
-      "name": "get",
       "path": "/api/v2/journey/sessions/{sessionId}/outcomescores",
       "description": "Deprecated. Retrieve latest outcome score associated with a session for all outcomes."
     },
@@ -296,6 +271,11 @@
       "name": "get",
       "path": "/api/v2/journey/views/data/details",
       "description": "Get details about the data available for journey queries including oldest and newest event dates"
+    },
+    {
+      "name": "get",
+      "path": "/api/v2/journey/views/effort/scores",
+      "description": "Get effort score data"
     },
     {
       "name": "create",

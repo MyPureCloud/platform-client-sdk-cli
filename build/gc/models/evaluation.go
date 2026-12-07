@@ -138,6 +138,9 @@ type EvaluationDud struct {
     AiScoring Aiscoring `json:"aiScoring"`
 
 
+    SystemSubmitted bool `json:"systemSubmitted"`
+
+
     SelfUri string `json:"selfUri"`
 
 }
@@ -301,6 +304,9 @@ type Evaluation struct {
 
     // RetractedEvaluation - The previous evaluation version
     RetractedEvaluation Evaluationreference `json:"retractedEvaluation"`
+
+
+    
 
 
     
@@ -541,6 +547,9 @@ func (u *Evaluation) MarshalJSON() ([]byte, error) {
 
         
         AuthorizedActions: []string{""},
+        
+
+
         
 
 

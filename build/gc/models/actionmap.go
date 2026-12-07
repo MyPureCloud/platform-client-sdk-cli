@@ -48,15 +48,6 @@ type ActionmapDud struct {
     
 
 
-    
-
-
-    
-
-
-    
-
-
     SelfUri string `json:"selfUri"`
 
 
@@ -96,18 +87,6 @@ type Actionmap struct {
 
     // TriggerWithEventConditions - List of event conditions that must be satisfied to trigger the action map.
     TriggerWithEventConditions []Eventcondition `json:"triggerWithEventConditions"`
-
-
-    // TriggerWithOutcomeProbabilityConditions - Deprecated. Probability conditions for outcomes that must be satisfied to trigger the action map.
-    TriggerWithOutcomeProbabilityConditions []Outcomeprobabilitycondition `json:"triggerWithOutcomeProbabilityConditions"`
-
-
-    // TriggerWithOutcomePercentileConditions - Deprecated. Percentile conditions for outcomes that must be satisfied to trigger the action map.
-    TriggerWithOutcomePercentileConditions []Outcomepercentilecondition `json:"triggerWithOutcomePercentileConditions"`
-
-
-    // TriggerWithOutcomeQuantileConditions - Deprecated. Quantile conditions for outcomes that must be satisfied to trigger the action map. Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/
-    TriggerWithOutcomeQuantileConditions []Outcomequantilecondition `json:"triggerWithOutcomeQuantileConditions"`
 
 
     // PageUrlConditions - URL conditions that a page must match for web actions to be displayable.
@@ -161,9 +140,6 @@ func (o *Actionmap) String() string {
     
      o.TriggerWithSegments = []string{""} 
      o.TriggerWithEventConditions = []Eventcondition{{}} 
-     o.TriggerWithOutcomeProbabilityConditions = []Outcomeprobabilitycondition{{}} 
-     o.TriggerWithOutcomePercentileConditions = []Outcomepercentilecondition{{}} 
-     o.TriggerWithOutcomeQuantileConditions = []Outcomequantilecondition{{}} 
      o.PageUrlConditions = []Urlcondition{{}} 
     
     
@@ -200,12 +176,6 @@ func (u *Actionmap) MarshalJSON() ([]byte, error) {
         TriggerWithSegments []string `json:"triggerWithSegments"`
         
         TriggerWithEventConditions []Eventcondition `json:"triggerWithEventConditions"`
-        
-        TriggerWithOutcomeProbabilityConditions []Outcomeprobabilitycondition `json:"triggerWithOutcomeProbabilityConditions"`
-        
-        TriggerWithOutcomePercentileConditions []Outcomepercentilecondition `json:"triggerWithOutcomePercentileConditions"`
-        
-        TriggerWithOutcomeQuantileConditions []Outcomequantilecondition `json:"triggerWithOutcomeQuantileConditions"`
         
         PageUrlConditions []Urlcondition `json:"pageUrlConditions"`
         
@@ -248,21 +218,6 @@ func (u *Actionmap) MarshalJSON() ([]byte, error) {
 
         
         TriggerWithEventConditions: []Eventcondition{{}},
-        
-
-
-        
-        TriggerWithOutcomeProbabilityConditions: []Outcomeprobabilitycondition{{}},
-        
-
-
-        
-        TriggerWithOutcomePercentileConditions: []Outcomepercentilecondition{{}},
-        
-
-
-        
-        TriggerWithOutcomeQuantileConditions: []Outcomequantilecondition{{}},
         
 
 

@@ -15,9 +15,9 @@ type IconDud struct {
 
 }
 
-// Icon - The icon for the launcher button
+// Icon - An icon used in messenger configuration
 type Icon struct { 
-    // Url - Icon URL for the launcher button
+    // Url - URL for the icon image
     Url string `json:"url"`
 
 }

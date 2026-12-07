@@ -28,6 +28,15 @@ type AgentstatequeryrequestDud struct {
 
     
 
+
+    
+
+
+    
+
+
+    
+
 }
 
 // Agentstatequeryrequest
@@ -55,10 +64,25 @@ type Agentstatequeryrequest struct {
     // SessionOrder - Search session order direction; default to asc
     SessionOrder string `json:"sessionOrder"`
 
+
+    // WorkitemFilter - Filters that target workitem-level data
+    WorkitemFilter Agentstateworkitemfilter `json:"workitemFilter"`
+
+
+    // WorkitemOrderBy - Search workitem order dimension names; default to dateCreated
+    WorkitemOrderBy string `json:"workitemOrderBy"`
+
+
+    // WorkitemOrder - Search workitem order direction; default to asc
+    WorkitemOrder string `json:"workitemOrder"`
+
 }
 
 // String returns a JSON representation of the model
 func (o *Agentstatequeryrequest) String() string {
+    
+    
+    
     
     
     
@@ -93,8 +117,23 @@ func (u *Agentstatequeryrequest) MarshalJSON() ([]byte, error) {
         SessionOrderBy string `json:"sessionOrderBy"`
         
         SessionOrder string `json:"sessionOrder"`
+        
+        WorkitemFilter Agentstateworkitemfilter `json:"workitemFilter"`
+        
+        WorkitemOrderBy string `json:"workitemOrderBy"`
+        
+        WorkitemOrder string `json:"workitemOrder"`
         *Alias
     }{
+
+        
+
+
+        
+
+
+        
+
 
         
 

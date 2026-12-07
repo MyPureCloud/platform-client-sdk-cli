@@ -74,6 +74,7 @@ func Cmdquality_publishedforms() *cobra.Command {
 	utils.AddFlag(listCmd.Flags(), "int", "pageNumber", "1", "Page number")
 	utils.AddFlag(listCmd.Flags(), "string", "name", "", "Name")
 	utils.AddFlag(listCmd.Flags(), "bool", "onlyLatestPerContext", "false", "onlyLatestPerContext")
+	utils.AddFlag(listCmd.Flags(), "string", "evaluationFormType", "", "Return only forms of this type. Valid values: Traditional, Automated")
 	listCmd.SetUsageTemplate(fmt.Sprintf("%s\nOperation:\n  %s %s\n%s\n%s", listCmd.UsageTemplate(), "GET", "/api/v2/quality/publishedforms", utils.FormatPermissions([]string{ "quality:evaluationForm:view",  }), utils.GenerateDevCentreLink("GET", "Quality", "/api/v2/quality/publishedforms")))
 	utils.AddFileFlagIfUpsert(listCmd.Flags(), "GET", ``)
 	
@@ -298,6 +299,10 @@ var listCmd = &cobra.Command{
 		onlyLatestPerContext := utils.GetFlag(cmd.Flags(), "bool", "onlyLatestPerContext")
 		if onlyLatestPerContext != "" {
 			queryParams["onlyLatestPerContext"] = onlyLatestPerContext
+		}
+		evaluationFormType := utils.GetFlag(cmd.Flags(), "string", "evaluationFormType")
+		if evaluationFormType != "" {
+			queryParams["evaluationFormType"] = evaluationFormType
 		}
 		urlString := path
 		if len(queryParams) > 0 {

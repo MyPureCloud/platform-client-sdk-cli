@@ -10,10 +10,22 @@ var (
 )
 
 // This struct is here to use the useless readonly properties so that their required imports don't throw an unused error (time, etc.)
-type AutomatedanswerDud struct { }
+type AutomatedanswerDud struct { 
+    AnswerId string `json:"answerId"`
+
+
+    VarType string `json:"type"`
+
+}
 
 // Automatedanswer
-type Automatedanswer struct { }
+type Automatedanswer struct { 
+    
+
+
+    
+
+}
 
 // String returns a JSON representation of the model
 func (o *Automatedanswer) String() string {
@@ -35,6 +47,12 @@ func (u *Automatedanswer) MarshalJSON() ([]byte, error) {
     return json.Marshal(&struct {
         *Alias
     }{
+
+        
+
+
+        
+
         Alias: (*Alias)(u),
     })
 }

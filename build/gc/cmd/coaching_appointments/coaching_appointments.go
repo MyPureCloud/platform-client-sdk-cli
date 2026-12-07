@@ -28,7 +28,7 @@ func init() {
 }
 
 func Cmdcoaching_appointments() *cobra.Command { 
-	createCmd.SetUsageTemplate(fmt.Sprintf("%s\nOperation:\n  %s %s\n%s\n%s", createCmd.UsageTemplate(), "POST", "/api/v2/coaching/appointments", utils.FormatPermissions([]string{ "coaching:appointment:add",  }), utils.GenerateDevCentreLink("POST", "Coaching", "/api/v2/coaching/appointments")))
+	createCmd.SetUsageTemplate(fmt.Sprintf("%s\nOperation:\n  %s %s\n%s\n%s", createCmd.UsageTemplate(), "POST", "/api/v2/coaching/appointments", utils.FormatPermissions([]string{ "coaching:appointment:add", "coaching:appointmentOnSchedule:add",  }), utils.GenerateDevCentreLink("POST", "Coaching", "/api/v2/coaching/appointments")))
 	utils.AddFileFlagIfUpsert(createCmd.Flags(), "POST", `{
   "description" : "The appointment to add",
   "content" : {

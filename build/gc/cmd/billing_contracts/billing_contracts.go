@@ -28,6 +28,7 @@ func init() {
 }
 
 func Cmdbilling_contracts() *cobra.Command { 
+	utils.AddFlag(getCmd.Flags(), "bool", "includeAiSubItemCharges", "true", "Whether to include contract plans representing AI sub-item charges. When false, excludes plans for AI token bundle SKUs whose product.unitOfMeasure is not Token. When true or omitted, returns all contract plans.")
 	getCmd.SetUsageTemplate(fmt.Sprintf("%s\nOperation:\n  %s %s\n%s\n%s", getCmd.UsageTemplate(), "GET", "/api/v2/billing/contracts/{contractId}", utils.FormatPermissions([]string{ "billing:subscription:view",  }), utils.GenerateDevCentreLink("GET", "Billing", "/api/v2/billing/contracts/{contractId}")))
 	utils.AddFileFlagIfUpsert(getCmd.Flags(), "GET", ``)
 	
@@ -95,6 +96,10 @@ var getCmd = &cobra.Command{
 		contractId, args := args[0], args[1:]
 		path = strings.Replace(path, "{contractId}", fmt.Sprintf("%v", contractId), -1)
 
+		includeAiSubItemCharges := utils.GetFlag(cmd.Flags(), "bool", "includeAiSubItemCharges")
+		if includeAiSubItemCharges != "" {
+			queryParams["includeAiSubItemCharges"] = includeAiSubItemCharges
+		}
 		urlString := path
 		if len(queryParams) > 0 {
 			urlString = fmt.Sprintf("%v?", path)

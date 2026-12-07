@@ -14,6 +14,7 @@ gc quality publishedforms evaluations list [flags]
 
 ```
   -a, --autopaginate                  Automatically paginate through the results stripping page information
+      --evaluationFormType string     Return only forms of this type. Valid values: Traditional, Automated
       --filtercondition string        Filter list command output based on a given condition or regular expression
   -h, --help                          help for list
       --name string                   Name

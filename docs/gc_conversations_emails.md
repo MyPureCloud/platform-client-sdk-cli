@@ -41,6 +41,7 @@
 * [gc conversations emails reconnect](gc_conversations_emails_reconnect.html)	 - /api/v2/conversations/emails/{conversationId}/reconnect
 * [gc conversations emails recordingstate](gc_conversations_emails_recordingstate.html)	 - /api/v2/conversations/emails/{conversationId}/recordingstate
 * [gc conversations emails settings](gc_conversations_emails_settings.html)	 - /api/v2/conversations/emails/{conversationId}/settings
+* [gc conversations emails summaries](gc_conversations_emails_summaries.html)	 - /api/v2/conversations/emails/{conversationId}/summaries
 * [gc conversations emails update](gc_conversations_emails_update.html)	 - Update a conversation by disconnecting all of the participants
 
 

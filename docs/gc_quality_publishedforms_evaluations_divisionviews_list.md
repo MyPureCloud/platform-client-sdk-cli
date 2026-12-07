@@ -13,15 +13,16 @@ gc quality publishedforms evaluations divisionviews list [flags]
 ### Options
 
 ```
-  -a, --autopaginate             Automatically paginate through the results stripping page information
-      --divisionId string        divisionId
-      --filtercondition string   Filter list command output based on a given condition or regular expression
-  -h, --help                     help for list
-      --id strings               A comma-delimited list of valid, published evaluation form ids - REQUIRED
-      --name string              Name
-      --pageNumber string        Page number (default "1")
-      --pageSize string          Page size (default "25")
-  -s, --stream                   Paginate and stream data as it is being processed leaving page information intact
+  -a, --autopaginate                Automatically paginate through the results stripping page information
+      --divisionId string           divisionId
+      --evaluationFormType string   Return only forms of this type. Valid values: Traditional, Automated
+      --filtercondition string      Filter list command output based on a given condition or regular expression
+  -h, --help                        help for list
+      --id strings                  A comma-delimited list of valid, published evaluation form ids - REQUIRED
+      --name string                 Name
+      --pageNumber string           Page number (default "1")
+      --pageSize string             Page size (default "25")
+  -s, --stream                      Paginate and stream data as it is being processed leaving page information intact
 ```
 
 ### Options inherited from parent commands

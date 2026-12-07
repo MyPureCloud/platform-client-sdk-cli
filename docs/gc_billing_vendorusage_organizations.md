@@ -1,19 +1,15 @@
-## gc journey outcomes delete
+## gc billing vendorusage organizations
 
-Deprecated. Delete an outcome.
+/api/v2/billing/vendorusage/organizations
 
 ### Synopsis
 
-Deprecated. Delete an outcome.
-
-```
-gc journey outcomes delete [outcomeId] [flags]
-```
+/api/v2/billing/vendorusage/organizations
 
 ### Options
 
 ```
-  -h, --help   help for delete
+  -h, --help   help for organizations
 ```
 
 ### Options inherited from parent commands
@@ -33,6 +29,7 @@ gc journey outcomes delete [outcomeId] [flags]
 
 ### SEE ALSO
 
-* [gc journey outcomes](gc_journey_outcomes.html)	 - /api/v2/journey/outcomes
+* [gc billing vendorusage](gc_billing_vendorusage.html)	 - /api/v2/billing/vendorusage
+* [gc billing vendorusage organizations create](gc_billing_vendorusage_organizations_create.html)	 - Submit metered app usage data.
 
 

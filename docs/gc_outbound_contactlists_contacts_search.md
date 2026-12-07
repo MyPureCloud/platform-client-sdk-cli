@@ -30,6 +30,7 @@
 ### SEE ALSO
 
 * [gc outbound contactlists contacts](gc_outbound_contactlists_contacts.html)	 - /api/v2/outbound/contactlists/{contactListId}/contacts
+* [gc outbound contactlists contacts search counts](gc_outbound_contactlists_contacts_search_counts.html)	 - /api/v2/outbound/contactlists/{contactListId}/contacts/search/counts
 * [gc outbound contactlists contacts search create](gc_outbound_contactlists_contacts_search_create.html)	 - Query contacts from a contact list.
 
 

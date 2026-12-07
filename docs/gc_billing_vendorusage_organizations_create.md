@@ -1,19 +1,22 @@
-## gc journey outcomes get
+## gc billing vendorusage organizations create
 
-Deprecated. Retrieve a single outcome.
+Submit metered app usage data.
 
 ### Synopsis
 
-Deprecated. Retrieve a single outcome.
+Submit metered app usage data.
 
 ```
-gc journey outcomes get [outcomeId] [flags]
+gc billing vendorusage organizations create [organizationId] [flags]
 ```
 
 ### Options
 
 ```
-  -h, --help   help for get
+  -d, --directory string   Directory path with files containing request bodies
+  -f, --file string        File name containing the JSON body
+  -h, --help               help for create
+  -b, --printrequestbody   Print the request body format of the API.
 ```
 
 ### Options inherited from parent commands
@@ -33,6 +36,6 @@ gc journey outcomes get [outcomeId] [flags]
 
 ### SEE ALSO
 
-* [gc journey outcomes](gc_journey_outcomes.html)	 - /api/v2/journey/outcomes
+* [gc billing vendorusage organizations](gc_billing_vendorusage_organizations.html)	 - /api/v2/billing/vendorusage/organizations
 
 

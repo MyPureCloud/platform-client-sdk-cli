@@ -1,13 +1,13 @@
-## gc journey outcomes update
+## gc conversations emails summaries settings update
 
-Deprecated. Update an outcome.
+Update an email summary setting.
 
 ### Synopsis
 
-Deprecated. Update an outcome.
+Update an email summary setting.
 
 ```
-gc journey outcomes update [outcomeId] [flags]
+gc conversations emails summaries settings update [summarySettingId] [flags]
 ```
 
 ### Options
@@ -36,6 +36,6 @@ gc journey outcomes update [outcomeId] [flags]
 
 ### SEE ALSO
 
-* [gc journey outcomes](gc_journey_outcomes.html)	 - /api/v2/journey/outcomes
+* [gc conversations emails summaries settings](gc_conversations_emails_summaries_settings.html)	 - /api/v2/conversations/emails/summaries/settings
 
 

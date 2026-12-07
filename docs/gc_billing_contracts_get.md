@@ -13,7 +13,8 @@ gc billing contracts get [contractId] [flags]
 ### Options
 
 ```
-  -h, --help   help for get
+  -h, --help                             help for get
+      --includeAiSubItemCharges string   Whether to include contract plans representing AI sub-item charges. When false, excludes plans for AI token bundle SKUs whose product.unitOfMeasure is not Token. When true or omitted, returns all contract plans. Valid values: true, false
 ```
 
 ### Options inherited from parent commands

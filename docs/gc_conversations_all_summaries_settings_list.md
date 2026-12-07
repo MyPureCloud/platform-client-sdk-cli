@@ -1,13 +1,13 @@
-## gc journey outcomes list
+## gc conversations all summaries settings list
 
-Deprecated. Retrieve all outcomes.
+Get all email and live summary settings.
 
 ### Synopsis
 
-Deprecated. Retrieve all outcomes.
+Get all email and live summary settings.
 
 ```
-gc journey outcomes list [flags]
+gc conversations all summaries settings list [flags]
 ```
 
 ### Options
@@ -16,12 +16,11 @@ gc journey outcomes list [flags]
   -a, --autopaginate             Automatically paginate through the results stripping page information
       --filtercondition string   Filter list command output based on a given condition or regular expression
   -h, --help                     help for list
-      --outcomeIds strings       IDs of outcomes to return. Use of this parameter is not compatible with pagination, sorting or querying. A maximum of 20 outcomes are allowed per request.
-      --pageNumber string        Page number (default "1")
-      --pageSize string          Page size (default "25")
-      --queryFields queryValue   Outcome field(s) to query on. Requires queryValue to also be set.
-      --queryValue queryFields   Value to query on using fuzzy matching. Requires queryFields to also be set.
-      --sortBy -                 Field(s) to sort by. The response can be sorted by any first level property on the Outcome response. Prefix with - for descending (e.g. sortBy=displayName,-createdDate).
+      --name string              Filter by partially matching name - case insensitive.
+      --pageNumber string        Page number. (default "1")
+      --pageSize string          Page size. The maximum page size is 100. (default "25")
+      --sortBy string            Sort by. Default value dateModified. Valid values: dateModified, name, interactionType
+      --sortOrder string         Sort Order. Default value desc. Valid values: asc, desc
   -s, --stream                   Paginate and stream data as it is being processed leaving page information intact
 ```
 
@@ -42,6 +41,6 @@ gc journey outcomes list [flags]
 
 ### SEE ALSO
 
-* [gc journey outcomes](gc_journey_outcomes.html)	 - /api/v2/journey/outcomes
+* [gc conversations all summaries settings](gc_conversations_all_summaries_settings.html)	 - /api/v2/conversations/all/summaries/settings
 
 

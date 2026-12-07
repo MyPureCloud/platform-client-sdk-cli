@@ -1,22 +1,15 @@
-## gc journey outcomes create
+## gc conversations emails summaries preview
 
-Deprecated. Create an outcome.
+/api/v2/conversations/emails/summaries/preview
 
 ### Synopsis
 
-Deprecated. Create an outcome.
-
-```
-gc journey outcomes create [flags]
-```
+/api/v2/conversations/emails/summaries/preview
 
 ### Options
 
 ```
-  -d, --directory string   Directory path with files containing request bodies
-  -f, --file string        File name containing the JSON body
-  -h, --help               help for create
-  -b, --printrequestbody   Print the request body format of the API.
+  -h, --help   help for preview
 ```
 
 ### Options inherited from parent commands
@@ -36,6 +29,7 @@ gc journey outcomes create [flags]
 
 ### SEE ALSO
 
-* [gc journey outcomes](gc_journey_outcomes.html)	 - /api/v2/journey/outcomes
+* [gc conversations emails summaries](gc_conversations_emails_summaries.html)	 - /api/v2/conversations/emails/{conversationId}/summaries
+* [gc conversations emails summaries preview create](gc_conversations_emails_summaries_preview_create.html)	 - Trigger summary preview event generation.
 
 

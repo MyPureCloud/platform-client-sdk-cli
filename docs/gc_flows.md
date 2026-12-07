@@ -32,6 +32,7 @@
 * [gc](gc.html)	 - gc is a CLI for interacting with Genesys Cloud
 * [gc flows actions](gc_flows_actions.html)	 - /api/v2/flows/actions
 * [gc flows batchdelete](gc_flows_batchdelete.html)	 - Batch-delete a list of flows
+* [gc flows businessprocess](gc_flows_businessprocess.html)	 - /api/v2/flows/businessprocess
 * [gc flows create](gc_flows_create.html)	 - Create flow
 * [gc flows datatables](gc_flows_datatables.html)	 - /api/v2/flows/datatables
 * [gc flows delete](gc_flows_delete.html)	 - Delete flow

@@ -30,6 +30,7 @@
 ### SEE ALSO
 
 * [gc outbound diagnostics](gc_outbound_diagnostics.html)	 - /api/v2/outbound/diagnostics
+* [gc outbound diagnostics campaigns currentstate](gc_outbound_diagnostics_campaigns_currentstate.html)	 - /api/v2/outbound/diagnostics/campaigns/{campaignId}/currentstate
 * [gc outbound diagnostics campaigns summary](gc_outbound_diagnostics_campaigns_summary.html)	 - /api/v2/outbound/diagnostics/campaigns/{campaignId}/summary
 
 

@@ -14,6 +14,7 @@ gc quality forms evaluations list [flags]
 
 ```
   -a, --autopaginate                   Automatically paginate through the results stripping page information
+      --evaluationFormType string      Return only forms of this type. Valid values: Traditional, Automated
       --expand expand=publishHistory   If expand=publishHistory, then each unpublished evaluation form includes a listing of its published versions Valid values: publishHistory
       --filtercondition string         Filter list command output based on a given condition or regular expression
   -h, --help                           help for list

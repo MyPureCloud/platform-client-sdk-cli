@@ -33,5 +33,6 @@
 * [gc billing contracts](gc_billing_contracts.html)	 - /api/v2/billing/contracts
 * [gc billing reports](gc_billing_reports.html)	 - /api/v2/billing/reports
 * [gc billing trusteebillingoverview](gc_billing_trusteebillingoverview.html)	 - /api/v2/billing/trusteebillingoverview
+* [gc billing vendorusage](gc_billing_vendorusage.html)	 - /api/v2/billing/vendorusage
 
 

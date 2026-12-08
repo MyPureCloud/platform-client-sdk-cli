@@ -32,5 +32,6 @@
 * [gc responsemanagement libraries](gc_responsemanagement_libraries.html)	 - /api/v2/responsemanagement/libraries
 * [gc responsemanagement libraries divisionviews get](gc_responsemanagement_libraries_divisionviews_get.html)	 - Get details about an existing response library.
 * [gc responsemanagement libraries divisionviews list](gc_responsemanagement_libraries_divisionviews_list.html)	 - Gets a list of existing response libraries.
+* [gc responsemanagement libraries divisionviews query](gc_responsemanagement_libraries_divisionviews_query.html)	 - /api/v2/responsemanagement/libraries/divisionviews/query
 
 

@@ -15,7 +15,7 @@ gc externalcontacts organizations exports list [flags]
 ```
       --after string             The cursor that points to the end of the set of entities
   -a, --autopaginate             Automatically paginate through the results stripping page information
-      --divisionIds strings      Division IDs of entities
+      --divisionIds strings      Division IDs of entities. If omitted or empty, the caller`s divisions are used. * means the Unassigned division
       --filtercondition string   Filter list command output based on a given condition or regular expression
   -h, --help                     help for list
       --pageSize string          Number of entities to return

@@ -1,10 +1,10 @@
 ## gc conversations messaging integrations twitter oauth
 
-/api/v2/conversations/messaging/integrations/twitter/oauth
+/api/v2/conversations/messaging/integrations/{integrationId}/twitter/oauth
 
 ### Synopsis
 
-/api/v2/conversations/messaging/integrations/twitter/oauth
+/api/v2/conversations/messaging/integrations/{integrationId}/twitter/oauth
 
 ### Options
 

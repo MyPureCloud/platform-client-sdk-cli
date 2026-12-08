@@ -30,6 +30,7 @@
 ### SEE ALSO
 
 * [gc workforcemanagement businessunits adherence adjustments](gc_workforcemanagement_businessunits_adherence_adjustments.html)	 - /api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments
+* [gc workforcemanagement businessunits adherence adjustments bulk delete](gc_workforcemanagement_businessunits_adherence_adjustments_bulk_delete.html)	 - Delete adherence adjustments in bulk for a business unit
 * [gc workforcemanagement businessunits adherence adjustments bulk get](gc_workforcemanagement_businessunits_adherence_adjustments_bulk_get.html)	 - Get adherence adjustments in bulk by ID for a business unit
 * [gc workforcemanagement businessunits adherence adjustments bulk update](gc_workforcemanagement_businessunits_adherence_adjustments_bulk_update.html)	 - Update adherence adjustments in bulk for a business unit
 

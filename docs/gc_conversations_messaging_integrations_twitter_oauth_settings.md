@@ -29,7 +29,7 @@
 
 ### SEE ALSO
 
-* [gc conversations messaging integrations twitter oauth](gc_conversations_messaging_integrations_twitter_oauth.html)	 - /api/v2/conversations/messaging/integrations/twitter/oauth
+* [gc conversations messaging integrations twitter oauth](gc_conversations_messaging_integrations_twitter_oauth.html)	 - /api/v2/conversations/messaging/integrations/{integrationId}/twitter/oauth
 * [gc conversations messaging integrations twitter oauth settings get](gc_conversations_messaging_integrations_twitter_oauth_settings_get.html)	 - Get twitter oauth settings to patch an integration
 * [gc conversations messaging integrations twitter oauth settings getAllTwitterOauthSettings](gc_conversations_messaging_integrations_twitter_oauth_settings_getAllTwitterOauthSettings.html)	 - Get twitter oauth settings
 

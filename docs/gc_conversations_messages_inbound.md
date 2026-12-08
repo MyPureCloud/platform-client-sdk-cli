@@ -1,10 +1,10 @@
 ## gc conversations messages inbound
 
-/api/v2/conversations/messages/inbound
+/api/v2/conversations/messages/{integrationId}/inbound
 
 ### Synopsis
 
-/api/v2/conversations/messages/inbound
+/api/v2/conversations/messages/{integrationId}/inbound
 
 ### Options
 

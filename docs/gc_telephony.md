@@ -31,6 +31,7 @@
 
 * [gc](gc.html)	 - gc is a CLI for interacting with Genesys Cloud
 * [gc telephony agents](gc_telephony_agents.html)	 - /api/v2/telephony/agents
+* [gc telephony calleridgroups](gc_telephony_calleridgroups.html)	 - /api/v2/telephony/calleridgroups
 * [gc telephony calls](gc_telephony_calls.html)	 - /api/v2/telephony/calls
 * [gc telephony mediaregions](gc_telephony_mediaregions.html)	 - /api/v2/telephony/mediaregions
 * [gc telephony numbers](gc_telephony_numbers.html)	 - /api/v2/telephony/numbers

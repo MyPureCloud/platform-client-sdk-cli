@@ -30,6 +30,8 @@
 ### SEE ALSO
 
 * [gc workforcemanagement agents adherence](gc_workforcemanagement_agents_adherence.html)	 - /api/v2/workforcemanagement/agents/{agentId}/adherence
+* [gc workforcemanagement agents adherence adjustments create](gc_workforcemanagement_agents_adherence_adjustments_create.html)	 - Submit an adherence adjustment on behalf of the requested agent
+* [gc workforcemanagement agents adherence adjustments delete](gc_workforcemanagement_agents_adherence_adjustments_delete.html)	 - Delete an adherence adjustment for the requested agent
 * [gc workforcemanagement agents adherence adjustments get](gc_workforcemanagement_agents_adherence_adjustments_get.html)	 - Get an adherence adjustment for the requested agent
 * [gc workforcemanagement agents adherence adjustments query](gc_workforcemanagement_agents_adherence_adjustments_query.html)	 - /api/v2/workforcemanagement/agents/{agentId}/adherence/adjustments/query
 * [gc workforcemanagement agents adherence adjustments update](gc_workforcemanagement_agents_adherence_adjustments_update.html)	 - Update an adherence adjustment for the requested agent

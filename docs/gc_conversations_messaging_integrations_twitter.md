@@ -34,7 +34,7 @@
 * [gc conversations messaging integrations twitter delete](gc_conversations_messaging_integrations_twitter_delete.html)	 - Delete Twitter messaging integration
 * [gc conversations messaging integrations twitter get](gc_conversations_messaging_integrations_twitter_get.html)	 - Get Twitter messaging integration
 * [gc conversations messaging integrations twitter list](gc_conversations_messaging_integrations_twitter_list.html)	 - Get a list of Twitter Integrations
-* [gc conversations messaging integrations twitter oauth](gc_conversations_messaging_integrations_twitter_oauth.html)	 - /api/v2/conversations/messaging/integrations/twitter/oauth
+* [gc conversations messaging integrations twitter oauth](gc_conversations_messaging_integrations_twitter_oauth.html)	 - /api/v2/conversations/messaging/integrations/{integrationId}/twitter/oauth
 * [gc conversations messaging integrations twitter update](gc_conversations_messaging_integrations_twitter_update.html)	 - Update a Twitter messaging integration
 
 

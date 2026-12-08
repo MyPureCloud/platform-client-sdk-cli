@@ -29,7 +29,7 @@
 
 ### SEE ALSO
 
-* [gc conversations messages inbound](gc_conversations_messages_inbound.html)	 - /api/v2/conversations/messages/inbound
+* [gc conversations messages inbound](gc_conversations_messages_inbound.html)	 - /api/v2/conversations/messages/{integrationId}/inbound
 * [gc conversations messages inbound open create](gc_conversations_messages_inbound_open_create.html)	 - Send an inbound Open Message
 * [gc conversations messages inbound open event](gc_conversations_messages_inbound_open_event.html)	 - /api/v2/conversations/messages/{integrationId}/inbound/open/event
 * [gc conversations messages inbound open message](gc_conversations_messages_inbound_open_message.html)	 - /api/v2/conversations/messages/{integrationId}/inbound/open/message

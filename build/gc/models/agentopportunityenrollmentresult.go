@@ -31,6 +31,12 @@ type AgentopportunityenrollmentresultDud struct {
 
     
 
+
+    
+
+
+    
+
 }
 
 // Agentopportunityenrollmentresult
@@ -50,6 +56,14 @@ type Agentopportunityenrollmentresult struct {
     SystemMessageCode string `json:"systemMessageCode"`
 
 
+    // ShiftActivityRuleEvaluation - The evaluation of the shift activity rule for the enrollment. Absent when the evaluation did not run or the business unit mode is off
+    ShiftActivityRuleEvaluation Opportunityshiftactivityruleevaluation `json:"shiftActivityRuleEvaluation"`
+
+
+    // ScheduleChangeConstraintEvaluation - The evaluation of the schedule change constraint for the enrollment. Absent when the evaluation did not run or the business unit mode is off
+    ScheduleChangeConstraintEvaluation Opportunityschedulechangeconstraintevaluation `json:"scheduleChangeConstraintEvaluation"`
+
+
     // ReviewNote - Supervisor's note explaining the agent's enrollment status change
     ReviewNote string `json:"reviewNote"`
 
@@ -65,6 +79,8 @@ type Agentopportunityenrollmentresult struct {
 
 // String returns a JSON representation of the model
 func (o *Agentopportunityenrollmentresult) String() string {
+    
+    
     
     
     
@@ -94,6 +110,10 @@ func (u *Agentopportunityenrollmentresult) MarshalJSON() ([]byte, error) {
         
         SystemMessageCode string `json:"systemMessageCode"`
         
+        ShiftActivityRuleEvaluation Opportunityshiftactivityruleevaluation `json:"shiftActivityRuleEvaluation"`
+        
+        ScheduleChangeConstraintEvaluation Opportunityschedulechangeconstraintevaluation `json:"scheduleChangeConstraintEvaluation"`
+        
         ReviewNote string `json:"reviewNote"`
         
         DenialCode string `json:"denialCode"`
@@ -101,6 +121,12 @@ func (u *Agentopportunityenrollmentresult) MarshalJSON() ([]byte, error) {
         Metadata Wfmversionedentitymetadata `json:"metadata"`
         *Alias
     }{
+
+        
+
+
+        
+
 
         
 

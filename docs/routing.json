@@ -73,6 +73,11 @@
       "description": "Delete a queue"
     },
     {
+      "name": "delete",
+      "path": "/api/v2/routing/queues/{queueId}/wrapupcodes/{codeId}",
+      "description": "Delete a wrap-up code from a queue"
+    },
+    {
       "name": "list",
       "path": "/api/v2/routing/queues/{queueId}/wrapupcodes",
       "description": "Get the wrap-up codes for a queue"
@@ -81,11 +86,6 @@
       "name": "create",
       "path": "/api/v2/routing/queues/{queueId}/wrapupcodes",
       "description": "Add up to 100 wrap-up codes to a queue"
-    },
-    {
-      "name": "delete",
-      "path": "/api/v2/routing/queues/{queueId}/wrapupcodes/{codeId}",
-      "description": "Delete a wrap-up code from a queue"
     },
     {
       "name": "list",
@@ -119,16 +119,6 @@
     },
     {
       "name": "get",
-      "path": "/api/v2/routing/settings/contactcenter",
-      "description": "Get Contact Center Settings"
-    },
-    {
-      "name": "update",
-      "path": "/api/v2/routing/settings/contactcenter",
-      "description": "Update Contact Center Settings"
-    },
-    {
-      "name": "get",
       "path": "/api/v2/routing/settings",
       "description": "Get an organization's routing settings"
     },
@@ -141,6 +131,16 @@
       "name": "delete",
       "path": "/api/v2/routing/settings",
       "description": "Delete an organization's routing settings"
+    },
+    {
+      "name": "get",
+      "path": "/api/v2/routing/settings/contactcenter",
+      "description": "Get Contact Center Settings"
+    },
+    {
+      "name": "update",
+      "path": "/api/v2/routing/settings/contactcenter",
+      "description": "Update Contact Center Settings"
     },
     {
       "name": "get",
@@ -273,14 +273,19 @@
       "description": "Validate domain settings"
     },
     {
+      "name": "create",
+      "path": "/api/v2/routing/email/domains/{domainId}/testconnection",
+      "description": "Tests the custom SMTP server integration connection set on this ACD domain"
+    },
+    {
       "name": "get",
-      "path": "/api/v2/routing/email/domains/{domainId}/dkim",
-      "description": "Get domain dkim settings"
+      "path": "/api/v2/routing/email/domains/{domainId}/mailfrom",
+      "description": "Get domain mail from settings"
     },
     {
       "name": "create",
-      "path": "/api/v2/routing/email/domains/{domainId}/dkim",
-      "description": "Restart domain dkim"
+      "path": "/api/v2/routing/email/domains/{domainId}/mailfrom",
+      "description": "Set domain mail from settings"
     },
     {
       "name": "get",
@@ -294,18 +299,13 @@
     },
     {
       "name": "get",
-      "path": "/api/v2/routing/email/domains/{domainId}/mailfrom",
-      "description": "Get domain mail from settings"
+      "path": "/api/v2/routing/email/domains/{domainId}/dkim",
+      "description": "Get domain dkim settings"
     },
     {
       "name": "create",
-      "path": "/api/v2/routing/email/domains/{domainId}/mailfrom",
-      "description": "Set domain mail from settings"
-    },
-    {
-      "name": "create",
-      "path": "/api/v2/routing/email/domains/{domainId}/testconnection",
-      "description": "Tests the custom SMTP server integration connection set on this ACD domain"
+      "path": "/api/v2/routing/email/domains/{domainId}/dkim",
+      "description": "Restart domain dkim"
     },
     {
       "name": "list",

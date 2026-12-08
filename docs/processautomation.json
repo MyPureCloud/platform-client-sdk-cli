@@ -38,6 +38,11 @@
       "description": "Get topics available for organization"
     },
     {
+      "name": "create",
+      "path": "/api/v2/processautomation/triggers/{triggerId}/test",
+      "description": "Test the matching of a Trigger based on provided event body"
+    },
+    {
       "name": "get",
       "path": "/api/v2/processautomation/triggers/{triggerId}",
       "description": "Retrieve a single Trigger matching id"
@@ -51,11 +56,6 @@
       "name": "delete",
       "path": "/api/v2/processautomation/triggers/{triggerId}",
       "description": "Delete a Trigger"
-    },
-    {
-      "name": "create",
-      "path": "/api/v2/processautomation/triggers/{triggerId}/test",
-      "description": "Test the matching of a Trigger based on provided event body"
     },
     {
       "name": "list",

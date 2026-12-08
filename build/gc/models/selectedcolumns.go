@@ -16,6 +16,9 @@ type SelectedcolumnsDud struct {
 
     
 
+
+    
+
 }
 
 // Selectedcolumns
@@ -27,10 +30,15 @@ type Selectedcolumns struct {
     // ColumnName - Indicates enum name of the column from the export view
     ColumnName string `json:"columnName"`
 
+
+    // ColumnWidth - Optional width of the column in pixels, used by saved table configurations and ignored for exports
+    ColumnWidth int `json:"columnWidth"`
+
 }
 
 // String returns a JSON representation of the model
 func (o *Selectedcolumns) String() string {
+    
     
     
 
@@ -53,8 +61,13 @@ func (u *Selectedcolumns) MarshalJSON() ([]byte, error) {
         ColumnOrder int `json:"columnOrder"`
         
         ColumnName string `json:"columnName"`
+        
+        ColumnWidth int `json:"columnWidth"`
         *Alias
     }{
+
+        
+
 
         
 

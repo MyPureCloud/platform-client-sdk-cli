@@ -68,6 +68,11 @@
       "description": "Create a response."
     },
     {
+      "name": "create",
+      "path": "/api/v2/responsemanagement/libraries/divisionviews/query",
+      "description": "Query libraries using criteria."
+    },
+    {
       "name": "list",
       "path": "/api/v2/responsemanagement/libraries/divisionviews",
       "description": "Gets a list of existing response libraries."

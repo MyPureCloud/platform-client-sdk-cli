@@ -64,6 +64,14 @@ type Responseentitylist struct {
     PageCount int `json:"pageCount"`
 
 
+    // FirstUri
+    FirstUri string `json:"firstUri"`
+
+
+    // SelfUri
+    SelfUri string `json:"selfUri"`
+
+
     // NextUri
     NextUri string `json:"nextUri"`
 
@@ -74,14 +82,6 @@ type Responseentitylist struct {
 
     // LastUri
     LastUri string `json:"lastUri"`
-
-
-    // FirstUri
-    FirstUri string `json:"firstUri"`
-
-
-    // SelfUri
-    SelfUri string `json:"selfUri"`
 
 }
 
@@ -124,15 +124,15 @@ func (u *Responseentitylist) MarshalJSON() ([]byte, error) {
         
         PageCount int `json:"pageCount"`
         
+        FirstUri string `json:"firstUri"`
+        
+        SelfUri string `json:"selfUri"`
+        
         NextUri string `json:"nextUri"`
         
         PreviousUri string `json:"previousUri"`
         
         LastUri string `json:"lastUri"`
-        
-        FirstUri string `json:"firstUri"`
-        
-        SelfUri string `json:"selfUri"`
         *Alias
     }{
 

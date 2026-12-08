@@ -48,16 +48,6 @@
       "description": "Get a service provider's configuration"
     },
     {
-      "name": "list",
-      "path": "/api/v2/scim/users",
-      "description": "Get a list of users"
-    },
-    {
-      "name": "create",
-      "path": "/api/v2/scim/users",
-      "description": "Create a user"
-    },
-    {
       "name": "get",
       "path": "/api/v2/scim/users/{userId}",
       "description": "Get a user"
@@ -76,6 +66,16 @@
       "name": "update",
       "path": "/api/v2/scim/users/{userId}",
       "description": "Modify a user"
+    },
+    {
+      "name": "list",
+      "path": "/api/v2/scim/users",
+      "description": "Get a list of users"
+    },
+    {
+      "name": "create",
+      "path": "/api/v2/scim/users",
+      "description": "Create a user"
     },
     {
       "name": "get",
@@ -123,16 +123,6 @@
       "description": "Get a service provider's configuration"
     },
     {
-      "name": "list",
-      "path": "/api/v2/scim/v2/users",
-      "description": "Get a list of users"
-    },
-    {
-      "name": "create",
-      "path": "/api/v2/scim/v2/users",
-      "description": "Create a user"
-    },
-    {
       "name": "get",
       "path": "/api/v2/scim/v2/users/{userId}",
       "description": "Get a user"
@@ -151,6 +141,16 @@
       "name": "modify",
       "path": "/api/v2/scim/v2/users/{userId}",
       "description": "Modify a user"
+    },
+    {
+      "name": "list",
+      "path": "/api/v2/scim/v2/users",
+      "description": "Get a list of users"
+    },
+    {
+      "name": "create",
+      "path": "/api/v2/scim/v2/users",
+      "description": "Create a user"
     }
   ]
 }

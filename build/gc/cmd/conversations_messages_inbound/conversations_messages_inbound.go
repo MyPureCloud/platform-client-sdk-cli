@@ -8,7 +8,7 @@ import (
 )
 
 var (
-	Description = utils.FormatUsageDescription("conversations_messages_inbound", "SWAGGER_OVERRIDE_/api/v2/conversations/messages/inbound")
+	Description = utils.FormatUsageDescription("conversations_messages_inbound", "SWAGGER_OVERRIDE_/api/v2/conversations/messages/{integrationId}/inbound")
 	conversations_messages_inboundCmd = &cobra.Command{
 		Use:   utils.FormatUsageDescription("conversations_messages_inbound"),
 		Short: Description,

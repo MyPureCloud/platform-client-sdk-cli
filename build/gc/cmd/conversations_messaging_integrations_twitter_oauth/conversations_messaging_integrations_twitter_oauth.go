@@ -8,7 +8,7 @@ import (
 )
 
 var (
-	Description = utils.FormatUsageDescription("conversations_messaging_integrations_twitter_oauth", "SWAGGER_OVERRIDE_/api/v2/conversations/messaging/integrations/twitter/oauth")
+	Description = utils.FormatUsageDescription("conversations_messaging_integrations_twitter_oauth", "SWAGGER_OVERRIDE_/api/v2/conversations/messaging/integrations/{integrationId}/twitter/oauth")
 	conversations_messaging_integrations_twitter_oauthCmd = &cobra.Command{
 		Use:   utils.FormatUsageDescription("conversations_messaging_integrations_twitter_oauth"),
 		Short: Description,

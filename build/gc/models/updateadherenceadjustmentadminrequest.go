@@ -29,6 +29,9 @@ type UpdateadherenceadjustmentadminrequestDud struct {
 
     
 
+
+    
+
 }
 
 // Updateadherenceadjustmentadminrequest
@@ -53,6 +56,10 @@ type Updateadherenceadjustmentadminrequest struct {
     ReviewerNotes string `json:"reviewerNotes"`
 
 
+    // SubmitterNotes - Notes provided by the submitter for this adherence adjustment
+    SubmitterNotes string `json:"submitterNotes"`
+
+
     // Status - The new status for the adherence adjustment
     Status string `json:"status"`
 
@@ -60,6 +67,7 @@ type Updateadherenceadjustmentadminrequest struct {
 
 // String returns a JSON representation of the model
 func (o *Updateadherenceadjustmentadminrequest) String() string {
+    
     
     
     
@@ -93,9 +101,14 @@ func (u *Updateadherenceadjustmentadminrequest) MarshalJSON() ([]byte, error) {
         
         ReviewerNotes string `json:"reviewerNotes"`
         
+        SubmitterNotes string `json:"submitterNotes"`
+        
         Status string `json:"status"`
         *Alias
     }{
+
+        
+
 
         
 

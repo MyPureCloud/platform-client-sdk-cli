@@ -43,41 +43,6 @@
       "description": "Update the attributes of a Caseplan."
     },
     {
-      "name": "create",
-      "path": "/api/v2/casemanagement/caseplans/{caseplanId}/publish",
-      "description": "Publish Caseplan."
-    },
-    {
-      "name": "create",
-      "path": "/api/v2/casemanagement/caseplans/{caseplanId}/versions",
-      "description": "Create Caseplan version."
-    },
-    {
-      "name": "get",
-      "path": "/api/v2/casemanagement/caseplans/{caseplanId}/versions/{versionId}",
-      "description": "Get a Caseplan version."
-    },
-    {
-      "name": "list",
-      "path": "/api/v2/casemanagement/caseplans/{caseplanId}/versions/{versionId}/intakesettings",
-      "description": "Get the intake settings for a Caseplan version."
-    },
-    {
-      "name": "update",
-      "path": "/api/v2/casemanagement/caseplans/{caseplanId}/intakesettings",
-      "description": "Update the intake settings for a Caseplan."
-    },
-    {
-      "name": "list",
-      "path": "/api/v2/casemanagement/caseplans/{caseplanId}/versions/{versionId}/dataschemas",
-      "description": "Get the data schemas for a Caseplan version."
-    },
-    {
-      "name": "create",
-      "path": "/api/v2/casemanagement/caseplans/{caseplanId}/dataschemas",
-      "description": "Add a data schema to a draft Caseplan."
-    },
-    {
       "name": "update",
       "path": "/api/v2/casemanagement/caseplans/{caseplanId}/dataschemas/{schemaKeyName}",
       "description": "Update a data schema on a draft Caseplan."
@@ -86,6 +51,41 @@
       "name": "delete",
       "path": "/api/v2/casemanagement/caseplans/{caseplanId}/dataschemas/{schemaKeyName}",
       "description": "Remove a data schema from a draft Caseplan."
+    },
+    {
+      "name": "create",
+      "path": "/api/v2/casemanagement/caseplans/{caseplanId}/dataschemas",
+      "description": "Add a data schema to a draft Caseplan."
+    },
+    {
+      "name": "list",
+      "path": "/api/v2/casemanagement/caseplans/{caseplanId}/versions/{versionId}/dataschemas",
+      "description": "Get the data schemas for a Caseplan version."
+    },
+    {
+      "name": "update",
+      "path": "/api/v2/casemanagement/caseplans/{caseplanId}/intakesettings",
+      "description": "Update the intake settings for a Caseplan."
+    },
+    {
+      "name": "list",
+      "path": "/api/v2/casemanagement/caseplans/{caseplanId}/versions/{versionId}/intakesettings",
+      "description": "Get the intake settings for a Caseplan version."
+    },
+    {
+      "name": "get",
+      "path": "/api/v2/casemanagement/caseplans/{caseplanId}/versions/{versionId}",
+      "description": "Get a Caseplan version."
+    },
+    {
+      "name": "create",
+      "path": "/api/v2/casemanagement/caseplans/{caseplanId}/versions",
+      "description": "Create Caseplan version."
+    },
+    {
+      "name": "create",
+      "path": "/api/v2/casemanagement/caseplans/{caseplanId}/publish",
+      "description": "Publish Caseplan."
     },
     {
       "name": "list",
@@ -109,13 +109,8 @@
     },
     {
       "name": "update",
-      "path": "/api/v2/casemanagement/cases/{caseId}/priority",
-      "description": "Update priority of a Case."
-    },
-    {
-      "name": "update",
-      "path": "/api/v2/casemanagement/cases/{caseId}/datedue",
-      "description": "Update the due date of a Case."
+      "path": "/api/v2/casemanagement/cases/{caseId}/owner",
+      "description": "Update the ownerId of a Case"
     },
     {
       "name": "update",
@@ -124,8 +119,13 @@
     },
     {
       "name": "update",
-      "path": "/api/v2/casemanagement/cases/{caseId}/owner",
-      "description": "Update the ownerId of a Case"
+      "path": "/api/v2/casemanagement/cases/{caseId}/datedue",
+      "description": "Update the due date of a Case."
+    },
+    {
+      "name": "update",
+      "path": "/api/v2/casemanagement/cases/{caseId}/priority",
+      "description": "Update priority of a Case."
     },
     {
       "name": "list",
@@ -173,19 +173,24 @@
       "description": "Create a Terminate Job for a Case."
     },
     {
-      "name": "get",
-      "path": "/api/v2/casemanagement/cases/query/jobs/{jobId}",
-      "description": "Get a case query job by id"
-    },
-    {
       "name": "list",
       "path": "/api/v2/casemanagement/cases/query/jobs/{jobId}/results",
       "description": "Get results for a case query job"
     },
     {
+      "name": "get",
+      "path": "/api/v2/casemanagement/cases/query/jobs/{jobId}",
+      "description": "Get a case query job by id"
+    },
+    {
       "name": "create",
       "path": "/api/v2/casemanagement/cases/query/jobs",
       "description": "Create a Case query job."
+    },
+    {
+      "name": "create",
+      "path": "/api/v2/casemanagement/caseplans/{caseplanId}/stageplans/{stageplanId}/reposition",
+      "description": "Reposition a Stageplan within a draft Caseplan."
     },
     {
       "name": "delete",
@@ -196,11 +201,6 @@
       "name": "update",
       "path": "/api/v2/casemanagement/caseplans/{caseplanId}/stageplans/{stageplanId}",
       "description": "Update the attributes of a Stageplan."
-    },
-    {
-      "name": "create",
-      "path": "/api/v2/casemanagement/caseplans/{caseplanId}/stageplans/{stageplanId}/reposition",
-      "description": "Reposition a Stageplan within a draft Caseplan."
     },
     {
       "name": "get",
@@ -259,13 +259,13 @@
     },
     {
       "name": "update",
-      "path": "/api/v2/casemanagement/cases/{caseId}/description",
-      "description": "Update the description of a Case."
+      "path": "/api/v2/casemanagement/cases/{caseId}/externalid",
+      "description": "Update the external identifier of a Case."
     },
     {
       "name": "update",
-      "path": "/api/v2/casemanagement/cases/{caseId}/externalid",
-      "description": "Update the external identifier of a Case."
+      "path": "/api/v2/casemanagement/cases/{caseId}/description",
+      "description": "Update the description of a Case."
     }
   ]
 }

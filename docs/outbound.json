@@ -108,6 +108,41 @@
       "description": "Get line distribution information for campaigns using same Edge Group or Site as given campaign"
     },
     {
+      "name": "create",
+      "path": "/api/v2/outbound/campaigns/{campaignId}/stop",
+      "description": "Stop the campaign"
+    },
+    {
+      "name": "create",
+      "path": "/api/v2/outbound/campaigns/{campaignId}/start",
+      "description": "Start the campaign"
+    },
+    {
+      "name": "list",
+      "path": "/api/v2/outbound/campaigns/{campaignId}/skillcombinations",
+      "description": "Get the remaining and total contact count for each skill combination in a skills campaign"
+    },
+    {
+      "name": "get",
+      "path": "/api/v2/outbound/campaigns/{campaignId}/progress",
+      "description": "Get campaign progress"
+    },
+    {
+      "name": "delete",
+      "path": "/api/v2/outbound/campaigns/{campaignId}/progress",
+      "description": "Reset campaign progress and recycle the campaign"
+    },
+    {
+      "name": "get",
+      "path": "/api/v2/outbound/campaigns/{campaignId}/diagnostics",
+      "description": "Get campaign diagnostics"
+    },
+    {
+      "name": "list",
+      "path": "/api/v2/outbound/campaigns/{campaignId}/agentownedmappingpreview/results",
+      "description": "Get a preview of how agents will be mapped to this campaign's contact list."
+    },
+    {
       "name": "get",
       "path": "/api/v2/outbound/campaigns/{campaignId}",
       "description": "Get dialer campaign."
@@ -128,44 +163,9 @@
       "description": "Update a campaign."
     },
     {
-      "name": "list",
-      "path": "/api/v2/outbound/campaigns/{campaignId}/agentownedmappingpreview/results",
-      "description": "Get a preview of how agents will be mapped to this campaign's contact list."
-    },
-    {
       "name": "create",
       "path": "/api/v2/outbound/campaigns/{campaignId}/agentownedmappingpreview",
       "description": "Initiate request for a preview of how agents will be mapped to this campaign's contact list."
-    },
-    {
-      "name": "get",
-      "path": "/api/v2/outbound/campaigns/{campaignId}/diagnostics",
-      "description": "Get campaign diagnostics"
-    },
-    {
-      "name": "get",
-      "path": "/api/v2/outbound/campaigns/{campaignId}/progress",
-      "description": "Get campaign progress"
-    },
-    {
-      "name": "delete",
-      "path": "/api/v2/outbound/campaigns/{campaignId}/progress",
-      "description": "Reset campaign progress and recycle the campaign"
-    },
-    {
-      "name": "list",
-      "path": "/api/v2/outbound/campaigns/{campaignId}/skillcombinations",
-      "description": "Get the remaining and total contact count for each skill combination in a skills campaign"
-    },
-    {
-      "name": "create",
-      "path": "/api/v2/outbound/campaigns/{campaignId}/start",
-      "description": "Start the campaign"
-    },
-    {
-      "name": "create",
-      "path": "/api/v2/outbound/campaigns/{campaignId}/stop",
-      "description": "Stop the campaign"
     },
     {
       "name": "get",
@@ -309,6 +309,11 @@
     },
     {
       "name": "get",
+      "path": "/api/v2/outbound/contactlists/{contactListId}/timezonemappingpreview",
+      "description": "Preview the result of applying Automatic Time Zone Mapping to a contact list"
+    },
+    {
+      "name": "get",
       "path": "/api/v2/outbound/contactlists/{contactListId}",
       "description": "Get a dialer contact list."
     },
@@ -321,11 +326,6 @@
       "name": "delete",
       "path": "/api/v2/outbound/contactlists/{contactListId}",
       "description": "Delete a contact list."
-    },
-    {
-      "name": "get",
-      "path": "/api/v2/outbound/contactlists/{contactListId}/timezonemappingpreview",
-      "description": "Preview the result of applying Automatic Time Zone Mapping to a contact list"
     },
     {
       "name": "get",
@@ -413,14 +413,19 @@
       "description": "Deletes all contacts out of a list. All outstanding recalls or rule-scheduled callbacks for non-preview campaigns configured with the contactlist will be cancelled."
     },
     {
+      "name": "get",
+      "path": "/api/v2/outbound/contactlists/{contactListId}/contacts/bulk/jobs/{jobId}",
+      "description": "Get bulk operation job."
+    },
+    {
       "name": "list",
       "path": "/api/v2/outbound/contactlists/{contactListId}/contacts/bulk/jobs",
       "description": "Get 10 most recent bulk operation jobs associated with contact list."
     },
     {
-      "name": "get",
-      "path": "/api/v2/outbound/contactlists/{contactListId}/contacts/bulk/jobs/{jobId}",
-      "description": "Get bulk operation job."
+      "name": "create",
+      "path": "/api/v2/outbound/contactlists/{contactListId}/contacts/bulk/update",
+      "description": "Start an async job to bulk edit contacts."
     },
     {
       "name": "create",
@@ -434,18 +439,13 @@
     },
     {
       "name": "create",
-      "path": "/api/v2/outbound/contactlists/{contactListId}/contacts/bulk/update",
-      "description": "Start an async job to bulk edit contacts."
+      "path": "/api/v2/outbound/contactlists/{contactListId}/contacts/search",
+      "description": "Query contacts from a contact list."
     },
     {
       "name": "create",
       "path": "/api/v2/outbound/contactlists/{contactListId}/contacts/search/counts",
       "description": "Count contacts from a contact list matching filter criteria."
-    },
-    {
-      "name": "create",
-      "path": "/api/v2/outbound/contactlists/{contactListId}/contacts/search",
-      "description": "Query contacts from a contact list."
     },
     {
       "name": "create",
@@ -749,13 +749,13 @@
     },
     {
       "name": "get",
-      "path": "/api/v2/outbound/diagnostics/campaigns/{campaignId}/summary",
-      "description": "Get diagnostic summary for a single campaign"
+      "path": "/api/v2/outbound/diagnostics/campaigns/{campaignId}/currentstate",
+      "description": "Get current state for a campaign"
     },
     {
       "name": "get",
-      "path": "/api/v2/outbound/diagnostics/campaigns/{campaignId}/currentstate",
-      "description": "Get current state for a campaign"
+      "path": "/api/v2/outbound/diagnostics/campaigns/{campaignId}/summary",
+      "description": "Get diagnostic summary for a single campaign"
     },
     {
       "name": "get",
@@ -818,9 +818,9 @@
       "description": "Reset messaging campaign progress and recycle the messaging campaign"
     },
     {
-      "name": "get",
-      "path": "/api/v2/outbound/messagingcampaigns/{messagingCampaignId}/diagnostics",
-      "description": "Get messaging campaign diagnostics"
+      "name": "create",
+      "path": "/api/v2/outbound/messagingcampaigns/{messagingCampaignId}/stop",
+      "description": "Stop the campaign"
     },
     {
       "name": "create",
@@ -828,9 +828,9 @@
       "description": "Start the campaign"
     },
     {
-      "name": "create",
-      "path": "/api/v2/outbound/messagingcampaigns/{messagingCampaignId}/stop",
-      "description": "Stop the campaign"
+      "name": "get",
+      "path": "/api/v2/outbound/messagingcampaigns/{messagingCampaignId}/diagnostics",
+      "description": "Get messaging campaign diagnostics"
     },
     {
       "name": "list",

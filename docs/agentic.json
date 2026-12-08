@@ -4,6 +4,16 @@
   "resources": [
     {
       "name": "get",
+      "path": "/api/v2/agentic/virtualagents/{virtualAgentId}/jobs/{jobId}",
+      "description": "Get a virtualAgent job."
+    },
+    {
+      "name": "delete",
+      "path": "/api/v2/agentic/virtualagents/{virtualAgentId}/jobs",
+      "description": "Start the deletion of a virtualAgent."
+    },
+    {
+      "name": "get",
       "path": "/api/v2/agentic/virtualagents/{virtualAgentId}",
       "description": "Get virtual agent."
     },
@@ -13,24 +23,9 @@
       "description": "Update a virtual agent."
     },
     {
-      "name": "delete",
-      "path": "/api/v2/agentic/virtualagents/{virtualAgentId}/jobs",
-      "description": "Start the deletion of a virtualAgent."
-    },
-    {
-      "name": "get",
-      "path": "/api/v2/agentic/virtualagents/{virtualAgentId}/jobs/{jobId}",
-      "description": "Get a virtualAgent job."
-    },
-    {
       "name": "create",
       "path": "/api/v2/agentic/virtualagents/{virtualAgentId}/versions/{versionId}/jobs",
       "description": "Start the publishing of a virtual agent version."
-    },
-    {
-      "name": "get",
-      "path": "/api/v2/agentic/virtualagents/{virtualAgentId}/versions/{versionId}/jobs/{jobId}",
-      "description": "Get the status of the publishing job for this virtual agent version."
     },
     {
       "name": "get",
@@ -41,6 +36,11 @@
       "name": "update",
       "path": "/api/v2/agentic/virtualagents/{virtualAgentId}/versions/{versionId}",
       "description": "Update a virtual agent version."
+    },
+    {
+      "name": "get",
+      "path": "/api/v2/agentic/virtualagents/{virtualAgentId}/versions/{versionId}/jobs/{jobId}",
+      "description": "Get the status of the publishing job for this virtual agent version."
     },
     {
       "name": "create",

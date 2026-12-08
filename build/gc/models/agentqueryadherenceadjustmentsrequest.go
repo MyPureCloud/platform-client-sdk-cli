@@ -23,6 +23,9 @@ type AgentqueryadherenceadjustmentsrequestDud struct {
 
     
 
+
+    
+
 }
 
 // Agentqueryadherenceadjustmentsrequest
@@ -42,6 +45,10 @@ type Agentqueryadherenceadjustmentsrequest struct {
     // Statuses - A filter for which adherence adjustment statuses to include. Leave empty or omit entirely for all statuses
     Statuses []string `json:"statuses"`
 
+
+    // SubmitterIds - A filter for the IDs of the users who submitted the adherence adjustments. Leave empty or omit entirely for all submitters
+    SubmitterIds []string `json:"submitterIds"`
+
 }
 
 // String returns a JSON representation of the model
@@ -50,6 +57,7 @@ func (o *Agentqueryadherenceadjustmentsrequest) String() string {
     
      o.ReasonCodeIds = []string{""} 
      o.Statuses = []string{""} 
+     o.SubmitterIds = []string{""} 
 
     j, _ := json.Marshal(o)
     str, _ := strconv.Unquote(strings.Replace(strconv.Quote(string(j)), `\\u`, `\u`, -1))
@@ -74,6 +82,8 @@ func (u *Agentqueryadherenceadjustmentsrequest) MarshalJSON() ([]byte, error) {
         ReasonCodeIds []string `json:"reasonCodeIds"`
         
         Statuses []string `json:"statuses"`
+        
+        SubmitterIds []string `json:"submitterIds"`
         *Alias
     }{
 
@@ -90,6 +100,11 @@ func (u *Agentqueryadherenceadjustmentsrequest) MarshalJSON() ([]byte, error) {
 
         
         Statuses: []string{""},
+        
+
+
+        
+        SubmitterIds: []string{""},
         
 
         Alias: (*Alias)(u),

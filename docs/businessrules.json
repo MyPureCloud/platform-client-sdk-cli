@@ -23,6 +23,31 @@
       "description": "Execute a published decision table"
     },
     {
+      "name": "create",
+      "path": "/api/v2/businessrules/decisiontables/{tableId}/versions/{tableVersion}/snapshot",
+      "description": "Creates a decision table version snapshot"
+    },
+    {
+      "name": "delete",
+      "path": "/api/v2/businessrules/decisiontables/{tableId}/versions/{tableVersion}/snapshot",
+      "description": "Deletes a decision table version snapshot"
+    },
+    {
+      "name": "create",
+      "path": "/api/v2/businessrules/decisiontables/{tableId}/versions/{tableVersion}/rollback",
+      "description": "Re-publish a superseded decision table version as the current published version"
+    },
+    {
+      "name": "create",
+      "path": "/api/v2/businessrules/decisiontables/{tableId}/versions/{tableVersion}/execute",
+      "description": "Execute a decision table version"
+    },
+    {
+      "name": "create",
+      "path": "/api/v2/businessrules/decisiontables/{tableId}/versions/{tableVersion}/copy",
+      "description": "Copy a decision table version"
+    },
+    {
       "name": "get",
       "path": "/api/v2/businessrules/decisiontables/{tableId}/versions/{tableVersion}",
       "description": "Get a decision table version"
@@ -38,39 +63,14 @@
       "description": "Update a decision table version"
     },
     {
-      "name": "create",
-      "path": "/api/v2/businessrules/decisiontables/{tableId}/versions/{tableVersion}/copy",
-      "description": "Copy a decision table version"
-    },
-    {
-      "name": "create",
-      "path": "/api/v2/businessrules/decisiontables/{tableId}/versions/{tableVersion}/execute",
-      "description": "Execute a decision table version"
-    },
-    {
       "name": "update",
       "path": "/api/v2/businessrules/decisiontables/{tableId}/versions/{tableVersion}/publish",
       "description": "Publish a decision table version"
     },
     {
       "name": "create",
-      "path": "/api/v2/businessrules/decisiontables/{tableId}/versions/{tableVersion}/rollback",
-      "description": "Re-publish a superseded decision table version as the current published version"
-    },
-    {
-      "name": "create",
       "path": "/api/v2/businessrules/decisiontables/{tableId}/versions/{tableVersion}/sync",
       "description": "Update the Business Rules Schema to the latest version for a given decision table version"
-    },
-    {
-      "name": "create",
-      "path": "/api/v2/businessrules/decisiontables/{tableId}/versions/{tableVersion}/snapshot",
-      "description": "Creates a decision table version snapshot"
-    },
-    {
-      "name": "delete",
-      "path": "/api/v2/businessrules/decisiontables/{tableId}/versions/{tableVersion}/snapshot",
-      "description": "Deletes a decision table version snapshot"
     },
     {
       "name": "list",
@@ -84,6 +84,11 @@
     },
     {
       "name": "list",
+      "path": "/api/v2/businessrules/decisiontables/search",
+      "description": "Search for decision tables."
+    },
+    {
+      "name": "list",
       "path": "/api/v2/businessrules/decisiontables",
       "description": "Get a list of decision tables."
     },
@@ -91,11 +96,6 @@
       "name": "create",
       "path": "/api/v2/businessrules/decisiontables",
       "description": "Create a decision table"
-    },
-    {
-      "name": "list",
-      "path": "/api/v2/businessrules/decisiontables/search",
-      "description": "Search for decision tables."
     },
     {
       "name": "get",
@@ -173,6 +173,11 @@
       "description": "Bulk delete decision table rows"
     },
     {
+      "name": "create",
+      "path": "/api/v2/businessrules/decisiontables/{tableId}/versions/{tableVersion}/rows/search",
+      "description": "Search for decision table rows"
+    },
+    {
       "name": "list",
       "path": "/api/v2/businessrules/decisiontables/{tableId}/versions/{tableVersion}/rows",
       "description": "Get a list of decision table rows."
@@ -181,11 +186,6 @@
       "name": "create",
       "path": "/api/v2/businessrules/decisiontables/{tableId}/versions/{tableVersion}/rows",
       "description": "Create a decision table row"
-    },
-    {
-      "name": "create",
-      "path": "/api/v2/businessrules/decisiontables/{tableId}/versions/{tableVersion}/rows/search",
-      "description": "Search for decision table rows"
     },
     {
       "name": "get",

@@ -29,6 +29,9 @@ type BuqueryadherenceadjustmentsrequestDud struct {
 
     
 
+
+    
+
 }
 
 // Buqueryadherenceadjustmentsrequest
@@ -49,6 +52,10 @@ type Buqueryadherenceadjustmentsrequest struct {
     Statuses []string `json:"statuses"`
 
 
+    // SubmitterIds - A filter for the IDs of the users who submitted the adherence adjustments. Leave empty or omit entirely for all submitters
+    SubmitterIds []string `json:"submitterIds"`
+
+
     // UserIds - A filter for which users within the business unit to query. Leave empty or omit entirely for all users
     UserIds []string `json:"userIds"`
 
@@ -64,6 +71,7 @@ func (o *Buqueryadherenceadjustmentsrequest) String() string {
     
      o.ReasonCodeIds = []string{""} 
      o.Statuses = []string{""} 
+     o.SubmitterIds = []string{""} 
      o.UserIds = []string{""} 
      o.ManagementUnitIds = []string{""} 
 
@@ -91,6 +99,8 @@ func (u *Buqueryadherenceadjustmentsrequest) MarshalJSON() ([]byte, error) {
         
         Statuses []string `json:"statuses"`
         
+        SubmitterIds []string `json:"submitterIds"`
+        
         UserIds []string `json:"userIds"`
         
         ManagementUnitIds []string `json:"managementUnitIds"`
@@ -110,6 +120,11 @@ func (u *Buqueryadherenceadjustmentsrequest) MarshalJSON() ([]byte, error) {
 
         
         Statuses: []string{""},
+        
+
+
+        
+        SubmitterIds: []string{""},
         
 
 

@@ -33,19 +33,9 @@
       "description": "Update organization specific anomaly settings"
     },
     {
-      "name": "get",
-      "path": "/api/v2/signals/anomalydetection/queue/anomalies/{anomalyId}",
-      "description": "Get a queue anomaly by ID"
-    },
-    {
-      "name": "update",
-      "path": "/api/v2/signals/anomalydetection/queue/anomalies/{anomalyId}",
-      "description": "Update a queue anomaly by ID"
-    },
-    {
       "name": "create",
-      "path": "/api/v2/signals/anomalydetection/queue/anomalies/query",
-      "description": "Query for queue anomalies"
+      "path": "/api/v2/signals/anomalydetection/queue/anomalies/exports/jobs",
+      "description": "Create a queue anomaly export job"
     },
     {
       "name": "create",
@@ -54,8 +44,18 @@
     },
     {
       "name": "create",
-      "path": "/api/v2/signals/anomalydetection/queue/anomalies/exports/jobs",
-      "description": "Create a queue anomaly export job"
+      "path": "/api/v2/signals/anomalydetection/queue/anomalies/query",
+      "description": "Query for queue anomalies"
+    },
+    {
+      "name": "get",
+      "path": "/api/v2/signals/anomalydetection/queue/anomalies/{anomalyId}",
+      "description": "Get a queue anomaly by ID"
+    },
+    {
+      "name": "update",
+      "path": "/api/v2/signals/anomalydetection/queue/anomalies/{anomalyId}",
+      "description": "Update a queue anomaly by ID"
     },
     {
       "name": "get",

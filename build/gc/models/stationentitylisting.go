@@ -67,6 +67,14 @@ type Stationentitylisting struct {
     TotalNumberOfEntities int `json:"totalNumberOfEntities"`
 
 
+    // FirstUri
+    FirstUri string `json:"firstUri"`
+
+
+    // SelfUri
+    SelfUri string `json:"selfUri"`
+
+
     // NextUri
     NextUri string `json:"nextUri"`
 
@@ -77,14 +85,6 @@ type Stationentitylisting struct {
 
     // LastUri
     LastUri string `json:"lastUri"`
-
-
-    // FirstUri
-    FirstUri string `json:"firstUri"`
-
-
-    // SelfUri
-    SelfUri string `json:"selfUri"`
 
 
     // PageCount
@@ -132,15 +132,15 @@ func (u *Stationentitylisting) MarshalJSON() ([]byte, error) {
         
         TotalNumberOfEntities int `json:"totalNumberOfEntities"`
         
+        FirstUri string `json:"firstUri"`
+        
+        SelfUri string `json:"selfUri"`
+        
         NextUri string `json:"nextUri"`
         
         PreviousUri string `json:"previousUri"`
         
         LastUri string `json:"lastUri"`
-        
-        FirstUri string `json:"firstUri"`
-        
-        SelfUri string `json:"selfUri"`
         
         PageCount int `json:"pageCount"`
         *Alias

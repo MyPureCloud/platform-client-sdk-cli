@@ -8,14 +8,14 @@
       "description": "Get prefixes"
     },
     {
-      "name": "create",
-      "path": "/api/v2/telephony/prefixes/bulk",
-      "description": "Bulk save prefixes"
-    },
-    {
       "name": "get",
       "path": "/api/v2/telephony/prefixes/simulate/call",
       "description": "Simulate call to test fraud prefix functionality"
+    },
+    {
+      "name": "create",
+      "path": "/api/v2/telephony/prefixes/bulk",
+      "description": "Bulk save prefixes"
     },
     {
       "name": "get",
@@ -53,6 +53,46 @@
       "description": "Updates the agent's own greetings."
     },
     {
+      "name": "get",
+      "path": "/api/v2/telephony/calleridgroups/{callerIdGroupId}",
+      "description": "Gets a caller id group."
+    },
+    {
+      "name": "update",
+      "path": "/api/v2/telephony/calleridgroups/{callerIdGroupId}",
+      "description": "Updates a caller id group."
+    },
+    {
+      "name": "delete",
+      "path": "/api/v2/telephony/calleridgroups/{callerIdGroupId}",
+      "description": "Deletes a caller id group."
+    },
+    {
+      "name": "list",
+      "path": "/api/v2/telephony/calleridgroups",
+      "description": "Lists caller id groups."
+    },
+    {
+      "name": "create",
+      "path": "/api/v2/telephony/calleridgroups",
+      "description": "Creates a caller id group."
+    },
+    {
+      "name": "create",
+      "path": "/api/v2/telephony/calleridgroups/search",
+      "description": "Searches caller id groups."
+    },
+    {
+      "name": "list",
+      "path": "/api/v2/telephony/calleridgroups/effective/me",
+      "description": "Gets current user's effective list of caller ids."
+    },
+    {
+      "name": "create",
+      "path": "/api/v2/telephony/numbers/routing/reset",
+      "description": "Reset routing for organization"
+    },
+    {
       "name": "list",
       "path": "/api/v2/telephony/numbers/routing",
       "description": "Get Number Routings by organizationId"
@@ -66,11 +106,6 @@
       "name": "create",
       "path": "/api/v2/telephony/numbers/routing/all",
       "description": "Re-route all numbers on an organization"
-    },
-    {
-      "name": "create",
-      "path": "/api/v2/telephony/numbers/routing/reset",
-      "description": "Reset routing for organization"
     },
     {
       "name": "get",
@@ -774,13 +809,13 @@
     },
     {
       "name": "get",
-      "path": "/api/v2/telephony/providers/edges/mediastatistics/conversations/{conversationId}",
-      "description": "Get media endpoint statistics events."
+      "path": "/api/v2/telephony/providers/edges/mediastatistics/conversations/{conversationId}/communications/{communicationId}",
+      "description": "Get media endpoint statistics event."
     },
     {
       "name": "get",
-      "path": "/api/v2/telephony/providers/edges/mediastatistics/conversations/{conversationId}/communications/{communicationId}",
-      "description": "Get media endpoint statistics event."
+      "path": "/api/v2/telephony/providers/edges/mediastatistics/conversations/{conversationId}",
+      "description": "Get media endpoint statistics events."
     }
   ]
 }

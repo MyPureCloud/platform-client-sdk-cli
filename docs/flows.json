@@ -224,13 +224,13 @@
     },
     {
       "name": "create",
-      "path": "/api/v2/flows/actions/checkin",
-      "description": "Check-in flow"
+      "path": "/api/v2/flows/actions/checkout",
+      "description": "Check-out flow"
     },
     {
       "name": "create",
-      "path": "/api/v2/flows/actions/checkout",
-      "description": "Check-out flow"
+      "path": "/api/v2/flows/actions/checkin",
+      "description": "Check-in flow"
     },
     {
       "name": "get",

@@ -9,23 +9,8 @@
     },
     {
       "name": "create",
-      "path": "/api/v2/externalcontacts/bulk/contacts/add",
-      "description": "Bulk add contacts"
-    },
-    {
-      "name": "create",
-      "path": "/api/v2/externalcontacts/bulk/contacts",
-      "description": "Bulk fetch contacts"
-    },
-    {
-      "name": "create",
-      "path": "/api/v2/externalcontacts/bulk/contacts/update",
-      "description": "Bulk update contacts"
-    },
-    {
-      "name": "create",
-      "path": "/api/v2/externalcontacts/bulk/contacts/unresolved",
-      "description": "Bulk fetch unresolved ancestor contacts"
+      "path": "/api/v2/externalcontacts/bulk/contacts/enrich",
+      "description": "Bulk Enrich Contacts - Run up to 10 Enrich operations per request"
     },
     {
       "name": "create",
@@ -34,23 +19,23 @@
     },
     {
       "name": "create",
-      "path": "/api/v2/externalcontacts/bulk/contacts/enrich",
-      "description": "Bulk Enrich Contacts - Run up to 10 Enrich operations per request"
+      "path": "/api/v2/externalcontacts/bulk/contacts/unresolved",
+      "description": "Bulk fetch unresolved ancestor contacts"
     },
     {
       "name": "create",
-      "path": "/api/v2/externalcontacts/bulk/notes/add",
-      "description": "Bulk add notes"
+      "path": "/api/v2/externalcontacts/bulk/contacts/update",
+      "description": "Bulk update contacts"
     },
     {
       "name": "create",
-      "path": "/api/v2/externalcontacts/bulk/notes/remove",
-      "description": "Bulk remove notes"
+      "path": "/api/v2/externalcontacts/bulk/contacts",
+      "description": "Bulk fetch contacts"
     },
     {
       "name": "create",
-      "path": "/api/v2/externalcontacts/bulk/notes",
-      "description": "Bulk fetch notes"
+      "path": "/api/v2/externalcontacts/bulk/contacts/add",
+      "description": "Bulk add contacts"
     },
     {
       "name": "create",
@@ -59,23 +44,18 @@
     },
     {
       "name": "create",
-      "path": "/api/v2/externalcontacts/bulk/organizations/remove",
-      "description": "Bulk remove organizations"
+      "path": "/api/v2/externalcontacts/bulk/notes",
+      "description": "Bulk fetch notes"
     },
     {
       "name": "create",
-      "path": "/api/v2/externalcontacts/bulk/organizations",
-      "description": "Bulk fetch organizations"
+      "path": "/api/v2/externalcontacts/bulk/notes/remove",
+      "description": "Bulk remove notes"
     },
     {
       "name": "create",
-      "path": "/api/v2/externalcontacts/bulk/organizations/update",
-      "description": "Bulk update organizations"
-    },
-    {
-      "name": "create",
-      "path": "/api/v2/externalcontacts/bulk/organizations/divisionviews",
-      "description": "Bulk fetch organizations across divisions"
+      "path": "/api/v2/externalcontacts/bulk/notes/add",
+      "description": "Bulk add notes"
     },
     {
       "name": "create",
@@ -84,18 +64,33 @@
     },
     {
       "name": "create",
+      "path": "/api/v2/externalcontacts/bulk/organizations/update",
+      "description": "Bulk update organizations"
+    },
+    {
+      "name": "create",
+      "path": "/api/v2/externalcontacts/bulk/organizations",
+      "description": "Bulk fetch organizations"
+    },
+    {
+      "name": "create",
+      "path": "/api/v2/externalcontacts/bulk/organizations/remove",
+      "description": "Bulk remove organizations"
+    },
+    {
+      "name": "create",
       "path": "/api/v2/externalcontacts/bulk/organizations/add",
       "description": "Bulk add organizations"
     },
     {
       "name": "create",
-      "path": "/api/v2/externalcontacts/bulk/relationships/add",
-      "description": "Bulk add relationships"
+      "path": "/api/v2/externalcontacts/bulk/organizations/divisionviews",
+      "description": "Bulk fetch organizations across divisions"
     },
     {
       "name": "create",
-      "path": "/api/v2/externalcontacts/bulk/relationships/remove",
-      "description": "Bulk remove relationships"
+      "path": "/api/v2/externalcontacts/bulk/relationships/update",
+      "description": "Bulk update relationships"
     },
     {
       "name": "create",
@@ -104,8 +99,13 @@
     },
     {
       "name": "create",
-      "path": "/api/v2/externalcontacts/bulk/relationships/update",
-      "description": "Bulk update relationships"
+      "path": "/api/v2/externalcontacts/bulk/relationships/remove",
+      "description": "Bulk remove relationships"
+    },
+    {
+      "name": "create",
+      "path": "/api/v2/externalcontacts/bulk/relationships/add",
+      "description": "Bulk add relationships"
     },
     {
       "name": "get",
@@ -158,11 +158,6 @@
       "description": "Update specific fields of an external contact"
     },
     {
-      "name": "create",
-      "path": "/api/v2/externalcontacts/contacts/{contactId}/promotion",
-      "description": "Promote an observed contact (ephemeral or identified) to a curated contact"
-    },
-    {
       "name": "list",
       "path": "/api/v2/externalcontacts/contacts/{contactId}/identifiers",
       "description": "List the identifiers for a contact"
@@ -171,6 +166,11 @@
       "name": "update",
       "path": "/api/v2/externalcontacts/contacts/{contactId}/identifiers",
       "description": "Claim or release identifiers for a contact"
+    },
+    {
+      "name": "create",
+      "path": "/api/v2/externalcontacts/contacts/{contactId}/promotion",
+      "description": "Promote an observed contact (ephemeral or identified) to a curated contact"
     },
     {
       "name": "get",
@@ -414,13 +414,13 @@
     },
     {
       "name": "create",
-      "path": "/api/v2/externalcontacts/identifierlookup/contacts",
-      "description": "Fetch a contact using an identifier type and value."
+      "path": "/api/v2/externalcontacts/identifierlookup/organizations",
+      "description": "Fetch an external organization using an identifier type and value."
     },
     {
       "name": "create",
-      "path": "/api/v2/externalcontacts/identifierlookup/organizations",
-      "description": "Fetch an external organization using an identifier type and value."
+      "path": "/api/v2/externalcontacts/identifierlookup/contacts",
+      "description": "Fetch a contact using an identifier type and value."
     },
     {
       "name": "create",

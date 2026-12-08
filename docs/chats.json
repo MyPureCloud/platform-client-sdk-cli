@@ -28,49 +28,24 @@
       "description": "Get messages by id(s) from a 1on1"
     },
     {
-      "name": "get",
-      "path": "/api/v2/chats/messages/{messageId}",
-      "description": "Get a message"
-    },
-    {
       "name": "update",
       "path": "/api/v2/chats/messages/{messageId}/reactions",
       "description": "Update reactions to a message"
     },
     {
-      "name": "list",
-      "path": "/api/v2/chats/rooms/{roomJid}/messages",
-      "description": "Get a room's message history"
-    },
-    {
-      "name": "create",
-      "path": "/api/v2/chats/rooms/{roomJid}/messages",
-      "description": "Send a message to a room"
+      "name": "get",
+      "path": "/api/v2/chats/messages/{messageId}",
+      "description": "Get a message"
     },
     {
       "name": "delete",
-      "path": "/api/v2/chats/rooms/{roomJid}/messages/{messageId}",
-      "description": "Delete a message in a room"
-    },
-    {
-      "name": "update",
-      "path": "/api/v2/chats/rooms/{roomJid}/messages/{messageId}",
-      "description": "Edit a message in a room"
-    },
-    {
-      "name": "get",
-      "path": "/api/v2/chats/users/{userId}",
-      "description": "Get information for a 1on1"
-    },
-    {
-      "name": "list",
-      "path": "/api/v2/chats/users/{userId}/messages",
-      "description": "Get 1on1 History between a user"
+      "path": "/api/v2/chats/users/{userId}/messages/pins/{pinnedMessageId}",
+      "description": "Remove a pinned message from a 1on1"
     },
     {
       "name": "create",
-      "path": "/api/v2/chats/users/{userId}/messages",
-      "description": "Send a message to a user"
+      "path": "/api/v2/chats/users/{userId}/messages/pins",
+      "description": "Add pinned messages for a 1on1, up to a maximum of 5 pinned messages"
     },
     {
       "name": "delete",
@@ -83,19 +58,44 @@
       "description": "Edit a message to a user"
     },
     {
-      "name": "create",
-      "path": "/api/v2/chats/users/{userId}/messages/pins",
-      "description": "Add pinned messages for a 1on1, up to a maximum of 5 pinned messages"
+      "name": "list",
+      "path": "/api/v2/chats/users/{userId}/messages",
+      "description": "Get 1on1 History between a user"
     },
     {
-      "name": "delete",
-      "path": "/api/v2/chats/users/{userId}/messages/pins/{pinnedMessageId}",
-      "description": "Remove a pinned message from a 1on1"
+      "name": "create",
+      "path": "/api/v2/chats/users/{userId}/messages",
+      "description": "Send a message to a user"
     },
     {
       "name": "get",
-      "path": "/api/v2/chats/rooms/{roomJid}/participants/{participantJid}",
-      "description": "Get a room participant"
+      "path": "/api/v2/chats/users/{userId}",
+      "description": "Get information for a 1on1"
+    },
+    {
+      "name": "delete",
+      "path": "/api/v2/chats/rooms/{roomJid}/messages/{messageId}",
+      "description": "Delete a message in a room"
+    },
+    {
+      "name": "update",
+      "path": "/api/v2/chats/rooms/{roomJid}/messages/{messageId}",
+      "description": "Edit a message in a room"
+    },
+    {
+      "name": "list",
+      "path": "/api/v2/chats/rooms/{roomJid}/messages",
+      "description": "Get a room's message history"
+    },
+    {
+      "name": "create",
+      "path": "/api/v2/chats/rooms/{roomJid}/messages",
+      "description": "Send a message to a room"
+    },
+    {
+      "name": "getRoomParticipants",
+      "path": "/api/v2/chats/rooms/{roomJid}/participants",
+      "description": "Get room participants in a room"
     },
     {
       "name": "create",
@@ -108,9 +108,29 @@
       "description": "Remove a user from a room."
     },
     {
-      "name": "getRoomParticipants",
-      "path": "/api/v2/chats/rooms/{roomJid}/participants",
-      "description": "Get room participants in a room"
+      "name": "get",
+      "path": "/api/v2/chats/rooms/{roomJid}/participants/{participantJid}",
+      "description": "Get a room participant"
+    },
+    {
+      "name": "list",
+      "path": "/api/v2/chats/threads/{threadId}/messages",
+      "description": "Get history by thread"
+    },
+    {
+      "name": "delete",
+      "path": "/api/v2/chats/rooms/{roomJid}/messages/pins/{pinnedMessageId}",
+      "description": "Remove a pinned message from a room"
+    },
+    {
+      "name": "create",
+      "path": "/api/v2/chats/rooms/{roomJid}/messages/pins",
+      "description": "Add pinned messages for a room, up to a maximum of 5 pinned messages"
+    },
+    {
+      "name": "create",
+      "path": "/api/v2/chats/rooms",
+      "description": "Create an adhoc room"
     },
     {
       "name": "get",
@@ -121,26 +141,6 @@
       "name": "update",
       "path": "/api/v2/chats/rooms/{roomJid}",
       "description": "Set properties for a room"
-    },
-    {
-      "name": "create",
-      "path": "/api/v2/chats/rooms",
-      "description": "Create an adhoc room"
-    },
-    {
-      "name": "create",
-      "path": "/api/v2/chats/rooms/{roomJid}/messages/pins",
-      "description": "Add pinned messages for a room, up to a maximum of 5 pinned messages"
-    },
-    {
-      "name": "delete",
-      "path": "/api/v2/chats/rooms/{roomJid}/messages/pins/{pinnedMessageId}",
-      "description": "Remove a pinned message from a room"
-    },
-    {
-      "name": "list",
-      "path": "/api/v2/chats/threads/{threadId}/messages",
-      "description": "Get history by thread"
     },
     {
       "name": "get",

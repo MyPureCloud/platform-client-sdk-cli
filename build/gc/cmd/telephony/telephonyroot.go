@@ -6,6 +6,7 @@ import (
 	"github.com/mypurecloud/platform-client-sdk-cli/build/gc/cmd/telephony_mediaregions"
 	"github.com/mypurecloud/platform-client-sdk-cli/build/gc/cmd/telephony_settings"
 	"github.com/mypurecloud/platform-client-sdk-cli/build/gc/cmd/telephony_agents"
+	"github.com/mypurecloud/platform-client-sdk-cli/build/gc/cmd/telephony_calleridgroups"
 	"github.com/mypurecloud/platform-client-sdk-cli/build/gc/cmd/telephony_numbers"
 	"github.com/mypurecloud/platform-client-sdk-cli/build/gc/cmd/telephony_organization"
 	"github.com/mypurecloud/platform-client-sdk-cli/build/gc/cmd/telephony_sipmessages"
@@ -20,6 +21,7 @@ func init() {
 	telephonyCmd.AddCommand(telephony_mediaregions.Cmdtelephony_mediaregions())
 	telephonyCmd.AddCommand(telephony_settings.Cmdtelephony_settings())
 	telephonyCmd.AddCommand(telephony_agents.Cmdtelephony_agents())
+	telephonyCmd.AddCommand(telephony_calleridgroups.Cmdtelephony_calleridgroups())
 	telephonyCmd.AddCommand(telephony_numbers.Cmdtelephony_numbers())
 	telephonyCmd.AddCommand(telephony_organization.Cmdtelephony_organization())
 	telephonyCmd.AddCommand(telephony_sipmessages.Cmdtelephony_sipmessages())
@@ -27,6 +29,6 @@ func init() {
 	telephonyCmd.AddCommand(telephony_calls.Cmdtelephony_calls())
 	telephonyCmd.AddCommand(telephony_trunkbasesettings.Cmdtelephony_trunkbasesettings())
 	telephonyCmd.AddCommand(telephony_siptraces.Cmdtelephony_siptraces())
-	telephonyCmd.Short = utils.GenerateCustomDescription(telephonyCmd.Short, telephony_prefixes.Description, telephony_mediaregions.Description, telephony_settings.Description, telephony_agents.Description, telephony_numbers.Description, telephony_organization.Description, telephony_sipmessages.Description, telephony_providers.Description, telephony_calls.Description, telephony_trunkbasesettings.Description, telephony_siptraces.Description, )
+	telephonyCmd.Short = utils.GenerateCustomDescription(telephonyCmd.Short, telephony_prefixes.Description, telephony_mediaregions.Description, telephony_settings.Description, telephony_agents.Description, telephony_calleridgroups.Description, telephony_numbers.Description, telephony_organization.Description, telephony_sipmessages.Description, telephony_providers.Description, telephony_calls.Description, telephony_trunkbasesettings.Description, telephony_siptraces.Description, )
 	telephonyCmd.Long = telephonyCmd.Short
 }

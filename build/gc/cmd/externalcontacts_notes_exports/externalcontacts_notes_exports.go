@@ -70,7 +70,7 @@ func Cmdexternalcontacts_notes_exports() *cobra.Command {
 }`)
 	externalcontacts_notes_exportsCmd.AddCommand(getCmd)
 
-	utils.AddFlag(listCmd.Flags(), "[]string", "divisionIds", "", "Division IDs of entities")
+	utils.AddFlag(listCmd.Flags(), "[]string", "divisionIds", "", "Division IDs of entities. If omitted or empty, the caller`s divisions are used. * means the Unassigned division")
 	utils.AddFlag(listCmd.Flags(), "string", "after", "", "The cursor that points to the end of the set of entities")
 	utils.AddFlag(listCmd.Flags(), "int", "pageSize", "", "Number of entities to return")
 	listCmd.SetUsageTemplate(fmt.Sprintf("%s\nOperation:\n  %s %s\n%s\n%s", listCmd.UsageTemplate(), "GET", "/api/v2/externalcontacts/notes/exports", utils.FormatPermissions([]string{ "externalContacts:export:view", "externalContacts:contact:view", "externalContacts:externalOrganization:view",  }), utils.GenerateDevCentreLink("GET", "External Contacts", "/api/v2/externalcontacts/notes/exports")))

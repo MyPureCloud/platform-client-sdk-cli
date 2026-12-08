@@ -67,6 +67,14 @@ type Scriptentitylisting struct {
     TruncatedDivisions bool `json:"truncatedDivisions"`
 
 
+    // FirstUri
+    FirstUri string `json:"firstUri"`
+
+
+    // SelfUri
+    SelfUri string `json:"selfUri"`
+
+
     // NextUri
     NextUri string `json:"nextUri"`
 
@@ -77,14 +85,6 @@ type Scriptentitylisting struct {
 
     // LastUri
     LastUri string `json:"lastUri"`
-
-
-    // FirstUri
-    FirstUri string `json:"firstUri"`
-
-
-    // SelfUri
-    SelfUri string `json:"selfUri"`
 
 
     // PageCount
@@ -132,15 +132,15 @@ func (u *Scriptentitylisting) MarshalJSON() ([]byte, error) {
         
         TruncatedDivisions bool `json:"truncatedDivisions"`
         
+        FirstUri string `json:"firstUri"`
+        
+        SelfUri string `json:"selfUri"`
+        
         NextUri string `json:"nextUri"`
         
         PreviousUri string `json:"previousUri"`
         
         LastUri string `json:"lastUri"`
-        
-        FirstUri string `json:"firstUri"`
-        
-        SelfUri string `json:"selfUri"`
         
         PageCount int `json:"pageCount"`
         *Alias

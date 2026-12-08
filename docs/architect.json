@@ -83,6 +83,16 @@
       "description": "Creates a new emergency group"
     },
     {
+      "name": "create",
+      "path": "/api/v2/architect/grammars/{grammarId}/languages/{languageCode}/files/voice",
+      "description": "Creates a presigned URL for uploading a grammar voice mode file"
+    },
+    {
+      "name": "delete",
+      "path": "/api/v2/architect/grammars/{grammarId}/languages/{languageCode}/files/voice",
+      "description": "Clear the voice mode file for the grammar language if there is one"
+    },
+    {
       "name": "get",
       "path": "/api/v2/architect/grammars/{grammarId}/languages/{languageCode}",
       "description": "Get a grammar language."
@@ -106,16 +116,6 @@
       "name": "delete",
       "path": "/api/v2/architect/grammars/{grammarId}/languages/{languageCode}/files/dtmf",
       "description": "Clear the DTMF mode file for the grammar language if there is one"
-    },
-    {
-      "name": "create",
-      "path": "/api/v2/architect/grammars/{grammarId}/languages/{languageCode}/files/voice",
-      "description": "Creates a presigned URL for uploading a grammar voice mode file"
-    },
-    {
-      "name": "delete",
-      "path": "/api/v2/architect/grammars/{grammarId}/languages/{languageCode}/files/voice",
-      "description": "Clear the voice mode file for the grammar language if there is one"
     },
     {
       "name": "create",
@@ -188,11 +188,6 @@
       "description": "Get a pageable list of basic ivr configuration information objects filterable by query parameters."
     },
     {
-      "name": "delete",
-      "path": "/api/v2/architect/prompts/{promptId}/resources/{languageCode}/audio",
-      "description": "Delete specified user prompt resource audio"
-    },
-    {
       "name": "get",
       "path": "/api/v2/architect/prompts/{promptId}/resources/{languageCode}",
       "description": "Get specified user prompt resource"
@@ -208,6 +203,11 @@
       "description": "Delete specified user prompt resource"
     },
     {
+      "name": "delete",
+      "path": "/api/v2/architect/prompts/{promptId}/resources/{languageCode}/audio",
+      "description": "Delete specified user prompt resource audio"
+    },
+    {
       "name": "list",
       "path": "/api/v2/architect/prompts/{promptId}/resources",
       "description": "Get a pageable list of user prompt resources"
@@ -216,6 +216,11 @@
       "name": "create",
       "path": "/api/v2/architect/prompts/{promptId}/resources",
       "description": "Create a new user prompt resource"
+    },
+    {
+      "name": "create",
+      "path": "/api/v2/architect/prompts/{promptId}/history",
+      "description": "Generate prompt history"
     },
     {
       "name": "get",
@@ -231,11 +236,6 @@
       "name": "delete",
       "path": "/api/v2/architect/prompts/{promptId}",
       "description": "Delete specified user prompt"
-    },
-    {
-      "name": "create",
-      "path": "/api/v2/architect/prompts/{promptId}/history",
-      "description": "Generate prompt history"
     },
     {
       "name": "list",

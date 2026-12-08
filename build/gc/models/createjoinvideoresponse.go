@@ -1,5 +1,6 @@
 package models
 import (
+    "time"
     "encoding/json"
     "strconv"
     "strings"
@@ -11,6 +12,12 @@ var (
 
 // This struct is here to use the useless readonly properties so that their required imports don't throw an unused error (time, etc.)
 type CreatejoinvideoresponseDud struct { 
+    
+
+
+    
+
+
     
 
 
@@ -31,13 +38,23 @@ type Createjoinvideoresponse struct {
     ConversationId string `json:"conversationId"`
 
 
-    // JoinCode - The join code for the video conference. Only returned by the voice-to-video upgrade endpoint (POST /conversations/videos/{conversationId}/agentconference/communications/{communicationId}); not populated by POST /conversations/videos. Valid until the voice-to-video offer expires (default 5 minutes) or until used by a guest. One-time use.
+    // JoinCode - The join code for the video conference. Only returned by the voice-to-video upgrade endpoint (POST /conversations/videos/{conversationId}/agentconference/communications/{communicationId}); not populated by POST /conversations/videos. Valid until dateJoinCodeExpires or until a guest uses it. One-time use.
     JoinCode string `json:"joinCode"`
+
+
+    // DateJoinCodeExpires - When the join code expires. Date time is represented as an ISO-8601 string. For example: yyyy-MM-ddTHH:mm:ss[.mmm]Z. Present only when joinCode is present.
+    DateJoinCodeExpires time.Time `json:"dateJoinCodeExpires"`
+
+
+    // JoinCodeExpiresInMs - Milliseconds until the join code expires, measured when the response was sent. Unlike dateJoinCodeExpires, it doesn't depend on the client's clock. Present only when joinCode is present.
+    JoinCodeExpiresInMs int `json:"joinCodeExpiresInMs"`
 
 }
 
 // String returns a JSON representation of the model
 func (o *Createjoinvideoresponse) String() string {
+    
+    
     
     
     
@@ -63,8 +80,18 @@ func (u *Createjoinvideoresponse) MarshalJSON() ([]byte, error) {
         ConversationId string `json:"conversationId"`
         
         JoinCode string `json:"joinCode"`
+        
+        DateJoinCodeExpires time.Time `json:"dateJoinCodeExpires"`
+        
+        JoinCodeExpiresInMs int `json:"joinCodeExpiresInMs"`
         *Alias
     }{
+
+        
+
+
+        
+
 
         
 

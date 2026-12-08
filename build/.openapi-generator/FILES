@@ -1144,6 +1144,7 @@ gc/cmd/recordings_screensessions_metadata/recordings_screensessions_metadata.go
 gc/cmd/responsemanagement_libraries/responsemanagement_libraries.go
 gc/cmd/responsemanagement_libraries_bulk/responsemanagement_libraries_bulk.go
 gc/cmd/responsemanagement_libraries_divisionviews/responsemanagement_libraries_divisionviews.go
+gc/cmd/responsemanagement_libraries_divisionviews_query/responsemanagement_libraries_divisionviews_query.go
 gc/cmd/responsemanagement_libraries_query/responsemanagement_libraries_query.go
 gc/cmd/responsemanagement_responseassets/responsemanagement_responseassets.go
 gc/cmd/responsemanagement_responseassets_bulk/responsemanagement_responseassets_bulk.go
@@ -1353,6 +1354,9 @@ gc/cmd/teams_members/teams_members.go
 gc/cmd/teams_search/teams_search.go
 gc/cmd/telephony_agents_greetings/telephony_agents_greetings.go
 gc/cmd/telephony_agents_greetings_me/telephony_agents_greetings_me.go
+gc/cmd/telephony_calleridgroups/telephony_calleridgroups.go
+gc/cmd/telephony_calleridgroups_effective_me/telephony_calleridgroups_effective_me.go
+gc/cmd/telephony_calleridgroups_search/telephony_calleridgroups_search.go
 gc/cmd/telephony_calls_metrics/telephony_calls_metrics.go
 gc/cmd/telephony_mediaregions/telephony_mediaregions.go
 gc/cmd/telephony_numbers_routing/telephony_numbers_routing.go
@@ -1872,6 +1876,7 @@ gc/models/activityplanstructurewithoccurrencesreference.go
 gc/models/activityplanunscheduledattendee.go
 gc/models/activityplanviolationdetails.go
 gc/models/acwsettings.go
+gc/models/addadherenceadjustmentadminrequest.go
 gc/models/addadherenceadjustmentagentrequest.go
 gc/models/addadherenceexplanationadminrequest.go
 gc/models/addadherenceexplanationagentrequest.go
@@ -2693,6 +2698,13 @@ gc/models/callbasic.go
 gc/models/callcommand.go
 gc/models/callconversation.go
 gc/models/callconversationentitylisting.go
+gc/models/callerid.go
+gc/models/calleridgroup.go
+gc/models/calleridgroupentitylisting.go
+gc/models/calleridgroupsearchcriteria.go
+gc/models/calleridgroupsearchrequest.go
+gc/models/calleridgroupssearchresponse.go
+gc/models/calleridownerdomainentityref.go
 gc/models/callforwarding.go
 gc/models/callheader.go
 gc/models/callhistoryconversation.go
@@ -4725,6 +4737,7 @@ gc/models/knowledgesearchdocumentresponse.go
 gc/models/knowledgesearchpreviewrequest.go
 gc/models/knowledgesearchpreviewresponse.go
 gc/models/knowledgesearchresult.go
+gc/models/knowledgesearchsetting.go
 gc/models/knowledgesetting.go
 gc/models/knowledgesettingdynamicfilter.go
 gc/models/knowledgesettinglisting.go
@@ -5266,6 +5279,8 @@ gc/models/opportunityenrollmentcounts.go
 gc/models/opportunityreference.go
 gc/models/opportunityresult.go
 gc/models/opportunityresultwithagentids.go
+gc/models/opportunityschedulechangeconstraintevaluation.go
+gc/models/opportunityshiftactivityruleevaluation.go
 gc/models/optinsettings.go
 gc/models/organization.go
 gc/models/organizationcallmetrics.go
@@ -5343,6 +5358,8 @@ gc/models/overallbestpoints.go
 gc/models/overallbestpointsitem.go
 gc/models/overridedate.go
 gc/models/overrideescalationtarget.go
+gc/models/ownedcallerid.go
+gc/models/ownedcalleridpagedentitylisting.go
 gc/models/page.go
 gc/models/pagednamespacelisting.go
 gc/models/pagedskillcombinationlisting.go
